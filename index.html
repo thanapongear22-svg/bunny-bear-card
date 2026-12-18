@@ -1,0 +1,1890 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BUNNY BEAR Hair Bow — Business Card Atelier (90×55 mm)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=DM+Sans:wght@400;500;600&family=Noto+Sans+Thai:wght@300;400;500;600&family=Pinyon+Script&display=swap"
+    rel="stylesheet"
+  />
+  <style>
+    :root {
+      --bg-studio: #EFEAE2;
+      --bg-panel: #FAF7F2;
+      --border-soft: #DFD6CA;
+      --ink-walnut: #4E2B12;
+      --ink-cocoa: #7A563B;
+      --ink-muted: #9C836E;
+      --accent-rose: #C88B83;
+      --accent-sand: #E3D9CD;
+      --paper-cream: #F7F3EC;
+      --paper-dark: #4A2811;
+      --radius-lg: 16px;
+      --radius-md: 10px;
+      --shadow-card: 0 22px 45px -16px rgba(78, 43, 18, 0.24), 0 6px 16px -6px rgba(78, 43, 18, 0.12);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'DM Sans', 'Noto Sans Thai', sans-serif;
+      background: var(--bg-studio);
+      color: var(--ink-walnut);
+      min-height: 100vh;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Subtle linen studio backdrop */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      background-image:
+        radial-gradient(circle at 15% 12%, rgba(200, 139, 131, 0.12), transparent 42%),
+        radial-gradient(circle at 85% 88%, rgba(78, 43, 18, 0.07), transparent 45%);
+      z-index: -1;
+    }
+
+    /* Top Atelier Header */
+    .studio-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 16px;
+      padding: 18px 32px;
+      background: rgba(250, 247, 242, 0.88);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border-soft);
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+
+    .brand-bar {
+      display: flex;
+      align-items: baseline;
+      gap: 12px;
+    }
+
+    .brand-bar h1 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.5rem;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      color: var(--ink-walnut);
+    }
+
+    .brand-bar .badge {
+      font-size: 0.72rem;
+      font-weight: 500;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--ink-cocoa);
+      background: var(--accent-sand);
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      border: 1px solid var(--border-soft);
+      background: #fff;
+      color: var(--ink-walnut);
+      padding: 9px 15px;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      font-weight: 500;
+      font-family: inherit;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .btn:hover {
+      border-color: var(--ink-cocoa);
+      background: var(--bg-panel);
+      transform: translateY(-1px);
+    }
+
+    .btn-primary {
+      background: var(--ink-walnut);
+      border-color: var(--ink-walnut);
+      color: var(--paper-cream);
+    }
+
+    .btn-primary:hover {
+      background: #633819;
+      border-color: #633819;
+      color: #fff;
+    }
+
+    /* Main Workspace Grid */
+    .studio-layout {
+      display: grid;
+      grid-template-columns: 1fr 370px;
+      gap: 28px;
+      max-width: 1420px;
+      margin: 0 auto;
+      padding: 28px 32px 48px;
+      align-items: start;
+    }
+
+    @media (max-width: 1080px) {
+      .studio-layout {
+        grid-template-columns: 1fr;
+        padding: 20px;
+      }
+    }
+
+    /* Stage Area */
+    .stage-panel {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .stage-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      background: var(--bg-panel);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-lg);
+      padding: 12px 18px;
+    }
+
+    .segmented {
+      display: inline-flex;
+      background: var(--bg-studio);
+      padding: 4px;
+      border-radius: 999px;
+      gap: 2px;
+    }
+
+    .segmented button {
+      border: none;
+      background: transparent;
+      color: var(--ink-cocoa);
+      font-family: inherit;
+      font-size: 0.8rem;
+      font-weight: 500;
+      padding: 6px 14px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .segmented button.active {
+      background: #fff;
+      color: var(--ink-walnut);
+      box-shadow: 0 2px 6px rgba(78, 43, 18, 0.1);
+    }
+
+    .toggle-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.8rem;
+      color: var(--ink-cocoa);
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .toggle-pill input {
+      accent-color: var(--ink-walnut);
+      width: 15px;
+      height: 15px;
+      cursor: pointer;
+    }
+
+    /* Preview Canvas */
+    .canvas-stage {
+      background: linear-gradient(145deg, #E8E1D6 0%, #DFD6C8 100%);
+      border: 1px solid var(--border-soft);
+      border-radius: 22px;
+      padding: 44px 32px;
+      min-height: 560px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 36px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .canvas-stage::after {
+      content: '90 × 55 MM · 1:1 PRINT PROPORTION';
+      position: absolute;
+      bottom: 16px;
+      right: 22px;
+      font-size: 0.68rem;
+      letter-spacing: 0.16em;
+      color: var(--ink-muted);
+    }
+
+    .cards-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 34px;
+      align-items: center;
+      width: 100%;
+    }
+
+    .card-slot {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .slot-label {
+      font-size: 0.72rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--ink-cocoa);
+      font-weight: 600;
+    }
+
+    /* Bleed & Crop Marks Wrapper */
+    .print-frame {
+      position: relative;
+      padding: 0;
+      transition: padding 0.25s ease;
+    }
+
+    .show-bleed .print-frame {
+      padding: 18px;
+    }
+
+    .crop-mark {
+      display: none;
+      position: absolute;
+      pointer-events: none;
+    }
+
+    .show-bleed .crop-mark {
+      display: block;
+    }
+
+    /* 8 corner crop marks */
+    .crop-tl-h, .crop-tr-h, .crop-bl-h, .crop-br-h {
+      width: 12px;
+      height: 1px;
+      background: rgba(78, 43, 18, 0.55);
+    }
+    .crop-tl-v, .crop-tr-v, .crop-bl-v, .crop-br-v {
+      width: 1px;
+      height: 12px;
+      background: rgba(78, 43, 18, 0.55);
+    }
+
+    .crop-tl-h { top: 18px; left: 0; }
+    .crop-tl-v { top: 0; left: 18px; }
+    .crop-tr-h { top: 18px; right: 0; }
+    .crop-tr-v { top: 0; right: 18px; }
+    .crop-bl-h { bottom: 18px; left: 0; }
+    .crop-bl-v { bottom: 0; left: 18px; }
+    .crop-br-h { bottom: 18px; right: 0; }
+    .crop-br-v { bottom: 0; right: 18px; }
+
+    /* ============================================================
+       THE BUSINESS CARD — Exact 90:55 Ratio (540px × 330px on screen)
+       ============================================================ */
+    .bcard {
+      width: 540px;
+      height: 330px;
+      position: relative;
+      border-radius: 3px;
+      overflow: hidden;
+      box-shadow: var(--shadow-card);
+      background: var(--paper-cream);
+      color: var(--ink-walnut);
+      user-select: text;
+      transition: background-color 0.3s ease, color 0.3s ease;
+    }
+
+    @media (max-width: 640px) {
+      .bcard {
+        transform: scale(0.62);
+        transform-origin: center top;
+        margin-bottom: -120px;
+      }
+    }
+
+    /* Subtle cotton paper grain overlay */
+    .bcard::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      opacity: 0.35;
+      background-image:
+        radial-gradient(rgba(78, 43, 18, 0.05) 0.6px, transparent 0.6px),
+        radial-gradient(rgba(78, 43, 18, 0.035) 0.6px, transparent 0.6px);
+      background-size: 14px 14px;
+      background-position: 0 0, 7px 7px;
+      z-index: 3;
+    }
+
+    /* Subtle inner editorial border */
+    .bcard-inner-frame {
+      position: absolute;
+      inset: 14px;
+      border: 0.75px solid rgba(78, 43, 18, 0.16);
+      pointer-events: none;
+      z-index: 4;
+    }
+
+    /* ---------- FRONT CARD ---------- */
+    .bcard-front {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--paper-cream);
+    }
+
+    /* Editorial Split-Arch Mode (Real Bow Photo on Left + Brand Lockup on Right) */
+    .bcard-front.has-photo {
+      display: grid;
+      grid-template-columns: 41% 59%;
+      align-items: stretch;
+      justify-content: stretch;
+    }
+
+    .bcard-front.has-photo .front-arch {
+      display: none;
+    }
+
+    .bcard-front.has-photo .front-emblem {
+      width: 58px;
+      height: 30px;
+      margin-bottom: 6px;
+      opacity: 0.85;
+    }
+
+    .bcard-front.has-photo .front-content {
+      padding: 20px 24px 20px 10px;
+      justify-content: center;
+      height: 100%;
+    }
+
+    .bcard-front.has-photo .front-brand-name {
+      font-size: 30px;
+      letter-spacing: 0.17em;
+      padding-left: 0.17em;
+    }
+
+    .bcard-front.has-photo .front-script {
+      font-size: 23px;
+    }
+
+    .bcard-front.has-photo .front-divider {
+      width: 44px;
+      margin: 11px 0 9px;
+    }
+
+    .bcard-front.has-photo .front-tagline {
+      font-size: 9px;
+      line-height: 1.5;
+      max-width: 245px;
+    }
+
+    .front-photo-col {
+      display: none;
+      position: relative;
+      z-index: 5;
+      padding: 22px 6px 14px 24px;
+      align-items: flex-end;
+      justify-content: center;
+    }
+
+    .bcard-front.has-photo .front-photo-col {
+      display: flex;
+    }
+
+    .front-photo-arch {
+      width: 100%;
+      height: 100%;
+      border-radius: 999px 999px 0 0;
+      overflow: hidden;
+      background: #E1D5CA;
+      border: 0.75px solid rgba(78, 43, 18, 0.16);
+      position: relative;
+    }
+
+    .front-photo-arch img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 14%;
+      display: block;
+    }
+
+    /* Signature Arch Backdrop (SVG-only mode) */
+    .front-arch {
+      position: absolute;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 248px;
+      height: 282px;
+      background: var(--accent-sand);
+      border-radius: 124px 124px 0 0;
+      z-index: 1;
+      transition: background-color 0.3s ease;
+    }
+
+    /* Soft organic leaf shadow corner */
+    .front-shadow-leaf {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 1;
+      opacity: 0.12;
+    }
+
+    .front-content {
+      position: relative;
+      z-index: 5;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      padding-top: 12px;
+      width: 100%;
+    }
+
+    .front-emblem {
+      width: 108px;
+      height: 54px;
+      margin-bottom: 6px;
+    }
+
+    .front-brand-name {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 36px;
+      font-weight: 600;
+      letter-spacing: 0.22em;
+      line-height: 1.08;
+      color: var(--ink-walnut);
+      padding-left: 0.22em; /* optical center for tracking */
+    }
+
+    .front-script {
+      font-family: 'Pinyon Script', cursive;
+      font-size: 27px;
+      font-weight: 400;
+      color: var(--ink-cocoa);
+      margin-top: -2px;
+      line-height: 1.1;
+    }
+
+    .front-divider {
+      width: 58px;
+      height: 1px;
+      background: var(--ink-walnut);
+      opacity: 0.45;
+      margin: 14px 0 11px;
+    }
+
+    .front-tagline {
+      font-family: 'Noto Sans Thai', 'DM Sans', sans-serif;
+      font-size: 9.8px;
+      font-weight: 500;
+      letter-spacing: 0.06em;
+      color: var(--ink-cocoa);
+    }
+
+    /* ---------- BACK CARD ---------- */
+    .bcard-back {
+      display: grid;
+      grid-template-columns: 42% 58%;
+      background: var(--paper-cream);
+      position: relative;
+    }
+
+    .back-arch-accent {
+      position: absolute;
+      right: -36px;
+      bottom: -24px;
+      width: 150px;
+      height: 195px;
+      background: var(--accent-sand);
+      border-radius: 75px 75px 0 0;
+      opacity: 0.7;
+      z-index: 1;
+      transition: background-color 0.3s ease, opacity 0.3s ease;
+    }
+
+    .back-left {
+      position: relative;
+      z-index: 5;
+      padding: 28px 22px 26px 30px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      border-right: 0.75px solid rgba(78, 43, 18, 0.16);
+    }
+
+    .back-brand-lockup {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .back-mini-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 16px;
+      font-weight: 600;
+      letter-spacing: 0.18em;
+      line-height: 1.15;
+    }
+
+    .back-mini-sub {
+      font-family: 'Pinyon Script', cursive;
+      font-size: 17px;
+      color: var(--ink-cocoa);
+      line-height: 1;
+    }
+
+    .back-owner-block {
+      margin-top: 12px;
+    }
+
+    .back-owner-name {
+      font-family: 'Noto Sans Thai', 'DM Sans', sans-serif;
+      font-size: 11.5px;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+    }
+
+    .back-owner-role {
+      font-size: 9px;
+      color: var(--ink-cocoa);
+      letter-spacing: 0.01em;
+      margin-top: 2px;
+      line-height: 1.35;
+    }
+
+    .qr-wrapper {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    .qr-box {
+      width: 68px;
+      height: 68px;
+      background: #fff;
+      border: 1px solid rgba(78, 43, 18, 0.18);
+      border-radius: 6px;
+      padding: 5px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      overflow: hidden;
+    }
+
+    .qr-box img,
+    .qr-box svg {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+
+    .qr-caption {
+      font-size: 8.5px;
+      line-height: 1.45;
+      color: var(--ink-cocoa);
+    }
+
+    .qr-caption strong {
+      display: block;
+      font-size: 9px;
+      color: var(--ink-walnut);
+      font-weight: 600;
+      margin-bottom: 1px;
+    }
+
+    .back-right {
+      position: relative;
+      z-index: 5;
+      padding: 28px 30px 26px 26px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .back-heading {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 8px;
+    }
+
+    .back-heading span {
+      font-size: 9px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      color: var(--ink-cocoa);
+    }
+
+    .back-bow-tiny {
+      width: 28px;
+      height: 16px;
+      opacity: 0.85;
+    }
+
+    .contact-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 9.5px;
+    }
+
+    .contact-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 10.6px;
+      color: var(--ink-walnut);
+    }
+
+    .contact-item.hidden {
+      display: none;
+    }
+
+    .contact-icon {
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: rgba(78, 43, 18, 0.08);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      color: var(--ink-walnut);
+    }
+
+    .contact-icon svg {
+      width: 11px;
+      height: 11px;
+    }
+
+    .contact-text {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.25;
+    }
+
+    .contact-label {
+      font-size: 7.8px;
+      letter-spacing: 0.02em;
+      color: var(--ink-muted);
+    }
+
+    .contact-val {
+      font-size: 10.6px;
+      font-weight: 500;
+      color: var(--ink-walnut);
+    }
+
+    .back-footer-note {
+      margin-top: 10px;
+      padding-top: 9px;
+      border-top: 0.75px solid rgba(78, 43, 18, 0.14);
+      font-size: 9px;
+      color: var(--ink-cocoa);
+      line-height: 1.4;
+    }
+
+    /* ============================================================
+       COLORWAY THEMES
+       ============================================================ */
+    /* Theme 1: Warm Editorial & Arch (Default) */
+
+    /* Theme 2: Old Rose Satin Accent */
+    .theme-rose .front-arch {
+      background: #EED9D4;
+    }
+    .theme-rose .back-arch-accent {
+      background: #EED9D4;
+    }
+    .theme-rose .front-script,
+    .theme-rose .back-mini-sub {
+      color: #9E5E56;
+    }
+    .theme-rose .contact-icon {
+      background: rgba(200, 139, 131, 0.22);
+      color: #6B362E;
+    }
+
+    /* Theme 3: Dark Walnut Reverse (Cream Front + Deep Walnut Back) */
+    .theme-walnut .bcard-back {
+      background: var(--paper-dark);
+      color: #F4EDE3;
+    }
+    .theme-walnut .bcard-back .bcard-inner-frame {
+      border-color: rgba(244, 237, 227, 0.2);
+    }
+    .theme-walnut .bcard-back .back-left {
+      border-right-color: rgba(244, 237, 227, 0.18);
+    }
+    .theme-walnut .bcard-back .back-arch-accent {
+      background: #61391C;
+      opacity: 0.65;
+    }
+    .theme-walnut .bcard-back .back-mini-sub,
+    .theme-walnut .bcard-back .back-owner-role,
+    .theme-walnut .bcard-back .qr-caption,
+    .theme-walnut .bcard-back .back-heading span,
+    .theme-walnut .bcard-back .back-footer-note {
+      color: #D8C5B0;
+    }
+    .theme-walnut .bcard-back .qr-caption strong,
+    .theme-walnut .bcard-back .contact-val {
+      color: #F7F1E8;
+    }
+    .theme-walnut .bcard-back .contact-label {
+      color: #B99E84;
+    }
+    .theme-walnut .bcard-back .contact-icon {
+      background: rgba(247, 241, 232, 0.12);
+      color: #F4EDE3;
+    }
+    .theme-walnut .bcard-back .back-footer-note {
+      border-top-color: rgba(244, 237, 227, 0.16);
+    }
+    .theme-walnut .bcard-back .back-bow-tiny path {
+      stroke: #E8D7C3;
+    }
+
+    /* Flip 3D Mode */
+    .flip-scene {
+      display: none;
+      perspective: 1400px;
+      flex-direction: column;
+      align-items: center;
+      gap: 18px;
+    }
+
+    .view-flip .cards-grid {
+      display: none;
+    }
+    .view-flip .flip-scene {
+      display: flex;
+    }
+
+    .flip-card-3d {
+      width: 540px;
+      height: 330px;
+      position: relative;
+      transform-style: preserve-3d;
+      transition: transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+      cursor: pointer;
+    }
+
+    .flip-card-3d.is-flipped {
+      transform: rotateY(180deg);
+    }
+
+    .flip-face {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+    }
+
+    .flip-face-back {
+      transform: rotateY(180deg);
+    }
+
+    /* A4 Live Preview Mode */
+    .a4-preview-scene {
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      gap: 20px;
+      width: 100%;
+    }
+
+    .view-a4 .cards-grid,
+    .view-a4 .flip-scene {
+      display: none;
+    }
+
+    .view-a4 .a4-preview-scene {
+      display: flex;
+    }
+
+    .a4-preview-note {
+      font-size: 0.78rem;
+      color: var(--ink-cocoa);
+      background: rgba(250, 247, 242, 0.92);
+      border: 1px solid var(--border-soft);
+      padding: 8px 16px;
+      border-radius: 999px;
+      text-align: center;
+    }
+
+    .a4-sheets-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 24px;
+      width: 100%;
+    }
+
+    .a4-sheet-wrapper {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .a4-sheet-viewport {
+      width: 315px;
+      height: 445.5px;
+      background: #fff;
+      box-shadow: 0 18px 36px -14px rgba(78, 43, 18, 0.28);
+      border-radius: 3px;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .a4-sheet-scale {
+      width: 210mm;
+      height: 297mm;
+      transform: scale(0.3968);
+      transform-origin: top left;
+      position: relative;
+      background: #fff;
+    }
+
+    /* Dedicated A4 Print Root (hidden on screen, active in print-mode-a4) */
+    .a4-print-root {
+      display: none;
+    }
+
+    .a4-page {
+      width: 210mm;
+      height: 297mm;
+      position: relative;
+      background: #fff;
+      overflow: hidden;
+    }
+
+    .a4-grid {
+      position: absolute;
+      top: 11mm;
+      left: 15mm;
+      width: 180mm;
+      height: 275mm;
+      display: grid;
+      grid-template-columns: repeat(2, 90mm);
+      grid-template-rows: repeat(5, 55mm);
+      gap: 0;
+    }
+
+    .a4-grid .bcard {
+      width: 90mm !important;
+      height: 55mm !important;
+      box-shadow: none !important;
+      border-radius: 0 !important;
+      transform: none !important;
+      margin: 0 !important;
+    }
+
+    .show-bleed .a4-grid .bcard,
+    .a4-grid.with-cut-lines .bcard {
+      outline: 0.15mm dashed rgba(78, 43, 18, 0.24);
+      outline-offset: -0.075mm;
+    }
+
+    /* Exact mm typography & geometry inside A4 10-up cards */
+    .a4-grid .bcard-inner-frame { inset: 2.3mm; }
+    .a4-grid .front-arch { width: 41.3mm; height: 47mm; border-radius: 20.65mm 20.65mm 0 0; }
+    .a4-grid .front-content { padding-top: 2mm; }
+    .a4-grid .front-emblem { width: 18mm; height: 9mm; margin-bottom: 1mm; }
+    .a4-grid .front-brand-name { font-size: 6mm; }
+    .a4-grid .front-script { font-size: 4.5mm; }
+    .a4-grid .front-divider { width: 9.6mm; margin: 2.3mm 0 1.8mm; }
+    .a4-grid .front-tagline { font-size: 1.62mm; }
+    .a4-grid .bcard-front.has-photo .front-photo-col { padding: 3.6mm 1mm 2.3mm 4mm; }
+    .a4-grid .bcard-front.has-photo .front-content { padding: 3.3mm 4mm 3.3mm 1.7mm; }
+    .a4-grid .bcard-front.has-photo .front-emblem { width: 9.6mm; height: 5mm; margin-bottom: 1mm; }
+    .a4-grid .bcard-front.has-photo .front-brand-name { font-size: 5mm; }
+    .a4-grid .bcard-front.has-photo .front-script { font-size: 3.85mm; }
+    .a4-grid .bcard-front.has-photo .front-divider { width: 7.3mm; margin: 1.8mm 0 1.5mm; }
+    .a4-grid .bcard-front.has-photo .front-tagline { font-size: 1.5mm; max-width: 41mm; }
+
+    .a4-grid .back-arch-accent { right: -6mm; bottom: -4mm; width: 25mm; height: 32.5mm; border-radius: 12.5mm 12.5mm 0 0; }
+    .a4-grid .back-left { padding: 4.6mm 3.6mm 4.3mm 5mm; }
+    .a4-grid .back-mini-title { font-size: 2.7mm; }
+    .a4-grid .back-mini-sub { font-size: 2.85mm; }
+    .a4-grid .back-owner-block { margin-top: 2mm; }
+    .a4-grid .back-owner-name { font-size: 1.95mm; }
+    .a4-grid .back-owner-role { font-size: 1.5mm; margin-top: 0.4mm; }
+    .a4-grid .qr-wrapper { gap: 1.7mm; margin-top: 2.3mm; }
+    .a4-grid .qr-box { width: 11.3mm; height: 11.3mm; padding: 0.8mm; border-radius: 1mm; }
+    .a4-grid .qr-caption { font-size: 1.42mm; }
+    .a4-grid .qr-caption strong { font-size: 1.52mm; }
+    .a4-grid .back-right { padding: 4.6mm 5mm 4.3mm 4.3mm; }
+    .a4-grid .back-heading { margin-bottom: 1.3mm; }
+    .a4-grid .back-heading span { font-size: 1.5mm; }
+    .a4-grid .back-bow-tiny { width: 4.6mm; height: 2.6mm; }
+    .a4-grid .contact-list { gap: 1.6mm; }
+    .a4-grid .contact-item { gap: 1.7mm; font-size: 1.75mm; }
+    .a4-grid .contact-icon { width: 3.3mm; height: 3.3mm; }
+    .a4-grid .contact-icon svg { width: 1.8mm; height: 1.8mm; }
+    .a4-grid .contact-label { font-size: 1.3mm; }
+    .a4-grid .contact-val { font-size: 1.75mm; }
+    .a4-grid .back-footer-note { margin-top: 1.6mm; padding-top: 1.5mm; font-size: 1.5mm; }
+
+    .a4-crop-svg {
+      position: absolute;
+      inset: 0;
+      width: 210mm;
+      height: 297mm;
+      pointer-events: none;
+    }
+
+    .a4-page-footer {
+      position: absolute;
+      bottom: 3.2mm;
+      left: 15mm;
+      right: 15mm;
+      display: flex;
+      justify-content: space-between;
+      font-size: 2.1mm;
+      color: #9C836E;
+      letter-spacing: 0.04em;
+    }
+
+    /* ============================================================
+       EDITOR SIDEBAR
+       ============================================================ */
+    .editor-panel {
+      background: var(--bg-panel);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-lg);
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .panel-title {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid var(--border-soft);
+      padding-bottom: 12px;
+    }
+
+    .panel-title h2 {
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: var(--ink-walnut);
+    }
+
+    .panel-title span {
+      font-size: 0.74rem;
+      color: var(--ink-muted);
+    }
+
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+    }
+
+    .field-section-label {
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+      margin-top: 4px;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .field label {
+      font-size: 0.78rem;
+      font-weight: 500;
+      color: var(--ink-cocoa);
+    }
+
+    .field input[type="text"],
+    .field textarea {
+      width: 100%;
+      padding: 8px 11px;
+      border: 1px solid var(--border-soft);
+      border-radius: 8px;
+      background: #fff;
+      font-family: inherit;
+      font-size: 0.84rem;
+      color: var(--ink-walnut);
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .field input[type="text"]:focus,
+    .field textarea:focus {
+      outline: none;
+      border-color: var(--ink-cocoa);
+      box-shadow: 0 0 0 3px rgba(122, 86, 59, 0.12);
+    }
+
+    .swatch-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+
+    .swatch-btn {
+      border: 1.5px solid var(--border-soft);
+      border-radius: 10px;
+      padding: 8px 6px;
+      background: #fff;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      font-family: inherit;
+      font-size: 0.73rem;
+      color: var(--ink-cocoa);
+      transition: all 0.2s ease;
+    }
+
+    .swatch-btn.active {
+      border-color: var(--ink-walnut);
+      color: var(--ink-walnut);
+      font-weight: 600;
+      box-shadow: 0 2px 8px rgba(78, 43, 18, 0.12);
+    }
+
+    .swatch-dot {
+      width: 30px;
+      height: 16px;
+      border-radius: 999px;
+      border: 1px solid rgba(78, 43, 18, 0.15);
+    }
+
+    .upload-row {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .upload-btn {
+      flex: 1;
+      text-align: center;
+      padding: 8px 10px;
+      border: 1px dashed var(--ink-muted);
+      border-radius: 8px;
+      font-size: 0.78rem;
+      color: var(--ink-cocoa);
+      cursor: pointer;
+      background: #fff;
+      transition: background 0.2s ease;
+    }
+
+    .upload-btn:hover {
+      background: var(--bg-studio);
+    }
+
+    .print-tips {
+      background: #F3ECE3;
+      border-radius: 10px;
+      padding: 12px 14px;
+      font-size: 0.76rem;
+      color: var(--ink-cocoa);
+      line-height: 1.55;
+    }
+
+    .print-tips strong {
+      color: var(--ink-walnut);
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    /* ============================================================
+       PRINT STYLES — Supports A4 10-up Cardstock & 90×55mm Single
+       ============================================================ */
+    @media print {
+      * {
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+      }
+
+      body {
+        background: #fff !important;
+        margin: 0 !important;
+        padding: 0 !important;
+      }
+
+      body::before,
+      .studio-header,
+      .stage-toolbar,
+      .editor-panel,
+      .slot-label,
+      .flip-scene,
+      .a4-preview-scene,
+      .canvas-stage::after {
+        display: none !important;
+      }
+
+      /* Mode A: A4 10-up Cardstock (2x5 = 10 cards/sheet) */
+      body.print-mode-a4 .studio-layout {
+        display: none !important;
+      }
+
+      body.print-mode-a4 .a4-print-root {
+        display: block !important;
+      }
+
+      body.print-mode-a4 .a4-page {
+        page-break-after: always;
+        break-after: page;
+      }
+
+      body.print-mode-a4 .a4-page:last-child {
+        page-break-after: auto;
+        break-after: auto;
+      }
+
+      /* Mode B: Single 90×55mm Print Shop Mode */
+      body.print-mode-single .a4-print-root {
+        display: none !important;
+      }
+
+      body.print-mode-single .studio-layout {
+        display: block !important;
+        padding: 0 !important;
+        margin: 0 !important;
+        max-width: none !important;
+      }
+
+      body.print-mode-single .canvas-stage {
+        background: transparent !important;
+        border: none !important;
+        padding: 0 !important;
+        margin: 0 !important;
+        min-height: 0 !important;
+        border-radius: 0 !important;
+        overflow: visible !important;
+      }
+
+      body.print-mode-single .cards-grid {
+        display: block !important;
+        gap: 0 !important;
+      }
+
+      body.print-mode-single .card-slot {
+        page-break-after: always;
+        break-after: page;
+        width: 96mm;
+        height: 61mm;
+        display: flex !important;
+        align-items: center;
+        justify-content: center;
+      }
+
+      body.print-mode-single .card-slot:last-child {
+        page-break-after: auto;
+        break-after: auto;
+      }
+
+      body.print-mode-single .print-frame {
+        padding: 3mm !important;
+      }
+
+      body.print-mode-single .bcard {
+        width: 90mm !important;
+        height: 55mm !important;
+        box-shadow: none !important;
+        border-radius: 0 !important;
+        transform: none !important;
+        margin: 0 !important;
+      }
+
+      body.print-mode-single .bcard-inner-frame { inset: 2.3mm; }
+      body.print-mode-single .front-arch { width: 41.3mm; height: 47mm; border-radius: 20.65mm 20.65mm 0 0; }
+      body.print-mode-single .front-content { padding-top: 2mm; }
+      body.print-mode-single .front-emblem { width: 18mm; height: 9mm; margin-bottom: 1mm; }
+      body.print-mode-single .front-brand-name { font-size: 6mm; }
+      body.print-mode-single .front-script { font-size: 4.5mm; }
+      body.print-mode-single .front-divider { width: 9.6mm; margin: 2.3mm 0 1.8mm; }
+      body.print-mode-single .front-tagline { font-size: 1.62mm; }
+      body.print-mode-single .bcard-front.has-photo .front-photo-col { padding: 3.6mm 1mm 2.3mm 4mm; }
+      body.print-mode-single .bcard-front.has-photo .front-content { padding: 3.3mm 4mm 3.3mm 1.7mm; }
+      body.print-mode-single .bcard-front.has-photo .front-emblem { width: 9.6mm; height: 5mm; margin-bottom: 1mm; }
+      body.print-mode-single .bcard-front.has-photo .front-brand-name { font-size: 5mm; }
+      body.print-mode-single .bcard-front.has-photo .front-script { font-size: 3.85mm; }
+      body.print-mode-single .bcard-front.has-photo .front-divider { width: 7.3mm; margin: 1.8mm 0 1.5mm; }
+      body.print-mode-single .bcard-front.has-photo .front-tagline { font-size: 1.5mm; max-width: 41mm; }
+
+      body.print-mode-single .back-arch-accent { right: -6mm; bottom: -4mm; width: 25mm; height: 32.5mm; border-radius: 12.5mm 12.5mm 0 0; }
+      body.print-mode-single .back-left { padding: 4.6mm 3.6mm 4.3mm 5mm; }
+      body.print-mode-single .back-mini-title { font-size: 2.7mm; }
+      body.print-mode-single .back-mini-sub { font-size: 2.85mm; }
+      body.print-mode-single .back-owner-block { margin-top: 2mm; }
+      body.print-mode-single .back-owner-name { font-size: 1.95mm; }
+      body.print-mode-single .back-owner-role { font-size: 1.5mm; margin-top: 0.4mm; }
+      body.print-mode-single .qr-wrapper { gap: 1.7mm; margin-top: 2.3mm; }
+      body.print-mode-single .qr-box { width: 11.3mm; height: 11.3mm; padding: 0.8mm; border-radius: 1mm; }
+      body.print-mode-single .qr-caption { font-size: 1.42mm; }
+      body.print-mode-single .qr-caption strong { font-size: 1.52mm; }
+      body.print-mode-single .back-right { padding: 4.6mm 5mm 4.3mm 4.3mm; }
+      body.print-mode-single .back-heading { margin-bottom: 1.3mm; }
+      body.print-mode-single .back-heading span { font-size: 1.5mm; }
+      body.print-mode-single .back-bow-tiny { width: 4.6mm; height: 2.6mm; }
+      body.print-mode-single .contact-list { gap: 1.6mm; }
+      body.print-mode-single .contact-item { gap: 1.7mm; font-size: 1.75mm; }
+      body.print-mode-single .contact-icon { width: 3.3mm; height: 3.3mm; }
+      body.print-mode-single .contact-icon svg { width: 1.8mm; height: 1.8mm; }
+      body.print-mode-single .contact-label { font-size: 1.3mm; }
+      body.print-mode-single .contact-val { font-size: 1.75mm; }
+      body.print-mode-single .back-footer-note { margin-top: 1.6mm; padding-top: 1.5mm; font-size: 1.5mm; }
+
+      body.print-mode-single .crop-tl-h, body.print-mode-single .crop-tr-h, body.print-mode-single .crop-bl-h, body.print-mode-single .crop-br-h { width: 2.5mm; }
+      body.print-mode-single .crop-tl-v, body.print-mode-single .crop-tr-v, body.print-mode-single .crop-bl-v, body.print-mode-single .crop-br-v { height: 2.5mm; }
+      body.print-mode-single .crop-tl-h { top: 3mm; left: 0; }
+      body.print-mode-single .crop-tl-v { top: 0; left: 3mm; }
+      body.print-mode-single .crop-tr-h { top: 3mm; right: 0; }
+      body.print-mode-single .crop-tr-v { top: 0; right: 3mm; }
+      body.print-mode-single .crop-bl-h { bottom: 3mm; left: 0; }
+      body.print-mode-single .crop-bl-v { bottom: 0; left: 3mm; }
+      body.print-mode-single .crop-br-h { bottom: 3mm; right: 0; }
+      body.print-mode-single .crop-br-v { bottom: 0; right: 3mm; }
+    }
+  </style>
+</head>
+<body>
+  <header class="studio-header">
+    <div class="brand-bar">
+      <h1>BUNNY BEAR</h1>
+      <span class="badge">Business Card Atelier · 90 × 55 mm</span>
+    </div>
+    <div class="header-actions">
+      <button class="btn" id="btnReset" title="คืนค่าเริ่มต้น">คืนค่าเริ่มต้น</button>
+      <button class="btn" id="btnPrintSingle" title="ส่งออกใบเดี่ยวขนาด 90×55mm">PDF ใบเดี่ยว (90×55mm)</button>
+      <button class="btn btn-primary" id="btnPrintA4">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+        Export / ปริ้นกระดาษแข็ง A4 (10 ใบ/แผ่น)
+      </button>
+    </div>
+  </header>
+
+  <main class="studio-layout">
+    <!-- Left: Interactive Card Stage -->
+    <section class="stage-panel">
+      <div class="stage-toolbar">
+        <div class="segmented" role="tablist" aria-label="View Mode">
+          <button class="active" data-view="both">หน้า + หลัง</button>
+          <button data-view="flip">พลิกดู 3 มิติ</button>
+          <button data-view="a4">พรีวิวแผ่น A4 (10 ใบ)</button>
+        </div>
+        <label class="toggle-pill">
+          <input type="checkbox" id="toggleBleed" checked />
+          แสดงเส้นมาร์กตัด (Crop &amp; Cut Guides)
+        </label>
+      </div>
+
+      <div class="canvas-stage show-bleed" id="canvasStage">
+        <!-- Side-by-Side / Stacked Print View -->
+        <div class="cards-grid" id="cardsGrid">
+          <!-- FRONT CARD -->
+          <div class="card-slot">
+            <span class="slot-label">Front · ด้านหน้า</span>
+            <div class="print-frame">
+              <span class="crop-mark crop-tl-h"></span><span class="crop-mark crop-tl-v"></span>
+              <span class="crop-mark crop-tr-h"></span><span class="crop-mark crop-tr-v"></span>
+              <span class="crop-mark crop-bl-h"></span><span class="crop-mark crop-bl-v"></span>
+              <span class="crop-mark crop-br-h"></span><span class="crop-mark crop-br-v"></span>
+
+              <div class="bcard bcard-front has-photo" id="cardFront">
+                <div class="bcard-inner-frame"></div>
+                <div class="front-arch"></div>
+
+                <!-- Real Satin Bow Arch Portrait -->
+                <div class="front-photo-col">
+                  <div class="front-photo-arch">
+                    <img id="frontBowImg" src="card-assets/bow-old-rose.png" alt="BUNNY BEAR Real Satin Bow" />
+                  </div>
+                </div>
+
+                <!-- Delicate Botanical Shadow SVG -->
+                <svg class="front-shadow-leaf" viewBox="0 0 540 330" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M-10 40 C35 55, 60 88, 92 135" stroke="#4E2B12" stroke-width="1.2"/>
+                  <ellipse cx="32" cy="70" rx="18" ry="8" transform="rotate(28 32 70)" fill="#4E2B12"/>
+                  <ellipse cx="58" cy="102" rx="16" ry="7" transform="rotate(42 58 102)" fill="#4E2B12"/>
+                  <ellipse cx="22" cy="108" rx="14" ry="6" transform="rotate(-12 22 108)" fill="#4E2B12"/>
+                  <path d="M555 280 C510 265, 480 232, 448 188" stroke="#4E2B12" stroke-width="1.2"/>
+                  <ellipse cx="512" cy="248" rx="18" ry="8" transform="rotate(30 512 248)" fill="#4E2B12"/>
+                  <ellipse cx="484" cy="215" rx="15" ry="6.5" transform="rotate(48 484 215)" fill="#4E2B12"/>
+                </svg>
+
+                <div class="front-content">
+                  <!-- Bespoke Fine-Line Satin Bow + Botanical Sprigs -->
+                  <svg class="front-emblem" viewBox="0 0 140 72" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <!-- Subtle twin leaves behind bow -->
+                    <path d="M70 30 C64 18, 54 10, 44 8" stroke="#9C836E" stroke-width="0.9" stroke-linecap="round"/>
+                    <path d="M57 18 C52 16, 48 18, 46 21 C51 22, 55 21, 57 18Z" fill="#C4B29E" opacity="0.75"/>
+                    <path d="M62 23 C58 18, 55 15, 55 11 C59 13, 62 17, 62 23Z" fill="#C4B29E" opacity="0.65"/>
+                    <path d="M70 30 C76 18, 86 10, 96 8" stroke="#9C836E" stroke-width="0.9" stroke-linecap="round"/>
+                    <path d="M83 18 C88 16, 92 18, 94 21 C89 22, 85 21, 83 18Z" fill="#C4B29E" opacity="0.75"/>
+                    <path d="M78 23 C82 18, 85 15, 85 11 C81 13, 78 17, 78 23Z" fill="#C4B29E" opacity="0.65"/>
+
+                    <!-- Left & Right Satin Bow Loops -->
+                    <path d="M64 34 C46 20, 26 24, 28 36 C30 46, 48 44, 64 38" stroke="#4E2B12" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M64 35 C50 28, 37 31, 38 36 C39 40, 50 39, 64 37" stroke="#7A563B" stroke-width="0.85" stroke-linecap="round" opacity="0.7"/>
+                    <path d="M76 34 C94 20, 114 24, 112 36 C110 46, 92 44, 76 38" stroke="#4E2B12" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M76 35 C90 28, 103 31, 102 36 C101 40, 90 39, 76 37" stroke="#7A563B" stroke-width="0.85" stroke-linecap="round" opacity="0.7"/>
+
+                    <!-- Graceful Flowing Ribbon Tails -->
+                    <path d="M66 40 C60 51, 52 60, 44 67 L51 64 C56 58, 63 49, 68 41" stroke="#4E2B12" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M74 40 C80 51, 88 60, 96 67 L89 64 C84 58, 77 49, 72 41" stroke="#4E2B12" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+
+                    <!-- Center Satin Knot -->
+                    <rect x="64.5" y="31.5" width="11" height="9.5" rx="3.2" fill="#F7F3EC" stroke="#4E2B12" stroke-width="1.35"/>
+                  </svg>
+
+                  <div class="front-brand-name" data-bind="brandName">BUNNY BEAR</div>
+                  <div class="front-script" data-bind="brandSub">Hair Bow</div>
+                  <div class="front-divider"></div>
+                  <div class="front-tagline" data-bind="tagline">โบว์ริบบิ้นผ้าซาตินทำมือ · ปลีก–ส่ง · รับทำตามสั่ง</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- BACK CARD -->
+          <div class="card-slot">
+            <span class="slot-label">Back · ด้านหลัง</span>
+            <div class="print-frame">
+              <span class="crop-mark crop-tl-h"></span><span class="crop-mark crop-tl-v"></span>
+              <span class="crop-mark crop-tr-h"></span><span class="crop-mark crop-tr-v"></span>
+              <span class="crop-mark crop-bl-h"></span><span class="crop-mark crop-bl-v"></span>
+              <span class="crop-mark crop-br-h"></span><span class="crop-mark crop-br-v"></span>
+
+              <div class="bcard bcard-back" id="cardBack">
+                <div class="bcard-inner-frame"></div>
+                <div class="back-arch-accent"></div>
+
+                <!-- Left Column: Brand Lockup + Owner + QR -->
+                <div class="back-left">
+                  <div>
+                    <div class="back-brand-lockup">
+                      <div class="back-mini-title" data-bind="brandName">BUNNY BEAR</div>
+                      <div class="back-mini-sub" data-bind="brandSub">Hair Bow</div>
+                    </div>
+
+                    <div class="back-owner-block">
+                      <div class="back-owner-name" data-bind="ownerName">โบว์ติดผมผ้าซาตินทำมือ</div>
+                      <div class="back-owner-role" data-bind="ownerRole">จำหน่ายปลีก–ส่ง · รับทำตามสั่งเลือกสีได้</div>
+                    </div>
+                  </div>
+
+                  <div class="qr-wrapper">
+                    <div class="qr-box" id="qrDisplay">
+                      <!-- Crisp Stylized Placeholder QR SVG (replaced if user uploads QR) -->
+                      <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <rect x="4" y="4" width="18" height="18" rx="2" stroke="#4E2B12" stroke-width="3.2"/>
+                        <rect x="9.5" y="9.5" width="7" height="7" rx="1" fill="#4E2B12"/>
+                        <rect x="42" y="4" width="18" height="18" rx="2" stroke="#4E2B12" stroke-width="3.2"/>
+                        <rect x="47.5" y="9.5" width="7" height="7" rx="1" fill="#4E2B12"/>
+                        <rect x="4" y="42" width="18" height="18" rx="2" stroke="#4E2B12" stroke-width="3.2"/>
+                        <rect x="9.5" y="47.5" width="7" height="7" rx="1" fill="#4E2B12"/>
+                        <rect x="27" y="5" width="4" height="4" fill="#4E2B12"/>
+                        <rect x="33" y="5" width="4" height="8" fill="#4E2B12"/>
+                        <rect x="27" y="13" width="4" height="8" fill="#4E2B12"/>
+                        <rect x="33" y="17" width="4" height="4" fill="#4E2B12"/>
+                        <rect x="5" y="27" width="8" height="4" fill="#4E2B12"/>
+                        <rect x="17" y="27" width="4" height="10" fill="#4E2B12"/>
+                        <rect x="5" y="33" width="8" height="4" fill="#4E2B12"/>
+                        <rect x="27" y="27" width="10" height="10" rx="2" fill="#C88B83"/>
+                        <rect x="42" y="27" width="6" height="4" fill="#4E2B12"/>
+                        <rect x="52" y="27" width="8" height="4" fill="#4E2B12"/>
+                        <rect x="42" y="34" width="10" height="4" fill="#4E2B12"/>
+                        <rect x="56" y="34" width="4" height="8" fill="#4E2B12"/>
+                        <rect x="27" y="42" width="4" height="10" fill="#4E2B12"/>
+                        <rect x="35" y="42" width="4" height="4" fill="#4E2B12"/>
+                        <rect x="43" y="43" width="9" height="4" fill="#4E2B12"/>
+                        <rect x="27" y="56" width="10" height="4" fill="#4E2B12"/>
+                        <rect x="41" y="51" width="5" height="9" fill="#4E2B12"/>
+                        <rect x="50" y="51" width="10" height="4" fill="#4E2B12"/>
+                        <rect x="54" y="56" width="6" height="4" fill="#4E2B12"/>
+                      </svg>
+                    </div>
+                    <div class="qr-caption">
+                      <strong data-bind="qrTitle">สแกนแอดไลน์ร้าน</strong>
+                      <span data-bind="qrSub">สอบถามราคาส่ง<br/>และสั่งทำตามสีได้ทันที</span>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Right Column: Contact Details + Service Note -->
+                <div class="back-right">
+                  <div>
+                    <div class="back-heading">
+                      <span>ช่องทางติดต่อและสั่งซื้อ</span>
+                      <svg class="back-bow-tiny" viewBox="0 0 44 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M19 11 C12 4, 4 6, 5 12 C6 16, 13 15, 19 13" stroke="#7A563B" stroke-width="1.3" stroke-linecap="round"/>
+                        <path d="M25 11 C32 4, 40 6, 39 12 C38 16, 31 15, 25 13" stroke="#7A563B" stroke-width="1.3" stroke-linecap="round"/>
+                        <path d="M20 14 L14 22 M24 14 L30 22" stroke="#7A563B" stroke-width="1.2" stroke-linecap="round"/>
+                        <rect x="19" y="9.5" width="6" height="5" rx="1.8" stroke="#7A563B" stroke-width="1.3"/>
+                      </svg>
+                    </div>
+
+                    <ul class="contact-list">
+                      <li class="contact-item" data-row="phone">
+                        <span class="contact-icon">
+                          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+                        </span>
+                        <div class="contact-text">
+                          <span class="contact-label">โทรศัพท์</span>
+                          <span class="contact-val" data-bind="phone">08X-XXX-XXXX</span>
+                        </div>
+                      </li>
+
+                      <li class="contact-item" data-row="line">
+                        <span class="contact-icon">
+                          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+                        </span>
+                        <div class="contact-text">
+                          <span class="contact-label">Line ร้าน / สั่งซื้อ–ขายส่ง</span>
+                          <span class="contact-val" data-bind="line">@bunnybear.bow</span>
+                        </div>
+                      </li>
+
+                      <li class="contact-item" data-row="instagram">
+                        <span class="contact-icon">
+                          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+                        </span>
+                        <div class="contact-text">
+                          <span class="contact-label">Instagram (ชมสีและผลงาน)</span>
+                          <span class="contact-val" data-bind="instagram">@bunnybear.hairbow</span>
+                        </div>
+                      </li>
+
+                      <li class="contact-item" data-row="social">
+                        <span class="contact-icon">
+                          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+                        </span>
+                        <div class="contact-text">
+                          <span class="contact-label">TikTok / Facebook</span>
+                          <span class="contact-val" data-bind="social">Bunny Bear Hair Bow</span>
+                        </div>
+                      </li>
+                    </ul>
+                  </div>
+
+                  <div class="back-footer-note" data-bind="footerNote">
+                    จำหน่ายปลีก–ส่ง · รับทำโบว์ตามสี/ธีมงาน มีให้เลือกกว่า 10 เฉดสี
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3D Interactive Flip View -->
+        <div class="flip-scene" id="flipScene">
+          <div class="flip-card-3d" id="flipCard3d" title="คลิกเพื่อพลิกดูด้านหน้า-ด้านหลัง">
+            <div class="flip-face flip-face-front" id="flipFrontHost"></div>
+            <div class="flip-face flip-face-back" id="flipBackHost"></div>
+          </div>
+          <button class="btn" id="btnFlipToggle">คลิกเพื่อพลิกนามบัตร ↻</button>
+        </div>
+
+        <!-- A4 10-up Sheet Live Preview -->
+        <div class="a4-preview-scene" id="a4PreviewScene">
+          <div class="a4-preview-note">
+            จัดหน้า <strong>A4 (210 × 297 มม.) · 2 คอลัมน์ × 5 แถว = 10 ใบ/แผ่น</strong> กึ่งกลางเป๊ะ (ซ้าย–ขวา 15 มม. / บน–ล่าง 11 มม.) สำหรับพิมพ์หน้า–หลังลงกระดาษแข็ง
+          </div>
+          <div class="a4-sheets-row">
+            <div class="a4-sheet-wrapper">
+              <span class="slot-label">A4 หน้า 1 · ด้านหน้า (10 ใบ)</span>
+              <div class="a4-sheet-viewport">
+                <div class="a4-sheet-scale" id="a4PreviewFront"></div>
+              </div>
+            </div>
+            <div class="a4-sheet-wrapper">
+              <span class="slot-label">A4 หน้า 2 · ด้านหลัง (10 ใบ)</span>
+              <div class="a4-sheet-viewport">
+                <div class="a4-sheet-scale" id="a4PreviewBack"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Right: Live Editor Sidebar -->
+    <aside class="editor-panel">
+      <div class="panel-title">
+        <h2>ปรับแต่งข้อมูลนามบัตร</h2>
+        <span>อัปเดตทันที</span>
+      </div>
+
+      <div class="field-group">
+        <div class="field-section-label">รูปโบว์ของจริงด้านหน้า (Real Bow)</div>
+        <div class="swatch-row" style="grid-template-columns: repeat(2, 1fr);">
+          <button class="swatch-btn active" data-bow="card-assets/bow-old-rose.png">
+            <span class="swatch-dot" style="background: #D49A93;"></span>
+            โบว์โอรส (จริง)
+          </button>
+          <button class="swatch-btn" data-bow="card-assets/bow-dark-walnut.png">
+            <span class="swatch-dot" style="background: #4E2B12;"></span>
+            โบว์น้ำตาลเข้ม (จริง)
+          </button>
+          <button class="swatch-btn" data-bow="card-assets/bow-light-pink.png">
+            <span class="swatch-dot" style="background: #F0CED5;"></span>
+            โบว์ชมพูอ่อน (จริง)
+          </button>
+          <button class="swatch-btn" data-bow="none">
+            <span class="swatch-dot" style="background: #F7F3EC; border-style: dashed;"></span>
+            ลายเส้นมินิมอล
+          </button>
+        </div>
+        <div class="upload-row">
+          <label class="upload-btn" for="bowUpload">อัปโหลดรูปโบว์อื่นจากเครื่อง</label>
+          <input type="file" id="bowUpload" accept="image/*" hidden />
+        </div>
+      </div>
+
+      <div class="field-group">
+        <div class="field-section-label">โทนสีกระดาษ (Colorway)</div>
+        <div class="swatch-row">
+          <button class="swatch-btn active" data-theme="default">
+            <span class="swatch-dot" style="background: linear-gradient(90deg, #F7F3EC 50%, #E3D9CD 50%);"></span>
+            Warm Arch
+          </button>
+          <button class="swatch-btn" data-theme="theme-rose">
+            <span class="swatch-dot" style="background: linear-gradient(90deg, #F7F3EC 50%, #EED9D4 50%);"></span>
+            Old Rose
+          </button>
+          <button class="swatch-btn" data-theme="theme-walnut">
+            <span class="swatch-dot" style="background: linear-gradient(90deg, #F7F3EC 50%, #4A2811 50%);"></span>
+            Dark Walnut
+          </button>
+        </div>
+      </div>
+
+      <div class="field-group">
+        <div class="field-section-label">ด้านหน้า (Brand Front)</div>
+        <div class="field">
+          <label for="inBrandName">ชื่อแบรนด์</label>
+          <input type="text" id="inBrandName" value="BUNNY BEAR" data-target="brandName" />
+        </div>
+        <div class="field">
+          <label for="inBrandSub">คำรอง (Script)</label>
+          <input type="text" id="inBrandSub" value="Hair Bow" data-target="brandSub" />
+        </div>
+        <div class="field">
+          <label for="inTagline">คำโปรยด้านล่าง</label>
+          <input type="text" id="inTagline" value="โบว์ริบบิ้นผ้าซาตินทำมือ · ปลีก–ส่ง · รับทำตามสั่ง" data-target="tagline" />
+        </div>
+      </div>
+
+      <div class="field-group">
+        <div class="field-section-label">ด้านหลัง (ช่องทางติดต่อ &amp; บริการ)</div>
+        <div class="field">
+          <label for="inOwnerName">หัวข้อสินค้า</label>
+          <input type="text" id="inOwnerName" value="โบว์ติดผมผ้าซาตินทำมือ" data-target="ownerName" />
+        </div>
+        <div class="field">
+          <label for="inOwnerRole">บริการหลัก</label>
+          <input type="text" id="inOwnerRole" value="จำหน่ายปลีก–ส่ง · รับทำตามสั่งเลือกสีได้" data-target="ownerRole" />
+        </div>
+        <div class="field">
+          <label for="inPhone">เบอร์โทรศัพท์ (เว้นว่างเพื่อซ่อน)</label>
+          <input type="text" id="inPhone" value="08X-XXX-XXXX" data-target="phone" />
+        </div>
+        <div class="field">
+          <label for="inLine">Line OA / Line ID</label>
+          <input type="text" id="inLine" value="@bunnybear.bow" data-target="line" />
+        </div>
+        <div class="field">
+          <label for="inInstagram">Instagram</label>
+          <input type="text" id="inInstagram" value="@bunnybear.hairbow" data-target="instagram" />
+        </div>
+        <div class="field">
+          <label for="inSocial">TikTok / Facebook</label>
+          <input type="text" id="inSocial" value="Bunny Bear Hair Bow" data-target="social" />
+        </div>
+        <div class="field">
+          <label for="inFooter">ข้อความท้ายการ์ด (บริการพิเศษ)</label>
+          <textarea id="inFooter" rows="2" data-target="footerNote">จำหน่ายปลีก–ส่ง · รับทำโบว์ตามสี/ธีมงาน มีให้เลือกกว่า 10 เฉดสี</textarea>
+        </div>
+      </div>
+
+      <div class="field-group">
+        <div class="field-section-label">QR Code ร้าน (Line / IG / Shopee)</div>
+        <div class="upload-row">
+          <label class="upload-btn" for="qrUpload">อัปโหลดรูป QR Code ของร้าน</label>
+          <input type="file" id="qrUpload" accept="image/*" hidden />
+        </div>
+      </div>
+
+      <div class="print-tips">
+        <strong>วิธีปริ้นบนกระดาษแข็ง A4 (250–300 แกรม)</strong>
+        • กดปุ่ม <b>Export / ปริ้นกระดาษแข็ง A4</b> (ได้ 2 หน้า: หน้า 1 ด้านหน้า 10 ใบ, หน้า 2 ด้านหลัง 10 ใบ)<br/>
+        • ตั้งค่าพิมพ์: <b>Paper: A4</b> · <b>Scale: 100% (Actual size)</b> · <b>Margins: None</b> · เปิด <b>Background graphics</b><br/>
+        • พิมพ์ 2 หน้าเลือก <b>Flip on Long Edge (พลิกด้านยาว)</b> หรือกลับกระดาษป้อนใหม่ตำแหน่งจะตรงกันเป๊ะ<br/>
+        • วางไม้บรรทัดเหล็กตามขีดมาร์กนอกขอบ แล้วกรีดเพียง 9 เส้น (แนวตั้ง 3 + แนวนอน 6) ได้นามบัตร 10 ใบทันที!
+      </div>
+    </aside>
+  </main>
+
+  <!-- Dedicated A4 10-up Print Root (Populated dynamically before print) -->
+  <div class="a4-print-root" id="a4PrintRoot"></div>
+
+  <script>
+    const stage = document.getElementById('canvasStage');
+    const flipCard = document.getElementById('flipCard3d');
+    const flipFrontHost = document.getElementById('flipFrontHost');
+    const flipBackHost = document.getElementById('flipBackHost');
+    const a4PreviewFront = document.getElementById('a4PreviewFront');
+    const a4PreviewBack = document.getElementById('a4PreviewBack');
+    const a4PrintRoot = document.getElementById('a4PrintRoot');
+    let currentTheme = 'default';
+
+    // Sync live text inputs to cards
+    const inputs = document.querySelectorAll('[data-target]');
+    const defaults = {};
+    inputs.forEach(el => { defaults[el.id] = el.value; });
+
+    function syncBindings() {
+      inputs.forEach(input => {
+        const key = input.dataset.target;
+        const val = input.value.trim();
+        document.querySelectorAll(`[data-bind="${key}"]`).forEach(node => {
+          node.textContent = val;
+        });
+        document.querySelectorAll(`[data-row="${key}"]`).forEach(row => {
+          row.classList.toggle('hidden', val === '');
+        });
+      });
+      refreshFlipClones();
+      if (stage.classList.contains('view-a4')) refreshA4Previews();
+    }
+
+    inputs.forEach(input => input.addEventListener('input', syncBindings));
+
+    // View toggle (Both vs 3D Flip vs A4 Preview)
+    document.querySelectorAll('[data-view]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('[data-view]').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        const mode = btn.dataset.view;
+        stage.classList.toggle('view-flip', mode === 'flip');
+        stage.classList.toggle('view-a4', mode === 'a4');
+        if (mode === 'flip') refreshFlipClones();
+        if (mode === 'a4') refreshA4Previews();
+      });
+    });
+
+    function refreshFlipClones() {
+      flipFrontHost.innerHTML = '';
+      flipBackHost.innerHTML = '';
+      const fClone = document.getElementById('cardFront').cloneNode(true);
+      const bClone = document.getElementById('cardBack').cloneNode(true);
+      fClone.removeAttribute('id');
+      bClone.removeAttribute('id');
+      flipFrontHost.appendChild(fClone);
+      flipBackHost.appendChild(bClone);
+    }
+
+    function buildA4CropSvg() {
+      const xs = [15, 105, 195];
+      const ys = [11, 66, 121, 176, 231, 286];
+      const lines = [];
+      xs.forEach(x => {
+        lines.push(`<line x1="${x}" y1="3" x2="${x}" y2="9" />`);
+        lines.push(`<line x1="${x}" y1="288" x2="${x}" y2="294" />`);
+      });
+      ys.forEach(y => {
+        lines.push(`<line x1="5" y1="${y}" x2="13" y2="${y}" />`);
+        lines.push(`<line x1="197" y1="${y}" x2="205" y2="${y}" />`);
+      });
+      return `<svg class="a4-crop-svg" viewBox="0 0 210 297" xmlns="http://www.w3.org/2000/svg" stroke="#4E2B12" stroke-width="0.22" opacity="0.72">${lines.join('')}</svg>`;
+    }
+
+    function createA4PageElement(sourceCardId, pageLabel) {
+      const page = document.createElement('div');
+      page.className = 'a4-page' + (currentTheme !== 'default' ? ' ' + currentTheme : '');
+
+      const showGuides = document.getElementById('toggleBleed').checked;
+      const grid = document.createElement('div');
+      grid.className = 'a4-grid' + (showGuides ? ' with-cut-lines' : '');
+
+      const src = document.getElementById(sourceCardId);
+      for (let i = 0; i < 10; i++) {
+        const clone = src.cloneNode(true);
+        clone.removeAttribute('id');
+        grid.appendChild(clone);
+      }
+
+      page.appendChild(grid);
+      if (showGuides) {
+        page.insertAdjacentHTML('beforeend', buildA4CropSvg());
+      }
+      page.insertAdjacentHTML(
+        'beforeend',
+        `<div class="a4-page-footer"><span>BUNNY BEAR Hair Bow · 90×55mm (10 ใบ/แผ่น A4)</span><span>${pageLabel} · Scale 100%</span></div>`
+      );
+      return page;
+    }
+
+    function refreshA4Previews() {
+      a4PreviewFront.innerHTML = '';
+      a4PreviewBack.innerHTML = '';
+      a4PreviewFront.appendChild(createA4PageElement('cardFront', 'หน้า 1/2 · ด้านหน้า (Front)'));
+      a4PreviewBack.appendChild(createA4PageElement('cardBack', 'หน้า 2/2 · ด้านหลัง (Back)'));
+    }
+
+    function setDynamicPageRule(cssRule) {
+      let styleEl = document.getElementById('dynamicPageRule');
+      if (!styleEl) {
+        styleEl = document.createElement('style');
+        styleEl.id = 'dynamicPageRule';
+        document.head.appendChild(styleEl);
+      }
+      styleEl.textContent = cssRule;
+    }
+
+    flipCard.addEventListener('click', () => flipCard.classList.toggle('is-flipped'));
+    document.getElementById('btnFlipToggle').addEventListener('click', () => flipCard.classList.toggle('is-flipped'));
+
+    // Bleed / crop marks toggle
+    document.getElementById('toggleBleed').addEventListener('change', (e) => {
+      stage.classList.toggle('show-bleed', e.target.checked);
+      if (stage.classList.contains('view-a4')) refreshA4Previews();
+    });
+
+    // Colorway theme switcher
+    document.querySelectorAll('[data-theme]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('[data-theme]').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        currentTheme = btn.dataset.theme;
+        stage.classList.remove('theme-rose', 'theme-walnut');
+        if (currentTheme !== 'default') {
+          stage.classList.add(currentTheme);
+        }
+        if (stage.classList.contains('view-a4')) refreshA4Previews();
+      });
+    });
+
+    // Real Bow Photo switcher & custom upload
+    const cardFrontEl = document.getElementById('cardFront');
+    const frontBowImg = document.getElementById('frontBowImg');
+
+    document.querySelectorAll('[data-bow]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('[data-bow]').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        const src = btn.dataset.bow;
+        if (src === 'none') {
+          cardFrontEl.classList.remove('has-photo');
+        } else {
+          frontBowImg.src = src;
+          cardFrontEl.classList.add('has-photo');
+        }
+        refreshFlipClones();
+        if (stage.classList.contains('view-a4')) refreshA4Previews();
+      });
+    });
+
+    document.getElementById('bowUpload').addEventListener('change', (e) => {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (ev) => {
+        document.querySelectorAll('[data-bow]').forEach(b => b.classList.remove('active'));
+        frontBowImg.src = ev.target.result;
+        cardFrontEl.classList.add('has-photo');
+        refreshFlipClones();
+        if (stage.classList.contains('view-a4')) refreshA4Previews();
+      };
+      reader.readAsDataURL(file);
+    });
+
+    // QR Code image upload
+    const defaultQrHtml = document.getElementById('qrDisplay').innerHTML;
+    document.getElementById('qrUpload').addEventListener('change', (e) => {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (ev) => {
+        document.getElementById('qrDisplay').innerHTML = `<img src="${ev.target.result}" alt="Shop QR Code" />`;
+        refreshFlipClones();
+        if (stage.classList.contains('view-a4')) refreshA4Previews();
+      };
+      reader.readAsDataURL(file);
+    });
+
+    // Reset button
+    document.getElementById('btnReset').addEventListener('click', () => {
+      inputs.forEach(el => { el.value = defaults[el.id]; });
+      document.getElementById('qrDisplay').innerHTML = defaultQrHtml;
+      document.querySelector('[data-theme="default"]').click();
+      syncBindings();
+    });
+
+    // Export / Print A4 Cardstock (10-up Front + Back)
+    document.getElementById('btnPrintA4').addEventListener('click', () => {
+      a4PrintRoot.innerHTML = '';
+      a4PrintRoot.appendChild(createA4PageElement('cardFront', 'หน้า 1/2 · ด้านหน้า (Front)'));
+      a4PrintRoot.appendChild(createA4PageElement('cardBack', 'หน้า 2/2 · ด้านหลัง (Back)'));
+      document.body.classList.remove('print-mode-single');
+      document.body.classList.add('print-mode-a4');
+      setDynamicPageRule('@page { size: A4 portrait; margin: 0; }');
+      window.print();
+    });
+
+    // Export / Print Single Card (90×55mm + 3mm bleed)
+    document.getElementById('btnPrintSingle').addEventListener('click', () => {
+      stage.classList.remove('view-flip', 'view-a4');
+      document.querySelector('[data-view="both"]').click();
+      document.body.classList.remove('print-mode-a4');
+      document.body.classList.add('print-mode-single');
+      setDynamicPageRule('@page { size: 96mm 61mm; margin: 0; }');
+      window.print();
+    });
+
+    syncBindings();
+  </script>
+</body>
+</html>

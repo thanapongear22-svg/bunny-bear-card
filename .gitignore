@@ -1,0 +1,7 @@
+# Ignore large raw media & source archives (only deploy web card files)
+*.mov
+*.zip
+01 *.png
+11.png
+12.png
+Brown Illustrative Coming Soon Animated Social Media/
