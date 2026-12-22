@@ -1,0 +1,929 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BUNNY BEAR Hair Bow — ระบบหลังบ้านจัดการออเดอร์</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=DM+Sans:wght@400;500;600;700&family=Noto+Sans+Thai:wght@300;400;500;600;700&family=Pinyon+Script&display=swap"
+    rel="stylesheet"
+  />
+  <style>
+    :root {
+      --bg-cream: #F7F3EC;
+      --bg-warm: #EFE9DF;
+      --bg-card: #FDFBF7;
+      --border-soft: #DFD5C8;
+      --ink-walnut: #4E2B12;
+      --ink-cocoa: #7A563B;
+      --ink-muted: #9C836E;
+      --accent-rose: #C88B83;
+      --shadow-soft: 0 14px 32px -14px rgba(78, 43, 18, 0.16);
+      --st-pending-bg: #FEF3C7;
+      --st-pending-ink: #92400E;
+      --st-making-bg: #DBEAFE;
+      --st-making-ink: #1E40AF;
+      --st-shipped-bg: #DCFCE7;
+      --st-shipped-ink: #166534;
+      --st-cancelled-bg: #FEE2E2;
+      --st-cancelled-ink: #991B1B;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Noto Sans Thai', 'DM Sans', sans-serif;
+      background: var(--bg-cream);
+      color: var(--ink-walnut);
+      min-height: 100vh;
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    button, input, select, textarea { font-family: inherit; }
+    button { cursor: pointer; }
+    a { color: inherit; text-decoration: none; }
+
+    .container {
+      width: 100%;
+      max-width: min(1640px, 94vw);
+      margin: 0 auto;
+      padding: 0 clamp(14px, 2.4vw, 40px);
+    }
+
+    /* PIN Login Gate */
+    .login-wrap {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .login-card {
+      width: 100%;
+      max-width: 390px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-soft);
+      border-radius: 24px;
+      padding: 34px 28px;
+      box-shadow: var(--shadow-soft);
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .login-brand {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      line-height: 1.1;
+    }
+
+    .login-sub {
+      font-family: 'Pinyon Script', cursive;
+      font-size: 1.45rem;
+      color: var(--accent-rose);
+      margin-top: -10px;
+    }
+
+    .pin-input {
+      width: 100%;
+      text-align: center;
+      font-size: 1.4rem;
+      letter-spacing: 0.3em;
+      padding: 12px 16px;
+      border-radius: 14px;
+      border: 1.5px solid var(--border-soft);
+      background: #fff;
+      color: var(--ink-walnut);
+    }
+
+    .pin-input:focus {
+      outline: none;
+      border-color: var(--ink-walnut);
+    }
+
+    .btn-primary {
+      background: var(--ink-walnut);
+      color: var(--bg-cream);
+      border: none;
+      border-radius: 999px;
+      padding: 11px 20px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      transition: background 0.2s ease, transform 0.15s ease;
+    }
+
+    .btn-primary:hover { background: #643919; transform: translateY(-1px); }
+
+    .btn-outline {
+      background: #fff;
+      color: var(--ink-walnut);
+      border: 1px solid var(--border-soft);
+      border-radius: 999px;
+      padding: 8px 14px;
+      font-size: 0.82rem;
+      font-weight: 500;
+    }
+
+    .btn-outline:hover { border-color: var(--ink-cocoa); }
+
+    .login-error {
+      color: #991B1B;
+      font-size: 0.82rem;
+      min-height: 1.2em;
+    }
+
+    /* Top Header */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: rgba(247, 243, 236, 0.9);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border-soft);
+    }
+
+    .topbar-inner {
+      min-height: 68px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      padding: 10px 0;
+    }
+
+    .brand-lockup {
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .brand-lockup h1 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.5rem;
+      letter-spacing: 0.12em;
+    }
+
+    .admin-badge {
+      font-size: 0.72rem;
+      font-weight: 600;
+      background: var(--bg-warm);
+      border: 1px solid var(--border-soft);
+      color: var(--ink-cocoa);
+      padding: 3px 10px;
+      border-radius: 999px;
+    }
+
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    /* Dashboard Body */
+    .dash-main {
+      padding: 24px 0 60px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: clamp(10px, 1.2vw, 18px);
+    }
+
+    @media (max-width: 1180px) {
+      .stats-grid { grid-template-columns: repeat(3, 1fr); }
+    }
+
+    @media (max-width: 580px) {
+      .stats-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    .stat-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-soft);
+      border-radius: 16px;
+      padding: 16px 18px;
+      box-shadow: 0 8px 20px -14px rgba(78, 43, 18, 0.16);
+    }
+
+    .stat-label {
+      font-size: 0.76rem;
+      color: var(--ink-muted);
+      font-weight: 500;
+    }
+
+    .stat-value {
+      font-family: 'DM Sans', 'Noto Sans Thai', sans-serif;
+      font-size: clamp(1.3rem, 1.8vw, 1.85rem);
+      font-weight: 700;
+      color: var(--ink-walnut);
+      margin-top: 4px;
+    }
+
+    /* Toolbar */
+    .toolbar {
+      background: var(--bg-card);
+      border: 1px solid var(--border-soft);
+      border-radius: 16px;
+      padding: 14px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .filter-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .filter-pill {
+      border: 1px solid var(--border-soft);
+      background: #fff;
+      color: var(--ink-cocoa);
+      border-radius: 999px;
+      padding: 6px 13px;
+      font-size: 0.8rem;
+      font-weight: 500;
+    }
+
+    .filter-pill.active {
+      background: var(--ink-walnut);
+      border-color: var(--ink-walnut);
+      color: var(--bg-cream);
+    }
+
+    .search-box {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex: 1;
+      max-width: 360px;
+      min-width: 220px;
+    }
+
+    .search-box input {
+      width: 100%;
+      padding: 8px 13px;
+      border-radius: 999px;
+      border: 1px solid var(--border-soft);
+      background: #fff;
+      font-size: 0.84rem;
+      color: var(--ink-walnut);
+    }
+
+    /* Orders List */
+    .orders-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(min(100%, 460px), 1fr));
+      gap: 16px;
+    }
+
+    .order-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-soft);
+      border-radius: 18px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      box-shadow: 0 10px 24px -18px rgba(78, 43, 18, 0.25);
+    }
+
+    .order-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border-soft);
+    }
+
+    .order-code {
+      font-size: 1.05rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+    }
+
+    .order-date {
+      font-size: 0.76rem;
+      color: var(--ink-muted);
+    }
+
+    .order-head-right {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 6px;
+    }
+
+    .order-total {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--ink-walnut);
+    }
+
+    .status-select {
+      border-radius: 999px;
+      border: 1px solid transparent;
+      padding: 4px 10px;
+      font-size: 0.76rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .status-select.pending { background: var(--st-pending-bg); color: var(--st-pending-ink); }
+    .status-select.making { background: var(--st-making-bg); color: var(--st-making-ink); }
+    .status-select.shipped { background: var(--st-shipped-bg); color: var(--st-shipped-ink); }
+    .status-select.cancelled { background: var(--st-cancelled-bg); color: var(--st-cancelled-ink); }
+
+    .customer-box {
+      background: #fff;
+      border: 1px solid var(--border-soft);
+      border-radius: 12px;
+      padding: 10px 12px;
+      font-size: 0.84rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+    }
+
+    .customer-box a {
+      color: #1E40AF;
+      text-decoration: underline;
+      font-weight: 600;
+    }
+
+    .items-box {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .item-line {
+      background: var(--bg-cream);
+      border-radius: 10px;
+      padding: 8px 10px;
+      font-size: 0.8rem;
+    }
+
+    .item-line-top {
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+      font-weight: 600;
+    }
+
+    .item-line-specs {
+      font-size: 0.74rem;
+      color: var(--ink-cocoa);
+      margin-top: 2px;
+    }
+
+    .note-box {
+      font-size: 0.78rem;
+      background: #FAF3EB;
+      border-left: 3px solid var(--accent-rose);
+      padding: 6px 10px;
+      border-radius: 6px;
+      color: var(--ink-cocoa);
+    }
+
+    .slip-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.78rem;
+      color: var(--ink-cocoa);
+    }
+
+    .slip-row img {
+      width: 58px;
+      height: 58px;
+      object-fit: cover;
+      border-radius: 8px;
+      border: 1px solid var(--border-soft);
+      cursor: zoom-in;
+    }
+
+    .tracking-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding-top: 8px;
+      border-top: 1px dashed var(--border-soft);
+      flex-wrap: wrap;
+    }
+
+    .tracking-input {
+      flex: 1;
+      min-width: 150px;
+      padding: 7px 11px;
+      border-radius: 999px;
+      border: 1px solid var(--border-soft);
+      background: #fff;
+      font-size: 0.8rem;
+      color: var(--ink-walnut);
+    }
+
+    .btn-del {
+      border: none;
+      background: #FEE2E2;
+      color: #991B1B;
+      border-radius: 999px;
+      padding: 7px 12px;
+      font-size: 0.76rem;
+      font-weight: 600;
+    }
+
+    .empty-state {
+      grid-column: 1 / -1;
+      text-align: center;
+      padding: 56px 20px;
+      background: var(--bg-card);
+      border: 1px dashed var(--border-soft);
+      border-radius: 18px;
+      color: var(--ink-muted);
+    }
+
+    /* Lightbox Modal */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      background: rgba(25, 14, 6, 0.82);
+      z-index: 90;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .lightbox.open { display: flex; }
+
+    .lightbox img {
+      max-width: 92vw;
+      max-height: 88vh;
+      border-radius: 12px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+    }
+
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: 24px;
+      transform: translateX(-50%) translateY(16px);
+      background: var(--ink-walnut);
+      color: var(--bg-cream);
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.25s ease;
+      z-index: 95;
+    }
+
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+    .hidden { display: none !important; }
+  </style>
+</head>
+<body>
+  <!-- PIN Login Gate -->
+  <section class="login-wrap" id="loginView">
+    <form class="login-card" id="loginForm">
+      <div class="login-brand">BUNNY BEAR</div>
+      <div class="login-sub">Order Admin</div>
+      <p style="font-size:0.86rem; color:var(--ink-cocoa);">กรอกรหัส PIN เพื่อเข้าสู่ระบบจัดการออเดอร์</p>
+      <input class="pin-input" id="pinInput" type="password" inputmode="numeric" placeholder="••••" autocomplete="current-password" required />
+      <div class="login-error" id="loginError"></div>
+      <button class="btn-primary" type="submit">เข้าสู่ระบบหลังบ้าน</button>
+      <a href="index.html" style="font-size:0.8rem; color:var(--ink-muted); text-decoration:underline;">← กลับหน้าหน้าร้าน</a>
+    </form>
+  </section>
+
+  <!-- Admin Dashboard -->
+  <div id="dashboardView" class="hidden">
+    <header class="topbar">
+      <div class="container topbar-inner">
+        <div class="brand-lockup">
+          <h1>BUNNY BEAR</h1>
+          <span class="admin-badge">ระบบหลังบ้านรับออเดอร์</span>
+        </div>
+        <div class="topbar-actions">
+          <a href="index.html" class="btn-outline">หน้าร้าน</a>
+          <a href="bunny-bear-business-card.html" class="btn-outline">นามบัตร</a>
+          <button type="button" class="btn-outline" id="btnRefresh">↻ รีเฟรช</button>
+          <button type="button" class="btn-outline" id="btnExportCsv">⬇ Export CSV</button>
+          <button type="button" class="btn-outline" id="btnLogout">ออกจากระบบ</button>
+        </div>
+      </div>
+    </header>
+
+    <main class="container dash-main">
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-label">ออเดอร์ทั้งหมด</div>
+          <div class="stat-value" id="statTotal">0</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">รอทำ / รอตรวจสอบ</div>
+          <div class="stat-value" id="statPending" style="color:#92400E;">0</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">กำลังทำ</div>
+          <div class="stat-value" id="statMaking" style="color:#1E40AF;">0</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">จัดส่งแล้ว</div>
+          <div class="stat-value" id="statShipped" style="color:#166534;">0</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">ยอดขายวันนี้</div>
+          <div class="stat-value" id="statTodayRev">฿0</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">ยอดขายรวมสุทธิ</div>
+          <div class="stat-value" id="statTotalRev">฿0</div>
+        </div>
+      </div>
+
+      <div class="toolbar">
+        <div class="filter-pills" id="statusFilters">
+          <button type="button" class="filter-pill active" data-status="all">ทั้งหมด</button>
+          <button type="button" class="filter-pill" data-status="pending">รอทำ / รอตรวจ</button>
+          <button type="button" class="filter-pill" data-status="making">กำลังทำ</button>
+          <button type="button" class="filter-pill" data-status="shipped">จัดส่งแล้ว</button>
+          <button type="button" class="filter-pill" data-status="cancelled">ยกเลิก</button>
+        </div>
+        <div class="search-box">
+          <input type="search" id="searchInput" placeholder="ค้นหาเลขที่ออเดอร์ / ชื่อ / เบอร์โทร..." />
+        </div>
+      </div>
+
+      <div class="orders-grid" id="ordersGrid"></div>
+    </main>
+  </div>
+
+  <!-- Slip Lightbox -->
+  <div class="lightbox" id="lightbox">
+    <img id="lightboxImg" alt="สลิปโอนเงินขนาดเต็ม" />
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    const API_BASE = 'https://bunny-bear-orders.thanapon-gear22.workers.dev';
+    const PIN_KEY = 'bunny_bear_admin_pin';
+    const STATUS_LABELS = {
+      pending: 'รอทำ / รอตรวจ',
+      making: 'กำลังทำ',
+      shipped: 'จัดส่งแล้ว',
+      cancelled: 'ยกเลิก',
+    };
+
+    let currentPin = sessionStorage.getItem(PIN_KEY) || '';
+    let currentStatus = 'all';
+    let currentSearch = '';
+    let latestOrders = [];
+
+    function esc(str) {
+      return String(str ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    let toastTimer;
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.remove('show'), 2400);
+    }
+
+    function formatThaiDate(iso) {
+      if (!iso) return '-';
+      try {
+        return new Intl.DateTimeFormat('th-TH', {
+          dateStyle: 'medium',
+          timeStyle: 'short',
+          timeZone: 'Asia/Bangkok',
+        }).format(new Date(iso));
+      } catch (_) {
+        return iso;
+      }
+    }
+
+    function showLogin(errMsg = '') {
+      document.getElementById('loginView').classList.remove('hidden');
+      document.getElementById('dashboardView').classList.add('hidden');
+      document.getElementById('loginError').textContent = errMsg;
+    }
+
+    function showDashboard() {
+      document.getElementById('loginView').classList.add('hidden');
+      document.getElementById('dashboardView').classList.remove('hidden');
+    }
+
+    async function verifyPin(pin) {
+      const res = await fetch(`${API_BASE}/api/admin/login`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ pin }),
+      });
+      return res.ok;
+    }
+
+    async function loadOrders() {
+      if (!currentPin) return showLogin();
+      const params = new URLSearchParams();
+      if (currentStatus && currentStatus !== 'all') params.set('status', currentStatus);
+      if (currentSearch.trim()) params.set('q', currentSearch.trim());
+
+      try {
+        const res = await fetch(`${API_BASE}/api/admin/orders?${params.toString()}`, {
+          headers: { 'X-Admin-Pin': currentPin },
+        });
+        if (res.status === 401) {
+          sessionStorage.removeItem(PIN_KEY);
+          currentPin = '';
+          return showLogin('รหัส PIN ไม่ถูกต้อง หรือหมดอายุ');
+        }
+        const data = await res.json();
+        if (!res.ok || !data.ok) throw new Error(data.error || 'โหลดข้อมูลไม่สำเร็จ');
+
+        latestOrders = data.orders || [];
+        renderStats(data.stats || {});
+        renderOrders(latestOrders);
+      } catch (err) {
+        showToast(err.message || 'ไม่สามารถโหลดรายการออเดอร์ได้');
+      }
+    }
+
+    function renderStats(s) {
+      document.getElementById('statTotal').textContent = s.total_orders || 0;
+      document.getElementById('statPending').textContent = s.pending_count || 0;
+      document.getElementById('statMaking').textContent = s.making_count || 0;
+      document.getElementById('statShipped').textContent = s.shipped_count || 0;
+      document.getElementById('statTodayRev').textContent = `฿${Number(s.today_revenue || 0).toLocaleString()}`;
+      document.getElementById('statTotalRev').textContent = `฿${Number(s.total_revenue || 0).toLocaleString()}`;
+    }
+
+    function renderOrders(orders) {
+      const grid = document.getElementById('ordersGrid');
+      if (orders.length === 0) {
+        grid.innerHTML = `<div class="empty-state">ยังไม่มีออเดอร์ในหมวดนี้ครับ</div>`;
+        return;
+      }
+
+      grid.innerHTML = orders.map((o) => {
+        const itemsHtml = (o.items || []).map((it) => `
+          <div class="item-line">
+            <div class="item-line-top">
+              <span>${esc(it.title)} × ${Number(it.qty || 1)}</span>
+              <span>฿${(Number(it.unitPrice || 0) * Number(it.qty || 1)).toLocaleString()}</span>
+            </div>
+            <div class="item-line-specs">${esc(it.specs || '')}</div>
+          </div>
+        `).join('');
+
+        const slipHtml = o.slip_data ? `
+          <div class="slip-row">
+            <img src="${o.slip_data}" alt="สลิป ${esc(o.order_code)}" data-slip-preview="1" />
+            <span>คลิกที่รูปเพื่อดูสลิปโอนเงินขนาดเต็ม</span>
+          </div>
+        ` : `<div class="slip-row" style="color:var(--ink-muted);">ไม่ได้แนบสลิปโอนเงิน</div>`;
+
+        return `
+          <article class="order-card" data-id="${o.id}">
+            <div class="order-head">
+              <div>
+                <div class="order-code">${esc(o.order_code)}</div>
+                <div class="order-date">${esc(formatThaiDate(o.created_at))} · ${Number(o.total_items || 0)} ชิ้น</div>
+              </div>
+              <div class="order-head-right">
+                <div class="order-total">฿${Number(o.total_price || 0).toLocaleString()}</div>
+                <select class="status-select ${esc(o.status)}" data-status-select="${o.id}">
+                  <option value="pending" ${o.status === 'pending' ? 'selected' : ''}>รอทำ / รอตรวจ</option>
+                  <option value="making" ${o.status === 'making' ? 'selected' : ''}>กำลังทำ</option>
+                  <option value="shipped" ${o.status === 'shipped' ? 'selected' : ''}>จัดส่งแล้ว</option>
+                  <option value="cancelled" ${o.status === 'cancelled' ? 'selected' : ''}>ยกเลิก</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="customer-box">
+              <div>
+                <strong>${esc(o.customer_name)}</strong> ·
+                <a href="tel:${esc(o.customer_phone)}">${esc(o.customer_phone)}</a>
+                <div style="font-size:0.78rem; color:var(--ink-cocoa); margin-top:3px;">${esc(o.customer_address)}</div>
+              </div>
+              <button type="button" class="btn-outline" style="flex-shrink:0;" data-copy-addr="${o.id}">คัดลอกที่อยู่</button>
+            </div>
+
+            <div class="items-box">${itemsHtml}</div>
+
+            ${o.customer_note ? `<div class="note-box"><strong>หมายเหตุ:</strong> ${esc(o.customer_note)}</div>` : ''}
+
+            ${slipHtml}
+
+            <div class="tracking-row">
+              <input type="text" class="tracking-input" data-track-input="${o.id}" value="${esc(o.tracking_no || '')}" placeholder="เลขพัสดุ (เช่น TH123456...)" />
+              <button type="button" class="btn-outline" data-save-track="${o.id}">บันทึกเลขพัสดุ</button>
+              <button type="button" class="btn-del" data-del-order="${o.id}">ลบ</button>
+            </div>
+          </article>
+        `;
+      }).join('');
+
+      grid.querySelectorAll('[data-status-select]').forEach((sel) => {
+        sel.addEventListener('change', async () => {
+          const id = sel.dataset.statusSelect;
+          const nextStatus = sel.value;
+          sel.className = `status-select ${nextStatus}`;
+          await patchOrder(id, { status: nextStatus }, `อัปเดตสถานะเป็น "${STATUS_LABELS[nextStatus]}" แล้ว`);
+        });
+      });
+
+      grid.querySelectorAll('[data-save-track]').forEach((btn) => {
+        btn.addEventListener('click', async () => {
+          const id = btn.dataset.saveTrack;
+          const val = grid.querySelector(`[data-track-input="${id}"]`).value.trim();
+          await patchOrder(id, { tracking_no: val }, 'บันทึกเลขพัสดุเรียบร้อย');
+        });
+      });
+
+      grid.querySelectorAll('[data-copy-addr]').forEach((btn) => {
+        btn.addEventListener('click', async () => {
+          const o = latestOrders.find((x) => String(x.id) === btn.dataset.copyAddr);
+          if (!o) return;
+          const text = `${o.customer_name}\nโทร: ${o.customer_phone}\n${o.customer_address}`;
+          try {
+            await navigator.clipboard.writeText(text);
+            showToast(`คัดลอกที่อยู่ ${o.order_code} แล้ว`);
+          } catch (_) {
+            prompt('คัดลอกชื่อ–ที่อยู่ด้านล่าง:', text);
+          }
+        });
+      });
+
+      grid.querySelectorAll('[data-del-order]').forEach((btn) => {
+        btn.addEventListener('click', async () => {
+          const id = btn.dataset.delOrder;
+          const o = latestOrders.find((x) => String(x.id) === id);
+          if (!confirm(`ต้องการลบออเดอร์ ${o?.order_code || id} ใช่หรือไม่?`)) return;
+          try {
+            const res = await fetch(`${API_BASE}/api/admin/orders/${id}`, {
+              method: 'DELETE',
+              headers: { 'X-Admin-Pin': currentPin },
+            });
+            if (!res.ok) throw new Error('ลบไม่สำเร็จ');
+            showToast('ลบออเดอร์แล้ว');
+            loadOrders();
+          } catch (err) {
+            showToast(err.message);
+          }
+        });
+      });
+
+      grid.querySelectorAll('[data-slip-preview]').forEach((img) => {
+        img.addEventListener('click', () => {
+          document.getElementById('lightboxImg').src = img.src;
+          document.getElementById('lightbox').classList.add('open');
+        });
+      });
+    }
+
+    async function patchOrder(id, payload, okMessage) {
+      try {
+        const res = await fetch(`${API_BASE}/api/admin/orders/${id}`, {
+          method: 'PATCH',
+          headers: {
+            'Content-Type': 'application/json',
+            'X-Admin-Pin': currentPin,
+          },
+          body: JSON.stringify(payload),
+        });
+        const data = await res.json();
+        if (!res.ok || !data.ok) throw new Error(data.error || 'อัปเดตไม่สำเร็จ');
+        showToast(okMessage);
+        loadOrders();
+      } catch (err) {
+        showToast(err.message);
+      }
+    }
+
+    function exportCsv() {
+      if (latestOrders.length === 0) {
+        showToast('ไม่มีข้อมูลสำหรับ Export');
+        return;
+      }
+      const csvCell = (v) => `"${String(v ?? '').replace(/"/g, '""')}"`;
+      const header = ['Order Code', 'Date', 'Status', 'Customer Name', 'Phone', 'Address', 'Items', 'Qty', 'Total Price', 'Tracking No', 'Note'];
+      const rows = latestOrders.map((o) => {
+        const itemText = (o.items || []).map((i) => `${i.title} x${i.qty} (${i.specs})`).join(' | ');
+        return [
+          o.order_code,
+          formatThaiDate(o.created_at),
+          STATUS_LABELS[o.status] || o.status,
+          o.customer_name,
+          o.customer_phone,
+          o.customer_address,
+          itemText,
+          o.total_items,
+          o.total_price,
+          o.tracking_no || '',
+          o.customer_note || '',
+        ].map(csvCell).join(',');
+      });
+      const csvContent = '\uFEFF' + [header.map(csvCell).join(','), ...rows].join('\r\n');
+      const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `bunny-bear-orders-${new Date().toISOString().slice(0, 10)}.csv`;
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast('ดาวน์โหลดไฟล์ CSV เรียบร้อย');
+    }
+
+    // Events
+    document.getElementById('loginForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const pin = document.getElementById('pinInput').value.trim();
+      document.getElementById('loginError').textContent = '';
+      try {
+        const ok = await verifyPin(pin);
+        if (!ok) {
+          document.getElementById('loginError').textContent = 'รหัส PIN ไม่ถูกต้อง กรุณาลองใหม่';
+          return;
+        }
+        currentPin = pin;
+        sessionStorage.setItem(PIN_KEY, pin);
+        document.getElementById('pinInput').value = '';
+        showDashboard();
+        loadOrders();
+      } catch (_) {
+        document.getElementById('loginError').textContent = 'เชื่อมต่อระบบไม่สำเร็จ กรุณาลองใหม่';
+      }
+    });
+
+    document.getElementById('btnLogout').addEventListener('click', () => {
+      sessionStorage.removeItem(PIN_KEY);
+      currentPin = '';
+      showLogin();
+    });
+
+    document.getElementById('btnRefresh').addEventListener('click', loadOrders);
+    document.getElementById('btnExportCsv').addEventListener('click', exportCsv);
+
+    document.querySelectorAll('#statusFilters .filter-pill').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('#statusFilters .filter-pill').forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+        currentStatus = btn.dataset.status;
+        loadOrders();
+      });
+    });
+
+    let searchTimer;
+    document.getElementById('searchInput').addEventListener('input', (e) => {
+      clearTimeout(searchTimer);
+      searchTimer = setTimeout(() => {
+        currentSearch = e.target.value;
+        loadOrders();
+      }, 260);
+    });
+
+    document.getElementById('lightbox').addEventListener('click', () => {
+      document.getElementById('lightbox').classList.remove('open');
+    });
+
+    // Init
+    if (currentPin) {
+      showDashboard();
+      loadOrders();
+    } else {
+      showLogin();
+    }
+  </script>
+</body>
+</html>
