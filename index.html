@@ -4,7 +4,15 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>BUNNY BEAR Hair Bow — โบว์ริบบิ้นผ้าซาตินทำมือ &amp; ออกแบบสีเองได้</title>
-  <meta name="description" content="BUNNY BEAR Hair Bow โบว์ติดผมริบบิ้นผ้าซาตินทำมือ คัดสรรเนื้อผ้าอย่างพิถีพิถัน เลือกชม 10 เฉดสีพร้อมส่ง หรือออกแบบ Custom จำนวนชั้น ลาย และสีแต่ละชั้นได้เอง สั่งซื้อผ่าน Line ทันที" />
+  <meta name="description" content="BUNNY BEAR Hair Bow โบว์ติดผมริบบิ้นผ้าซาตินทำมือ เลือกชมโบว์พร้อมส่งทุกแบบ 6 รุ่น หรือออกแบบ Custom จำนวนชั้น ลาย และสีแต่ละชั้นได้เอง สั่งซื้อผ่าน Line ทันที" />
+  <link rel="icon" type="image/png" sizes="32x32" href="shop-assets/favicon-32.png" />
+  <link rel="icon" type="image/png" sizes="192x192" href="shop-assets/icon-192.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="shop-assets/apple-touch-icon.png" />
+  <link rel="manifest" href="manifest.json" />
+  <meta name="theme-color" content="#F7F3EC" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-title" content="BUNNY BEAR" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
@@ -95,28 +103,50 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
+      flex-wrap: nowrap;
       height: 68px;
-      gap: 16px;
+      gap: 10px;
     }
 
     .nav-brand {
-      display: flex;
-      align-items: baseline;
+      display: inline-flex;
+      align-items: center;
       gap: 8px;
+      white-space: nowrap;
+      flex-shrink: 0;
+      min-width: 0;
+    }
+
+    .nav-logo {
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
+      object-fit: cover;
+      border: 1px solid var(--border-soft);
+      flex-shrink: 0;
+    }
+
+    .nav-brand-text {
+      display: inline-flex;
+      align-items: baseline;
+      gap: 6px;
+      white-space: nowrap;
     }
 
     .nav-brand-title {
       font-family: 'Cormorant Garamond', serif;
-      font-size: 1.45rem;
+      font-size: clamp(0.98rem, 1.45vw, 1.42rem);
       font-weight: 600;
-      letter-spacing: 0.16em;
+      letter-spacing: clamp(0.06em, 0.14vw, 0.15em);
       color: var(--ink-walnut);
+      white-space: nowrap;
     }
 
     .nav-brand-sub {
       font-family: 'Pinyon Script', cursive;
-      font-size: 1.35rem;
+      font-size: clamp(0.95rem, 1.25vw, 1.32rem);
       color: var(--ink-cocoa);
+      white-space: nowrap;
     }
 
     .nav-links {
@@ -141,14 +171,16 @@
     .nav-cart-btn {
       display: inline-flex;
       align-items: center;
-      gap: 8px;
+      gap: 7px;
       background: var(--ink-walnut);
       color: var(--bg-cream);
       border: none;
-      padding: 9px 16px;
+      padding: 9px 15px;
       border-radius: 999px;
       font-size: 0.85rem;
       font-weight: 500;
+      white-space: nowrap;
+      flex-shrink: 0;
       transition: transform 0.2s ease, background 0.2s ease;
     }
 
@@ -194,7 +226,6 @@
 
     @media (max-width: 640px) {
       .nav-inner { height: 60px; }
-      .nav-brand-title { font-size: 1.25rem; }
       .hero-ctas a { flex: 1 1 100%; }
       .floating-cart {
         right: 14px;
@@ -202,6 +233,15 @@
         padding: 11px 16px;
         font-size: 0.84rem;
       }
+    }
+
+    @media (max-width: 420px) {
+      .nav-logo { width: 29px; height: 29px; border-radius: 8px; }
+      .nav-brand { gap: 6px; }
+      .nav-brand-text { gap: 4px; }
+      .nav-brand-title { font-size: 0.92rem; letter-spacing: 0.05em; }
+      .nav-brand-sub { font-size: 0.92rem; }
+      .nav-cart-btn { padding: 7px 11px; font-size: 0.78rem; gap: 5px; }
     }
 
     @media (max-width: 400px) {
@@ -911,26 +951,26 @@
 
     .catalog-grid {
       display: grid;
-      grid-template-columns: repeat(5, 1fr);
-      gap: clamp(12px, 1.4vw, 24px);
+      grid-template-columns: repeat(3, 1fr);
+      gap: clamp(14px, 1.8vw, 28px);
     }
 
-    @media (max-width: 1080px) {
-      .catalog-grid { grid-template-columns: repeat(3, 1fr); }
+    @media (max-width: 1024px) {
+      .catalog-grid { grid-template-columns: repeat(2, 1fr); }
     }
 
-    @media (max-width: 640px) {
-      .catalog-grid { grid-template-columns: repeat(2, 1fr); gap: 12px; }
+    @media (max-width: 560px) {
+      .catalog-grid { grid-template-columns: 1fr; gap: 16px; }
     }
 
     .product-card {
       background: var(--bg-card);
       border: 1px solid var(--border-soft);
       border-radius: var(--radius-lg);
-      padding: 12px;
+      padding: 16px;
       display: flex;
       flex-direction: column;
-      gap: 10px;
+      gap: 12px;
       transition: transform 0.22s ease, box-shadow 0.22s ease;
     }
 
@@ -941,10 +981,10 @@
 
     .product-arch {
       width: 100%;
-      aspect-ratio: 1 / 1.02;
-      border-radius: 110px 110px 10px 10px;
+      aspect-ratio: 4 / 4.35;
+      border-radius: 160px 160px 14px 14px;
       overflow: hidden;
-      background: #E1D5CA;
+      background: #EAE1D6;
       position: relative;
     }
 
@@ -952,12 +992,80 @@
       width: 100%;
       height: 100%;
       object-fit: cover;
-      object-position: center top;
+      object-position: center center;
       transition: transform 0.35s ease;
     }
 
     .product-card:hover .product-arch img {
-      transform: scale(1.04);
+      transform: scale(1.03);
+    }
+
+    .style-badge {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      background: rgba(253, 251, 247, 0.92);
+      color: var(--ink-walnut);
+      border: 1px solid rgba(78, 43, 18, 0.14);
+      font-size: 0.72rem;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 999px;
+      z-index: 2;
+    }
+
+    .btn-back-toggle {
+      position: absolute;
+      right: 10px;
+      bottom: 10px;
+      background: rgba(78, 43, 18, 0.85);
+      color: var(--bg-cream);
+      border: none;
+      font-size: 0.72rem;
+      font-weight: 500;
+      padding: 5px 11px;
+      border-radius: 999px;
+      z-index: 2;
+      backdrop-filter: blur(6px);
+    }
+
+    .product-desc-line {
+      font-size: 0.8rem;
+      color: var(--ink-cocoa);
+      line-height: 1.45;
+    }
+
+    .card-swatches {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 7px;
+      padding: 6px 0 2px;
+    }
+
+    .card-swatch-btn {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      border: 2px solid #fff;
+      box-shadow: 0 0 0 1px rgba(78, 43, 18, 0.28);
+      padding: 0;
+      transition: transform 0.16s ease, box-shadow 0.16s ease;
+    }
+
+    .card-swatch-btn:hover {
+      transform: scale(1.1);
+    }
+
+    .card-swatch-btn.active {
+      box-shadow: 0 0 0 2.2px var(--ink-walnut);
+      transform: scale(1.12);
+    }
+
+    .card-color-label {
+      font-size: 0.76rem;
+      font-weight: 500;
+      color: var(--ink-cocoa);
     }
 
     .product-meta {
@@ -1525,12 +1633,15 @@
   <header class="navbar">
     <div class="container nav-inner">
       <a href="#top" class="nav-brand">
-        <span class="nav-brand-title">BUNNY BEAR</span>
-        <span class="nav-brand-sub">Hair Bow</span>
+        <img class="nav-logo" src="shop-assets/logo.png" alt="BUNNY BEAR Logo" />
+        <span class="nav-brand-text">
+          <span class="nav-brand-title">BUNNY BEAR</span>
+          <span class="nav-brand-sub">Hair Bow</span>
+        </span>
       </a>
       <nav class="nav-links">
         <a href="#custom">ออกแบบโบว์เอง (Custom)</a>
-        <a href="#catalog">คอลเลกชัน 10 สีพร้อมส่ง</a>
+        <a href="#catalog">โบว์พร้อมส่งทุกแบบ</a>
         <a href="#wholesale">ปลีก–ส่ง &amp; งานธีม</a>
       </nav>
       <button class="nav-cart-btn" id="navCartBtn" aria-label="เปิดตะกร้าสินค้า">
@@ -1545,18 +1656,17 @@
   <section class="hero" id="top">
     <div class="container hero-grid">
       <div>
-        <span class="hero-eyebrow">Handcrafted Satin Hair Bows · ปลีก–ส่ง</span>
         <h1>
           โบว์ริบบิ้นผ้าซาตินทำมือ<br />
           <em>ออกแบบสีและทรง</em> ในแบบของคุณ
         </h1>
         <p class="hero-desc">
-          คัดสรรริบบิ้นผ้าซาตินเนื้อเงาละมุน ตัดเย็บประณีตทุกชิ้น เลือกช้อปจาก 10 เฉดสีพร้อมส่ง
-          หรือเลือกออกแบบเองได้ตั้งแต่ 1–3 ชั้น หางสั้น–ยาว ลายริบบิ้น และจับคู่สีแต่ละชั้นไม่ซ้ำใคร
+          คัดสรรริบบิ้นผ้าซาตินเนื้อเงาละมุน ตัดเย็บประณีตทุกชิ้น เลือกช้อปโบว์พร้อมส่งครบทั้ง 6 รุ่น
+          (รุ่นที่มีหลายสีกดเลือกสีบนการ์ดได้เลย) หรือออกแบบเองได้ตั้งแต่ 1–3 ชั้น หางสั้น–ยาว และจับคู่สีแต่ละชั้น
         </p>
         <div class="hero-ctas">
           <a href="#custom" class="btn-primary">เริ่มออกแบบโบว์เอง (Custom) ✨</a>
-          <a href="#catalog" class="btn-secondary">ชม 10 สีพร้อมส่ง</a>
+          <a href="#catalog" class="btn-secondary">ชมโบว์พร้อมส่งทุกแบบ (6 รุ่น)</a>
         </div>
         <div class="hero-highlights">
           <span>✓ ผ้าซาตินเนื้อหนาอยู่ทรงสวย</span>
@@ -1764,20 +1874,20 @@
   <section id="catalog">
     <div class="container">
       <div class="section-header">
-        <div class="section-kicker">Signature Collection</div>
-        <h2>คอลเลกชันพร้อมส่ง (รูปถ่ายงานจริง 10 สี)</h2>
-        <p>โบว์ผ้าซาติน 2 ชั้น หางยาว (กิ๊บสปริง) สีตรงปก ถ่ายจากสินค้าจริง — กดใส่ตะกร้าหรือนำไปปรับแต่งสีต่อได้เลย</p>
+        <div class="section-kicker">All Ready-to-Shop Styles</div>
+        <h2>โบว์พร้อมส่งทุกแบบ (6 รุ่น)</h2>
+        <p>รวมโบว์งานจริงทุกรุ่นในร้าน สำหรับรุ่นที่มีหลายสี กดจิ้มเลือกสีบนการ์ดได้เลย ไม่ต้องออกแบบเอง</p>
       </div>
 
       <div class="filter-bar" id="filterBar">
-        <button class="filter-pill active" data-filter="all" type="button">ทั้งหมด (10 สี)</button>
-        <button class="filter-pill" data-filter="sweet" type="button">โทนหวาน–พาสเทล</button>
-        <button class="filter-pill" data-filter="earth" type="button">โทนเอิร์ธ–คลาสสิก</button>
-        <button class="filter-pill" data-filter="bold" type="button">โทนเด่น–เท่</button>
+        <button class="filter-pill active" data-filter="all" type="button">ทั้งหมด (6 แบบ)</button>
+        <button class="filter-pill" data-filter="hairnet" type="button">มีเน็ตคลุมผม</button>
+        <button class="filter-pill" data-filter="clip" type="button">กิ๊บติดผมแฟชั่น</button>
+        <button class="filter-pill" data-filter="multicolor" type="button">เลือกได้หลายสี</button>
       </div>
 
       <div class="catalog-hw-bar">
-        <span>ตัวติดผมสำหรับโบว์พร้อมส่ง:</span>
+        <span>รุ่น 01 ซาตินหางยาว เลือกตัวติดผม:</span>
         <div class="hw-toggle-pill" id="catalogHwToggle">
           <button type="button" class="active" data-chw="spring">กิ๊บสปริง (+฿0)</button>
           <button type="button" data-chw="hairnet">ติดเน็ตผม (+฿20)</button>
@@ -1815,7 +1925,7 @@
       <div>โบว์ริบบิ้นผ้าซาตินทำมือ · Handcrafted in Thailand</div>
       <div class="footer-links">
         <a href="#custom">ออกแบบโบว์ Custom</a>
-        <a href="#catalog">คอลเลกชัน 10 สี</a>
+        <a href="#catalog">โบว์พร้อมส่งทุกแบบ (6 รุ่น)</a>
         <a href="bunny-bear-business-card.html">สตูดิโอนามบัตรร้าน (พิมพ์ A4)</a>
         <a href="admin.html">ระบบหลังบ้าน (Admin)</a>
       </div>
@@ -2263,53 +2373,183 @@
     });
 
     /* ============================================================
-       READY-TO-SHOP CATALOG (10 REAL PHOTOS)
+       ALL 6 REAL BOW STYLES SHOWCASE (With Interactive Color Swatches)
        ============================================================ */
-    const readyProducts = COLORS.filter(c => c.img !== null);
+    const CATALOG_STYLES = [
+      {
+        id: 'style-01',
+        code: 'รุ่น 01',
+        name: 'โบว์ซาติน 2 ชั้น หางยาว (Signature)',
+        desc: 'รุ่นยอดฮิต เลือกได้ทั้งกิ๊บสปริงหรือติดเน็ตคลุมผม (+฿20)',
+        basePrice: SHOP_CONFIG.pricing.readyMade2LayerLong,
+        supportsHwToggle: true,
+        customizable: true,
+        tags: ['clip', 'hairnet', 'multicolor'],
+        variants: COLORS.filter(c => c.img !== null).map(c => ({
+          id: c.id,
+          label: `${c.th} (${c.en})`,
+          hex: c.hex,
+          img: c.img,
+        })),
+      },
+      {
+        id: 'style-03',
+        code: 'รุ่น 03',
+        name: 'โบว์เดซี่ปักดอกไม้มุก + เน็ตผม (DAISY)',
+        desc: 'ผ้าซาตินสลับเครป ปักดอกไม้มุก มีกิ๊บสปริงพร้อมเน็ตคลุมผมในตัว',
+        basePrice: 129,
+        supportsHwToggle: false,
+        fixedSpec: 'พร้อมกิ๊บสปริง + เน็ตคลุมผม',
+        backImg: 'shop-assets/daisy-back-net.jpg',
+        tags: ['hairnet', 'multicolor'],
+        variants: [
+          { id: 'pink',   label: 'ชมพูตุ่น (Dusty Pink)',      hex: '#CFA0AA', img: 'shop-assets/daisy-pink.jpg' },
+          { id: 'red',    label: 'แดงไวน์ (Burgundy)',         hex: '#7C1624', img: 'shop-assets/daisy-red.jpg' },
+          { id: 'choco',  label: 'น้ำตาลช็อกโกแลต (Choco)',    hex: '#4A2F27', img: 'shop-assets/daisy-choco.jpg' },
+          { id: 'purple', label: 'ม่วงลาเวนเดอร์ (Lavender)',  hex: '#8C6AD4', img: 'shop-assets/daisy-purple.jpg' },
+        ],
+      },
+      {
+        id: 'style-02',
+        code: 'รุ่น 02',
+        name: 'โบว์ซาตินติดเน็ตคลุมผม (Classic)',
+        desc: 'โบว์ซาติน 2 ชั้นสีน้ำตาลเข้มเรียบหรู มาพร้อมเน็ตคลุมผมสีเข้ม',
+        basePrice: 109,
+        supportsHwToggle: false,
+        fixedSpec: 'พร้อมเน็ตคลุมผมสีน้ำตาลเข้ม',
+        tags: ['hairnet'],
+        variants: [
+          { id: 'dark-brown', label: 'น้ำตาลเข้ม (Dark Walnut)', hex: '#4E2E1D', img: 'shop-assets/style-02-hairnet-brown.jpg' },
+        ],
+      },
+      {
+        id: 'style-04',
+        code: 'รุ่น 04',
+        name: 'โบว์ผ้าแก้วทูโทน ฟ้า–ขาว (Organza)',
+        desc: 'ผ้าแก้วโปร่งละมุนซ้อนซาตินสีขาว หวานใสสไตล์คุณหนู',
+        basePrice: 119,
+        supportsHwToggle: false,
+        fixedSpec: 'กิ๊บติดผม · ผ้าแก้วทูโทน',
+        tags: ['clip'],
+        variants: [
+          { id: 'pastel-blue', label: 'ฟ้าพาสเทล–ขาว', hex: '#A9D4EC', img: 'shop-assets/style-04-organza-blue.jpg' },
+        ],
+      },
+      {
+        id: 'style-05',
+        code: 'รุ่น 05',
+        name: 'โบว์ 3 ชั้น โรสมอคค่า (Rose Mocha)',
+        desc: 'โบว์ฟู 3 ชั้น ซาตินเงาสลับผ้าเครปด้าน โทนชมพูหม่นหรูหรา',
+        basePrice: 129,
+        supportsHwToggle: false,
+        fixedSpec: 'กิ๊บติดผม · 3 ชั้นฟูพิเศษ',
+        tags: ['clip'],
+        variants: [
+          { id: 'rose-mocha', label: 'โรสมอคค่า (ชมพูตุ่น–เบจ)', hex: '#C69D95', img: 'shop-assets/style-05-rose-mocha.jpg' },
+        ],
+      },
+      {
+        id: 'style-06',
+        code: 'รุ่น 06',
+        name: 'โบว์ลูกไม้ฉลุแต่งคริสตัล (Grey Lace)',
+        desc: 'ลูกไม้ฉลุลายดอกไม้สีเทาเข้มซ้อนซาตินเงิน แต่งกลางด้วยคริสตัล 3 เม็ด',
+        basePrice: 139,
+        supportsHwToggle: false,
+        fixedSpec: 'กิ๊บติดผม · ลูกไม้แต่งคริสตัล',
+        tags: ['clip'],
+        variants: [
+          { id: 'grey-lace', label: 'เทาเข้ม–เงิน', hex: '#6F7176', img: 'shop-assets/style-06-grey-lace.jpg' },
+        ],
+      },
+    ];
+
+    const selectedVariantByStyle = {};
+    const showingBackByStyle = {};
+    CATALOG_STYLES.forEach(s => { selectedVariantByStyle[s.id] = s.variants[0].id; });
+
     let catalogFilter = 'all';
     let catalogHardware = 'spring';
 
     function renderCatalog(filter = catalogFilter) {
       catalogFilter = filter;
       const grid = document.getElementById('catalogGrid');
-      const list = filter === 'all' ? readyProducts : readyProducts.filter(p => p.group === filter);
-      const hwFee = SHOP_CONFIG.pricing.hardware[catalogHardware] || 0;
-      const hwLabel = LABELS.hardware[catalogHardware];
-      const price = SHOP_CONFIG.pricing.readyMade2LayerLong + hwFee;
+      const list = filter === 'all' ? CATALOG_STYLES : CATALOG_STYLES.filter(s => s.tags.includes(filter));
 
-      grid.innerHTML = list.map(p => `
-        <article class="product-card">
-          <div class="product-arch">
-            <img src="${p.img}" alt="โบว์ผ้าซาตินสี${p.th}" loading="lazy" />
-          </div>
-          <div class="product-meta">
-            <div class="product-title-row">
-              <span class="product-name">สี${p.th}</span>
-              <span class="product-price">฿${price}</span>
-            </div>
-            <div class="product-en">
-              <span class="dot" style="background: ${p.hex};"></span>
-              ${p.en} · ${hwLabel}
-            </div>
-          </div>
-          <div class="product-actions">
-            <button type="button" class="btn-card-add" data-buy="${p.id}">+ ใส่ตะกร้า</button>
-            <button type="button" class="btn-card-custom" data-customize="${p.id}" title="นำไปปรับแต่งสี/ชั้นต่อ">ปรับแต่ง</button>
-          </div>
-        </article>
-      `).join('');
+      grid.innerHTML = list.map(s => {
+        const curVarId = selectedVariantByStyle[s.id] || s.variants[0].id;
+        const curVar = s.variants.find(v => v.id === curVarId) || s.variants[0];
+        const hwFee = s.supportsHwToggle ? (SHOP_CONFIG.pricing.hardware[catalogHardware] || 0) : 0;
+        const price = s.basePrice + hwFee;
+        const hwSpec = s.supportsHwToggle ? `2 ชั้น หางยาว · ${LABELS.hardware[catalogHardware]}` : s.fixedSpec;
+        const isBack = Boolean(showingBackByStyle[s.id] && s.backImg);
+        const imgSrc = isBack ? s.backImg : curVar.img;
 
-      grid.querySelectorAll('[data-buy]').forEach(btn => {
+        const swatchesHtml = s.variants.length > 1 ? `
+          <div class="card-swatches">
+            ${s.variants.map(v => `
+              <button type="button" class="card-swatch-btn ${v.id === curVar.id ? 'active' : ''}" data-style-swatch="${s.id}" data-var-id="${v.id}" title="${v.label}" style="background:${v.hex};"></button>
+            `).join('')}
+          </div>
+          <div class="card-color-label">สีที่เลือก: <strong>${curVar.label}</strong> (${s.variants.length} สี)</div>
+        ` : `<div class="card-color-label">สี: <strong>${curVar.label}</strong></div>`;
+
+        return `
+          <article class="product-card">
+            <div class="product-arch">
+              <span class="style-badge">${s.code}</span>
+              <img src="${imgSrc}" alt="${s.name} - ${curVar.label}" loading="lazy" />
+              ${s.backImg ? `<button type="button" class="btn-back-toggle" data-toggle-back="${s.id}">${isBack ? 'ดูด้านหน้า' : 'ดูด้านหลังเน็ตผม'}</button>` : ''}
+            </div>
+            <div class="product-meta">
+              <div class="product-title-row">
+                <span class="product-name">${s.name}</span>
+                <span class="product-price">฿${price}</span>
+              </div>
+              <div class="product-desc-line">${s.desc}</div>
+              <div class="product-en" style="margin-top:4px;">${hwSpec}</div>
+              ${swatchesHtml}
+            </div>
+            <div class="product-actions">
+              <button type="button" class="btn-card-add" data-buy-style="${s.id}">+ ใส่ตะกร้า (฿${price})</button>
+              ${s.customizable ? `<button type="button" class="btn-card-custom" data-customize="${curVar.id}" title="นำไปปรับแต่งสี/ชั้นต่อ">ปรับแต่งต่อ</button>` : ''}
+            </div>
+          </article>
+        `;
+      }).join('');
+
+      grid.querySelectorAll('[data-style-swatch]').forEach(btn => {
         btn.addEventListener('click', () => {
-          const c = colorById(btn.dataset.buy);
+          const sid = btn.dataset.styleSwatch;
+          selectedVariantByStyle[sid] = btn.dataset.varId;
+          showingBackByStyle[sid] = false;
+          renderCatalog(catalogFilter);
+        });
+      });
+
+      grid.querySelectorAll('[data-toggle-back]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const sid = btn.dataset.toggleBack;
+          showingBackByStyle[sid] = !showingBackByStyle[sid];
+          renderCatalog(catalogFilter);
+        });
+      });
+
+      grid.querySelectorAll('[data-buy-style]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const s = CATALOG_STYLES.find(x => x.id === btn.dataset.buyStyle);
+          if (!s) return;
+          const curVar = s.variants.find(v => v.id === selectedVariantByStyle[s.id]) || s.variants[0];
+          const hwFee = s.supportsHwToggle ? (SHOP_CONFIG.pricing.hardware[catalogHardware] || 0) : 0;
+          const price = s.basePrice + hwFee;
+          const hwSpec = s.supportsHwToggle ? `2 ชั้น · หางยาว · ซาตินเรียบ · ${LABELS.hardware[catalogHardware]}` : s.fixedSpec;
           addToCart({
             type: 'ready',
-            title: `โบว์พร้อมส่ง สี${c.th} (${c.en})${catalogHardware === 'hairnet' ? ' + เน็ตผม' : ''}`,
-            specs: `โบว์ 2 ชั้น · หางยาว · ซาตินเรียบ · ${hwLabel}`,
+            title: `${s.code} ${s.name}`,
+            specs: `สี: ${curVar.label} · ${hwSpec}`,
             unitPrice: price,
             qty: 1,
           });
-          showToast(`เพิ่มโบว์สี${c.th} (${hwLabel}) ลงตะกร้าแล้ว`);
+          showToast(`เพิ่ม ${s.code} สี${curVar.label} ลงตะกร้าแล้ว`);
         });
       });
 

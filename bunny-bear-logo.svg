@@ -1,0 +1,208 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+  <defs>
+    <!-- Satin Old-Rose Bow Gradients -->
+    <linearGradient id="bowLoopGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#F2C8C1" />
+      <stop offset="48%" stop-color="#D89A91" />
+      <stop offset="100%" stop-color="#B06C62" />
+    </linearGradient>
+    <linearGradient id="bowTailGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#B57268" />
+      <stop offset="32%" stop-color="#E7B3AB" />
+      <stop offset="72%" stop-color="#D89A91" />
+      <stop offset="100%" stop-color="#AD695F" />
+    </linearGradient>
+    <linearGradient id="bowKnotGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#F4CCC5" />
+      <stop offset="55%" stop-color="#D4948B" />
+      <stop offset="100%" stop-color="#A8655B" />
+    </linearGradient>
+    <!-- Soft Bunny-Bear Face Fill -->
+    <radialGradient id="faceGrad" cx="50%" cy="38%" r="62%">
+      <stop offset="0%" stop-color="#FFFCF8" />
+      <stop offset="100%" stop-color="#F6EFE5" />
+    </radialGradient>
+    <!-- Subtle Inner Ear Blush -->
+    <linearGradient id="innerEarGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#EED2CD" />
+      <stop offset="100%" stop-color="#E3B8B1" />
+    </linearGradient>
+    <!-- Soft Arch Depth -->
+    <linearGradient id="archGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#EAE1D6" />
+      <stop offset="100%" stop-color="#E0D4C6" />
+    </linearGradient>
+    <filter id="softShadow" x="-15%" y="-15%" width="130%" height="130%">
+      <feDropShadow dx="0" dy="8" stdDeviation="10" flood-color="#4E2B12" flood-opacity="0.10" />
+    </filter>
+  </defs>
+
+  <!-- Full-bleed Warm Cotton Cream Background (safe for iOS squircle) -->
+  <rect width="1024" height="1024" fill="#F7F3EC" />
+
+  <!-- Centered Warm Sand Arch Frame (generous safe padding around all 4 sides) -->
+  <path
+    d="M148 906 L148 446 A364 364 0 0 1 876 446 L876 906 Z"
+    fill="url(#archGrad)"
+    opacity="0.62"
+  />
+  <!-- Delicate Hairline Inner Arch -->
+  <path
+    d="M174 882 L174 452 A338 338 0 0 1 850 452 L850 882 Z"
+    fill="none"
+    stroke="#4E2B12"
+    stroke-width="2"
+    stroke-opacity="0.16"
+  />
+
+  <!-- Twin Botanical Leaf Sprigs (leaves neatly attached to stems) -->
+  <g opacity="0.6">
+    <!-- Left Sprig -->
+    <path d="M372 426 C332 362, 290 310, 240 270" fill="none" stroke="#9C836E" stroke-width="3" stroke-linecap="round" />
+    <path d="M240 270 C248 250, 272 248, 280 264 C266 276, 250 278, 240 270 Z" fill="#C9B6A1" />
+    <path d="M276 302 C264 282, 276 264, 292 270 C294 286, 288 298, 276 302 Z" fill="#C3AF98" />
+    <path d="M286 314 C264 308, 250 322, 260 338 C276 336, 286 328, 286 314 Z" fill="#D5C4B1" />
+    <path d="M318 352 C308 332, 320 314, 336 322 C336 338, 330 348, 318 352 Z" fill="#C8B49E" />
+    <path d="M328 364 C306 360, 294 374, 304 388 C320 386, 328 378, 328 364 Z" fill="#D2C1AE" />
+    <!-- Right Sprig -->
+    <path d="M652 426 C692 362, 734 310, 784 270" fill="none" stroke="#9C836E" stroke-width="3" stroke-linecap="round" />
+    <path d="M784 270 C776 250, 752 248, 744 264 C758 276, 774 278, 784 270 Z" fill="#C9B6A1" />
+    <path d="M748 302 C760 282, 748 264, 732 270 C730 286, 736 298, 748 302 Z" fill="#C3AF98" />
+    <path d="M738 314 C760 308, 774 322, 764 338 C748 336, 738 328, 738 314 Z" fill="#D5C4B1" />
+    <path d="M706 352 C716 332, 704 314, 688 322 C688 338, 694 348, 706 352 Z" fill="#C8B49E" />
+    <path d="M696 364 C718 360, 730 374, 720 388 C704 386, 696 378, 696 364 Z" fill="#D2C1AE" />
+  </g>
+
+  <!-- Mascot Group (Cute Bear with Tall Bunny Ears + Old-Rose Satin Neck Bow) -->
+  <g filter="url(#softShadow)">
+    <!-- Tall Left Bunny Ear -->
+    <g transform="rotate(-13 438 336)">
+      <ellipse cx="438" cy="252" rx="46" ry="120" fill="url(#faceGrad)" stroke="#4E2B12" stroke-width="9" stroke-linejoin="round" />
+      <ellipse cx="438" cy="260" rx="22" ry="82" fill="url(#innerEarGrad)" />
+    </g>
+
+    <!-- Tall Right Bunny Ear -->
+    <g transform="rotate(13 586 336)">
+      <ellipse cx="586" cy="252" rx="46" ry="120" fill="url(#faceGrad)" stroke="#4E2B12" stroke-width="9" stroke-linejoin="round" />
+      <ellipse cx="586" cy="260" rx="22" ry="82" fill="url(#innerEarGrad)" />
+    </g>
+
+    <!-- Bear Face (Soft Plump Rounded Silhouette) -->
+    <path
+      d="M512 332
+         C604 332, 668 394, 668 476
+         C668 560, 602 612, 512 612
+         C422 612, 356 560, 356 476
+         C356 394, 420 332, 512 332 Z"
+      fill="url(#faceGrad)"
+      stroke="#4E2B12"
+      stroke-width="9"
+      stroke-linejoin="round"
+    />
+
+    <!-- Soft Rosy Blush Cheeks -->
+    <ellipse cx="422" cy="516" rx="34" ry="20" fill="#E6B2AA" opacity="0.58" />
+    <ellipse cx="602" cy="516" rx="34" ry="20" fill="#E6B2AA" opacity="0.58" />
+
+    <!-- Cute Button Eyes -->
+    <circle cx="454" cy="476" r="14.5" fill="#4E2B12" />
+    <circle cx="449" cy="470" r="4.8" fill="#FFFDF9" />
+    <circle cx="570" cy="476" r="14.5" fill="#4E2B12" />
+    <circle cx="565" cy="470" r="4.8" fill="#FFFDF9" />
+
+    <!-- Soft Muzzle Oval -->
+    <ellipse cx="512" cy="522" rx="46" ry="34" fill="#EFE4D7" opacity="0.72" />
+
+    <!-- Tiny Bear Nose -->
+    <ellipse cx="512" cy="506" rx="16" ry="11.5" fill="#4E2B12" />
+    <ellipse cx="508" cy="502.5" rx="5.5" ry="3" fill="#7A563B" opacity="0.75" />
+
+    <!-- Sweet Smile -->
+    <path
+      d="M512 517 L512 530 M512 530 C504 542, 488 542, 482 532 M512 530 C520 542, 536 542, 542 532"
+      fill="none"
+      stroke="#4E2B12"
+      stroke-width="6.5"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+    />
+
+    <!-- Signature Old-Rose Satin Ribbon Bow perched neatly beneath the chin -->
+    <g transform="translate(512 612) scale(0.92)">
+      <!-- Graceful Flowing Satin Tails -->
+      <path
+        d="M-10 8 C-26 42, -52 68, -76 92 L-46 84 C-32 62, -16 36, -2 12 Z"
+        fill="url(#bowTailGrad)"
+        stroke="#4E2B12"
+        stroke-width="6.5"
+        stroke-linejoin="round"
+      />
+      <path
+        d="M10 8 C26 42, 52 68, 76 92 L46 84 C32 62, 16 36, 2 12 Z"
+        fill="url(#bowTailGrad)"
+        stroke="#4E2B12"
+        stroke-width="6.5"
+        stroke-linejoin="round"
+      />
+
+      <!-- Back Layer Sculpted Loops -->
+      <path
+        d="M-16 -2 C-66 -46, -138 -36, -138 6 C-138 44, -68 40, -16 14 Z"
+        fill="url(#bowLoopGrad)"
+        stroke="#4E2B12"
+        stroke-width="7"
+        stroke-linejoin="round"
+      />
+      <path
+        d="M16 -2 C66 -46, 138 -36, 138 6 C138 44, 68 40, 16 14 Z"
+        fill="url(#bowLoopGrad)"
+        stroke="#4E2B12"
+        stroke-width="7"
+        stroke-linejoin="round"
+      />
+
+      <!-- Inner Ribbon Pinch Folds -->
+      <path d="M-24 6 C-56 -6, -88 -2, -108 10" fill="none" stroke="#8C4E45" stroke-width="4" stroke-linecap="round" opacity="0.62" />
+      <path d="M24 6 C56 -6, 88 -2, 108 10" fill="none" stroke="#8C4E45" stroke-width="4" stroke-linecap="round" opacity="0.62" />
+
+      <!-- Center Satin Knot -->
+      <rect
+        x="-23"
+        y="-23"
+        width="46"
+        height="46"
+        rx="16"
+        fill="url(#bowKnotGrad)"
+        stroke="#4E2B12"
+        stroke-width="7"
+      />
+      <path d="M-8 -15 Q0 -11 8 -15" fill="none" stroke="#FBE3DF" stroke-width="3.5" stroke-linecap="round" opacity="0.82" />
+    </g>
+  </g>
+
+  <!-- Crisp Editorial Brand Lockup (fits cleanly INSIDE the inner hairline arch) -->
+  <text
+    x="512"
+    y="768"
+    text-anchor="middle"
+    font-family="'Cormorant Garamond', Georgia, serif"
+    font-size="78"
+    font-weight="700"
+    letter-spacing="7"
+    fill="#4E2B12"
+  >BUNNY BEAR</text>
+
+  <!-- Thin Divider Line -->
+  <line x1="426" y1="794" x2="598" y2="794" stroke="#4E2B12" stroke-width="2.4" stroke-opacity="0.42" />
+
+  <!-- Subtle Hair Bow Script Subtitle -->
+  <text
+    x="512"
+    y="852"
+    text-anchor="middle"
+    font-family="'Pinyon Script', Georgia, serif"
+    font-size="68"
+    font-weight="400"
+    fill="#7A563B"
+  >Hair Bow</text>
+</svg>
