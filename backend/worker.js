@@ -6,6 +6,8 @@ const CORS_HEADERS = {
 
 const VALID_STATUSES = ['pending', 'making', 'shipped', 'cancelled'];
 const MAX_SLIP_LEN = 700000;
+const SHIPPING_FEE = 30;
+const FREE_SHIPPING_OVER = 300;
 
 function json(data, status = 200) {
   return new Response(JSON.stringify(data), {
@@ -74,12 +76,12 @@ export default {
         }
 
         let totalItems = 0;
-        let totalPrice = 0;
+        let subtotal = 0;
         const cleanItems = items.map((item) => {
           const qty = Math.max(1, Math.min(999, Math.round(Number(item.qty) || 1)));
           const unitPrice = Math.max(0, Math.round(Number(item.unitPrice) || 0));
           totalItems += qty;
-          totalPrice += unitPrice * qty;
+          subtotal += unitPrice * qty;
           return {
             type: item.type === 'custom' ? 'custom' : 'ready',
             title: String(item.title || '').slice(0, 200),
@@ -88,6 +90,8 @@ export default {
             qty,
           };
         });
+        const shippingFee = totalItems > 0 && subtotal <= FREE_SHIPPING_OVER ? SHIPPING_FEE : 0;
+        const totalPrice = subtotal + shippingFee;
 
         const nextRow = await env.DB.prepare('SELECT COALESCE(MAX(id), 0) + 1 AS next_id FROM orders').first();
         const nextNum = Number(nextRow?.next_id || 1);
@@ -119,6 +123,8 @@ export default {
           id: insertedId,
           order_code: orderCode,
           total_items: totalItems,
+          subtotal,
+          shipping_fee: shippingFee,
           total_price: totalPrice,
           status: 'pending',
           created_at: now,

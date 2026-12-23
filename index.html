@@ -1554,6 +1554,43 @@
       resize: none;
     }
 
+    .shipping-promo-bar {
+      font-size: 0.78rem;
+      padding: 7px 10px;
+      border-radius: 10px;
+      background: #FBF4F2;
+      border: 1px solid #EBD4CF;
+      color: var(--ink-walnut);
+      text-align: center;
+    }
+
+    .shipping-promo-bar.is-free {
+      background: #ECFDF3;
+      border-color: #B8DEC7;
+      color: #166534;
+      font-weight: 600;
+    }
+
+    .cart-summary-lines {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      font-size: 0.82rem;
+      color: var(--ink-cocoa);
+      padding-top: 2px;
+    }
+
+    .cart-summary-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .shipping-free-badge {
+      color: #166534;
+      font-weight: 700;
+    }
+
     .cart-total-row {
       display: flex;
       align-items: baseline;
@@ -1971,8 +2008,19 @@
         </div>
       </div>
       <textarea class="note-input" id="orderNote" rows="1" placeholder="หมายเหตุถึงร้าน (ถ้ามี) เช่น ขอส่งด่วน / ต้องการราคาส่ง..."></textarea>
+      <div class="shipping-promo-bar" id="shippingPromoBar">🚚 ค่าส่ง ฿30 · สั่งซื้อเกิน ฿300 ส่งฟรี!</div>
+      <div class="cart-summary-lines">
+        <div class="cart-summary-row">
+          <span>ค่าสินค้า</span>
+          <span id="drawerSubtotal">฿0</span>
+        </div>
+        <div class="cart-summary-row">
+          <span>ค่าจัดส่ง</span>
+          <span id="drawerShipping">฿0</span>
+        </div>
+      </div>
       <div class="cart-total-row">
-        <span>ยอดรวมโดยประมาณ</span>
+        <span>ยอดรวมสุทธิ</span>
         <span class="cart-total-price" id="drawerTotal">฿0</span>
       </div>
       <button class="btn-line-checkout" id="btnSendLine" type="button">
@@ -2003,6 +2051,10 @@
         pattern: { solid: 0, polka: 10, 'gold-edge': 15, gingham: 10 },
         hardware: { spring: 0, alligator: 0, elastic: 0, headband: 25, hairnet: 20 },
         multiColorFee: 10,        // บวกเพิ่มเมื่อลูกค้าผสมตั้งแต่ 2 สีขึ้นไป
+      },
+      shipping: {
+        fee: 30,                  // ค่าส่ง ฿30 เมื่อสั่ง 1 ชิ้นขึ้นไป · สั่งซื้อเกิน ฿300 ส่งฟรี
+        freeOver: 300,
       },
     };
 
@@ -2908,14 +2960,48 @@
       renderCart();
     }
 
+    function calcOrderTotals(items) {
+      const totalCount = items.reduce((s, i) => s + i.qty, 0);
+      const subtotal = items.reduce((s, i) => s + i.unitPrice * i.qty, 0);
+      const fee = SHOP_CONFIG.shipping.fee;
+      const freeOver = SHOP_CONFIG.shipping.freeOver;
+      const shippingFee = totalCount === 0 ? 0 : (subtotal > freeOver ? 0 : fee);
+      const grandTotal = subtotal + shippingFee;
+      const isFreeShipping = totalCount > 0 && shippingFee === 0;
+      const freeRemaining = totalCount > 0 && shippingFee > 0 ? Math.max(0, freeOver + 1 - subtotal) : 0;
+      return { totalCount, subtotal, shippingFee, grandTotal, isFreeShipping, freeRemaining };
+    }
+
     function renderCart() {
-      const totalCount = cart.reduce((s, i) => s + i.qty, 0);
-      const totalPrice = cart.reduce((s, i) => s + i.unitPrice * i.qty, 0);
+      const { totalCount, subtotal, shippingFee, grandTotal, isFreeShipping, freeRemaining } = calcOrderTotals(cart);
 
       document.getElementById('navCartCount').textContent = totalCount;
       document.getElementById('floatCartCount').textContent = totalCount;
-      document.getElementById('floatCartTotal').textContent = `฿${totalPrice.toLocaleString()}`;
-      document.getElementById('drawerTotal').textContent = `฿${totalPrice.toLocaleString()}`;
+      document.getElementById('floatCartTotal').textContent = `฿${grandTotal.toLocaleString()}`;
+      document.getElementById('drawerSubtotal').textContent = `฿${subtotal.toLocaleString()}`;
+      const shippingEl = document.getElementById('drawerShipping');
+      if (totalCount === 0) {
+        shippingEl.textContent = '฿0';
+        shippingEl.classList.remove('shipping-free-badge');
+      } else if (isFreeShipping) {
+        shippingEl.textContent = 'ฟรี';
+        shippingEl.classList.add('shipping-free-badge');
+      } else {
+        shippingEl.textContent = `฿${shippingFee.toLocaleString()}`;
+        shippingEl.classList.remove('shipping-free-badge');
+      }
+      document.getElementById('drawerTotal').textContent = `฿${grandTotal.toLocaleString()}`;
+      const promoBar = document.getElementById('shippingPromoBar');
+      if (totalCount === 0) {
+        promoBar.textContent = `🚚 ค่าส่ง ฿${SHOP_CONFIG.shipping.fee} · สั่งซื้อเกิน ฿${SHOP_CONFIG.shipping.freeOver} ส่งฟรี!`;
+        promoBar.classList.remove('is-free');
+      } else if (isFreeShipping) {
+        promoBar.textContent = `✨ ออเดอร์นี้ได้รับสิทธิ์ ส่งฟรี! (สั่งเกิน ฿${SHOP_CONFIG.shipping.freeOver})`;
+        promoBar.classList.add('is-free');
+      } else {
+        promoBar.textContent = `🚚 ค่าส่ง ฿${SHOP_CONFIG.shipping.fee} · ซื้อเพิ่มอีก ฿${freeRemaining.toLocaleString()} รับส่งฟรี!`;
+        promoBar.classList.remove('is-free');
+      }
       document.getElementById('floatingCartBtn').classList.toggle('is-empty', totalCount === 0);
 
       const listEl = document.getElementById('cartItemsList');
@@ -3020,8 +3106,7 @@
 
     function buildLineOrderText(opts = {}) {
       const items = opts.items || cart;
-      const totalCount = items.reduce((s, i) => s + i.qty, 0);
-      const totalPrice = items.reduce((s, i) => s + i.unitPrice * i.qty, 0);
+      const { totalCount, subtotal, shippingFee, grandTotal, isFreeShipping } = calcOrderTotals(items);
       const name = (opts.name !== undefined ? opts.name : document.getElementById('custName').value).trim();
       const phone = (opts.phone !== undefined ? opts.phone : document.getElementById('custPhone').value).trim();
       const address = (opts.address !== undefined ? opts.address : document.getElementById('custAddress').value).trim();
@@ -3040,7 +3125,9 @@
       });
 
       lines.push(`━━━━━━━━━━━━━━`);
-      lines.push(`รวมทั้งหมด: ${totalCount} ชิ้น | ยอดประมาณ ฿${totalPrice.toLocaleString()}`);
+      lines.push(`ค่าสินค้า (${totalCount} ชิ้น): ฿${subtotal.toLocaleString()}`);
+      lines.push(`ค่าจัดส่ง: ${isFreeShipping ? `ฟรี (สั่งเกิน ฿${SHOP_CONFIG.shipping.freeOver})` : `฿${shippingFee.toLocaleString()}`}`);
+      lines.push(`ยอดรวมสุทธิ: ฿${grandTotal.toLocaleString()}`);
       if (name || phone) lines.push(`ผู้รับ: ${name || '-'} (${phone || '-'})`);
       if (address) lines.push(`ที่อยู่: ${address}`);
       if (hasSlip) lines.push(`หลักฐานโอนเงิน: แนบสลิปไว้ในระบบแล้ว`);
@@ -3062,7 +3149,7 @@
           <strong style="font-size:1rem;">บันทึกออเดอร์สำเร็จ!</strong>
           <div class="order-confirm-code">${order.order_code}</div>
           <div style="font-size:0.82rem; color:var(--ink-cocoa); line-height:1.55;">
-            ระบบได้รับรายการจำนวน ${order.total_items} ชิ้น (฿${order.total_price.toLocaleString()}) เรียบร้อยแล้ว<br/>
+            ระบบได้รับรายการจำนวน ${order.total_items} ชิ้น (ยอดรวมสุทธิ ฿${order.total_price.toLocaleString()} · ${order.shipping_fee === 0 ? 'ส่งฟรี' : `รวมค่าส่ง ฿${order.shipping_fee}`}) เรียบร้อยแล้ว<br/>
             กรุณากดเปิดแชท Line ด้านล่างเพื่อยืนยันออเดอร์กับทางร้านครับ
           </div>
           <button type="button" class="btn-line-checkout" id="btnReopenLine">เปิดแชท Line ส่งออเดอร์</button>
@@ -3135,10 +3222,12 @@
           hasSlip,
         });
 
+        const totals = calcOrderTotals(itemsSnapshot);
         lastSubmittedOrder = {
           order_code: data.order_code,
           total_items: data.total_items,
-          total_price: data.total_price,
+          total_price: data.shipping_fee !== undefined ? data.total_price : totals.grandTotal,
+          shipping_fee: data.shipping_fee !== undefined ? data.shipping_fee : totals.shippingFee,
           lineText,
         };
 
