@@ -1213,6 +1213,51 @@
       transform: translateY(-1px);
     }
 
+    .wholesale-line-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .line-qr-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: #fff;
+      color: var(--ink-walnut);
+      padding: 6px 12px 6px 6px;
+      border-radius: 14px;
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      text-decoration: none;
+      transition: transform 0.2s ease;
+    }
+
+    .line-qr-pill:hover {
+      transform: translateY(-1px);
+    }
+
+    .line-qr-pill img {
+      width: 68px;
+      height: 68px;
+      display: block;
+      border-radius: 8px;
+    }
+
+    .line-qr-pill-text {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.3;
+      font-size: 0.78rem;
+      color: var(--ink-cocoa);
+    }
+
+    .line-qr-pill-text strong {
+      font-size: 0.88rem;
+      color: var(--ink-walnut);
+      font-weight: 700;
+    }
+
     /* ============================================================
        FOOTER
        ============================================================ */
@@ -1948,10 +1993,19 @@
             สั่งทำโบว์สีพิเศษสำหรับงานแต่ง เพื่อนเจ้าสาว งานรับปริญญา ของชำร่วย หรือรับไปขายต่อในราคาส่ง
             สอบถามเรทราคาส่งและขอดูชาร์ตสีเพิ่มเติมทาง Line ได้เลยครับ
           </p>
-          <a href="#" class="btn-line-light" id="btnWholesaleLine" target="_blank" rel="noopener">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 5.82 2 10.5c0 2.9 1.72 5.46 4.35 7.02-.18.67-.66 2.4-.76 2.77-.12.46.17.45.36.33.15-.1 2.38-1.6 3.35-2.25.87.12 1.77.18 2.7.18 5.52 0 10-3.82 10-8.5S17.52 2 12 2z"/></svg>
-            ทักสอบถามราคาส่งทาง Line
-          </a>
+          <div class="wholesale-line-row">
+            <a href="#" class="btn-line-light" id="btnWholesaleLine" target="_blank" rel="noopener">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 5.82 2 10.5c0 2.9 1.72 5.46 4.35 7.02-.18.67-.66 2.4-.76 2.77-.12.46.17.45.36.33.15-.1 2.38-1.6 3.35-2.25.87.12 1.77.18 2.7.18 5.52 0 10-3.82 10-8.5S17.52 2 12 2z"/></svg>
+              ทักสอบถามราคาส่งทาง Line
+            </a>
+            <a href="https://line.me/R/ti/p/@746ojuri" class="line-qr-pill" target="_blank" rel="noopener" aria-label="สแกนแอดไลน์ @746ojuri">
+              <img src="shop-assets/line-oa-qr.png" alt="QR Code แอดไลน์ @746ojuri" />
+              <span class="line-qr-pill-text">
+                <strong>@746ojuri</strong>
+                <span>สแกนแอดไลน์ร้าน</span>
+              </span>
+            </a>
+          </div>
         </div>
         <img class="wholesale-img" src="shop-assets/collection-all.jpg" alt="รวมคอลเลกชันโบว์ BUNNY BEAR" />
       </div>
@@ -2044,7 +2098,7 @@
        ============================================================ */
     const SHOP_CONFIG = {
       shopName: 'BUNNY BEAR Hair Bow',
-      lineOaId: '@bunnybear.bow', // เปลี่ยนเป็น Line OA จริงของร้าน (มี @ นำหน้า)
+      lineOaId: '@746ojuri', // Line OA จริงของร้าน (มี @ นำหน้า)
       apiBaseUrl: 'https://bunny-bear-orders.thanapon-gear22.workers.dev',
       pricing: {
         readyMade2LayerLong: 89,  // ราคาโบว์พร้อมส่ง (2 ชั้น หางยาว)
