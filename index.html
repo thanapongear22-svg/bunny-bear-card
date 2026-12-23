@@ -2156,10 +2156,20 @@
       const ct = colorById(colors.tails);
 
       const isGoldEdge = pattern === 'gold-edge';
-      const edgeStroke = isGoldEdge ? '#D8B168' : 'rgba(60,30,10,0.22)';
-      const edgeWidth = isGoldEdge ? '3.4' : '1.1';
 
-      // Build satin gradients + pattern overlays
+      // Mix helper for richer shadow/highlight tones directly from swatch hex
+      function mixHex(hex, targetHex, ratio) {
+        const parse = h => [
+          parseInt(h.slice(1, 3), 16),
+          parseInt(h.slice(3, 5), 16),
+          parseInt(h.slice(5, 7), 16),
+        ];
+        const a = parse(hex);
+        const b = parse(targetHex);
+        const out = a.map((v, i) => Math.round(v + (b[i] - v) * ratio));
+        return '#' + out.map(v => v.toString(16).padStart(2, '0')).join('');
+      }
+
       const uniqueColors = [
         { key: 'l1', c: c1 },
         { key: 'l2', c: c2 },
@@ -2168,123 +2178,299 @@
         { key: 'tl', c: ct },
       ];
 
-      const defs = uniqueColors.map(({ key, c }) => `
-        <linearGradient id="grad-${key}" x1="0%" y1="0%" x2="100%" y2="100%">
-          <stop offset="0%" stop-color="${c.light}" />
-          <stop offset="45%" stop-color="${c.hex}" />
-          <stop offset="100%" stop-color="${c.dark}" />
-        </linearGradient>
-        <linearGradient id="grad-${key}-v" x1="0%" y1="0%" x2="0%" y2="100%">
-          <stop offset="0%" stop-color="${c.dark}" />
-          <stop offset="28%" stop-color="${c.light}" />
-          <stop offset="68%" stop-color="${c.hex}" />
-          <stop offset="100%" stop-color="${c.dark}" />
-        </linearGradient>
-      `).join('');
+      const defs = uniqueColors.map(({ key, c }) => {
+        const spec = mixHex(c.light, '#FFFFFF', 0.48);
+        const deep = mixHex(c.dark, '#1C0D06', 0.34);
+        const cav = mixHex(c.dark, '#140804', 0.48);
+        return `
+          <linearGradient id="grad-${key}-l" x1="18%" y1="8%" x2="88%" y2="92%">
+            <stop offset="0%" stop-color="${spec}" />
+            <stop offset="24%" stop-color="${c.light}" />
+            <stop offset="56%" stop-color="${c.hex}" />
+            <stop offset="86%" stop-color="${c.dark}" />
+            <stop offset="100%" stop-color="${deep}" />
+          </linearGradient>
+          <linearGradient id="grad-${key}-r" x1="82%" y1="8%" x2="12%" y2="92%">
+            <stop offset="0%" stop-color="${spec}" />
+            <stop offset="24%" stop-color="${c.light}" />
+            <stop offset="56%" stop-color="${c.hex}" />
+            <stop offset="86%" stop-color="${c.dark}" />
+            <stop offset="100%" stop-color="${deep}" />
+          </linearGradient>
+          <linearGradient id="grad-${key}-cav" x1="0%" y1="0%" x2="0%" y2="100%">
+            <stop offset="0%" stop-color="${cav}" />
+            <stop offset="55%" stop-color="${deep}" />
+            <stop offset="100%" stop-color="${c.dark}" />
+          </linearGradient>
+          <linearGradient id="grad-${key}-tl" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="${deep}" />
+            <stop offset="22%" stop-color="${c.hex}" />
+            <stop offset="50%" stop-color="${c.light}" />
+            <stop offset="80%" stop-color="${c.hex}" />
+            <stop offset="100%" stop-color="${c.dark}" />
+          </linearGradient>
+          <linearGradient id="grad-${key}-kn" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="${deep}" />
+            <stop offset="28%" stop-color="${c.hex}" />
+            <stop offset="52%" stop-color="${spec}" />
+            <stop offset="78%" stop-color="${c.hex}" />
+            <stop offset="100%" stop-color="${deep}" />
+          </linearGradient>
+        `;
+      }).join('');
 
-      const patternDefs = `
+      const filterDefs = `
+        <filter id="bow-hl-broad" x="-20%" y="-20%" width="140%" height="140%">
+          <feGaussianBlur stdDeviation="6.5" />
+        </filter>
+        <filter id="bow-hl-crisp" x="-20%" y="-20%" width="140%" height="140%">
+          <feGaussianBlur stdDeviation="2.1" />
+        </filter>
+        <filter id="bow-sh-soft" x="-25%" y="-25%" width="150%" height="150%">
+          <feGaussianBlur stdDeviation="4.2" />
+        </filter>
+        <filter id="bow-sh-tight" x="-20%" y="-20%" width="140%" height="140%">
+          <feGaussianBlur stdDeviation="1.9" />
+        </filter>
+        <filter id="bow-drop" x="-20%" y="-20%" width="145%" height="145%">
+          <feDropShadow dx="0" dy="5" stdDeviation="4.5" flood-color="#2B1408" flood-opacity="0.22" />
+        </filter>
+        <filter id="bow-drop-sm" x="-20%" y="-20%" width="145%" height="145%">
+          <feDropShadow dx="0" dy="3" stdDeviation="2.8" flood-color="#2B1408" flood-opacity="0.24" />
+        </filter>
+        <linearGradient id="goldEdgeGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#F2DC9F" />
+          <stop offset="50%" stop-color="#CFA048" />
+          <stop offset="100%" stop-color="#E8C97E" />
+        </linearGradient>
         <pattern id="pat-polka" width="18" height="18" patternUnits="userSpaceOnUse">
-          <circle cx="5" cy="5" r="2.3" fill="rgba(255,255,255,0.52)" />
-          <circle cx="14" cy="14" r="2.3" fill="rgba(255,255,255,0.52)" />
+          <circle cx="5" cy="5" r="2.6" fill="rgba(255,255,255,0.68)" />
+          <circle cx="14" cy="14" r="2.6" fill="rgba(255,255,255,0.68)" />
         </pattern>
         <pattern id="pat-gingham" width="16" height="16" patternUnits="userSpaceOnUse">
-          <rect x="0" y="0" width="8" height="16" fill="rgba(255,255,255,0.22)" />
-          <rect x="0" y="0" width="16" height="8" fill="rgba(255,255,255,0.22)" />
-          <rect x="0" y="0" width="8" height="8" fill="rgba(255,255,255,0.2)" />
+          <rect x="0" y="0" width="8" height="16" fill="rgba(255,255,255,0.28)" />
+          <rect x="0" y="0" width="16" height="8" fill="rgba(255,255,255,0.28)" />
+          <rect x="0" y="0" width="8" height="8" fill="rgba(255,255,255,0.22)" />
         </pattern>
-        <linearGradient id="satinSheen" x1="0%" y1="0%" x2="100%" y2="0%">
-          <stop offset="0%" stop-color="rgba(255,255,255,0)" />
-          <stop offset="42%" stop-color="rgba(255,255,255,0.34)" />
-          <stop offset="56%" stop-color="rgba(255,255,255,0.08)" />
-          <stop offset="100%" stop-color="rgba(0,0,0,0.12)" />
-        </linearGradient>
-        <pattern id="pat-hairnet" width="12" height="12" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
-          <rect width="12" height="12" fill="rgba(42,32,26,0.28)" />
-          <path d="M0 0 L0 12 M0 0 L12 0" stroke="rgba(24,18,14,0.68)" stroke-width="1.35" />
+        <pattern id="pat-hairnet" width="11" height="11" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+          <rect width="11" height="11" fill="rgba(36,26,20,0.34)" />
+          <path d="M0 0 L0 11 M0 0 L11 0" stroke="rgba(18,12,8,0.78)" stroke-width="1.35" />
         </pattern>
       `;
 
+      const overlayFill = pattern === 'polka' ? 'url(#pat-polka)' : pattern === 'gingham' ? 'url(#pat-gingham)' : null;
+      const clipParts = [];
+
+      function satinRibbon(id, d, gradId, highlights = '', shadows = '', extraOverlay = true) {
+        clipParts.push(`<clipPath id="clip-${id}"><path d="${d}" /></clipPath>`);
+        let body = `<path d="${d}" fill="url(#${gradId})" />`;
+        if (extraOverlay && overlayFill) {
+          body += `<path d="${d}" fill="${overlayFill}" opacity="0.88" />`;
+        }
+        if (shadows || highlights) {
+          body += `<g clip-path="url(#clip-${id})">${shadows}${highlights}</g>`;
+        }
+        if (isGoldEdge) {
+          body += `<path d="${d}" fill="none" stroke="url(#goldEdgeGrad)" stroke-width="2.8" stroke-linejoin="round" stroke-linecap="round" />`;
+        } else {
+          body += `<path d="${d}" fill="none" stroke="rgba(255,255,255,0.28)" stroke-width="1.15" clip-path="url(#clip-${id})" />`;
+          body += `<path d="${d}" fill="none" stroke="rgba(40,18,8,0.14)" stroke-width="0.7" stroke-linejoin="round" />`;
+        }
+        return body;
+      }
+
+      // Delicate watercolor-style botanical sprigs behind top of bow (brand signature)
+      const leavesSvg = `
+        <g opacity="0.6" aria-hidden="true">
+          <!-- Left sprig -->
+          <path d="M196 142 C188 106, 174 74, 152 36" stroke="#B59F87" stroke-width="1.3" fill="none" stroke-linecap="round" />
+          <path d="M191 124 C174 114, 168 96, 164 80 C179 88, 189 104, 191 124 Z" fill="#CFC0AE" opacity="0.85" />
+          <path d="M181 96 C161 92, 150 78, 141 62 C159 64, 175 78, 181 96 Z" fill="#C4B19C" opacity="0.8" />
+          <path d="M170 68 C154 60, 147 42, 146 25 C160 36, 168 51, 170 68 Z" fill="#D5C7B6" opacity="0.85" />
+          <path d="M188 108 C196 86, 196 66, 190 48 C182 66, 181 88, 188 108 Z" fill="#C7B6A2" opacity="0.72" />
+          <path d="M176 74 C184 56, 192 46, 200 40 C189 41, 179 54, 176 74 Z" fill="#BFA992" opacity="0.68" />
+          <!-- Right sprig -->
+          <path d="M224 142 C232 106, 246 74, 268 36" stroke="#B59F87" stroke-width="1.3" fill="none" stroke-linecap="round" />
+          <path d="M229 124 C246 114, 252 96, 256 80 C241 88, 231 104, 229 124 Z" fill="#CFC0AE" opacity="0.85" />
+          <path d="M239 96 C259 92, 270 78, 279 62 C261 64, 245 78, 239 96 Z" fill="#C4B19C" opacity="0.8" />
+          <path d="M250 68 C266 60, 273 42, 274 25 C260 36, 252 51, 250 68 Z" fill="#D5C7B6" opacity="0.85" />
+          <path d="M232 108 C224 86, 224 66, 230 48 C238 66, 239 88, 232 108 Z" fill="#C7B6A2" opacity="0.72" />
+          <path d="M244 74 C236 56, 228 46, 220 40 C231 41, 241 54, 244 74 Z" fill="#BFA992" opacity="0.68" />
+        </g>
+      `;
+
+      // Hairnet pouch behind the bow loops
       const hairnetSvg = customState.hardware === 'hairnet' ? `
-        <g aria-label="เน็ตผม">
-          <ellipse cx="210" cy="252" rx="76" ry="62" fill="url(#pat-hairnet)" stroke="#2F231C" stroke-width="2.2" />
-          <path d="M142 222 Q175 198 210 202 Q245 198 278 222" fill="none" stroke="rgba(255,245,235,0.52)" stroke-width="2.4" stroke-dasharray="5 3" stroke-linecap="round" />
-          <ellipse cx="210" cy="252" rx="68" ry="54" fill="none" stroke="rgba(255,255,255,0.16)" stroke-width="1.2" />
+        <g aria-label="เน็ตผม" filter="url(#bow-drop)">
+          <ellipse cx="210" cy="218" rx="82" ry="68" fill="url(#pat-hairnet)" stroke="#2A1E17" stroke-width="2.2" />
+          <ellipse cx="210" cy="218" rx="72" ry="58" fill="none" stroke="rgba(255,245,235,0.22)" stroke-width="1.2" />
+          <path d="M138 190 Q174 166 210 170 Q246 166 282 190" fill="none" stroke="rgba(255,245,235,0.45)" stroke-width="2.2" stroke-dasharray="5 3" stroke-linecap="round" />
         </g>
       ` : '';
 
-      const overlayFill = pattern === 'polka' ? 'url(#pat-polka)' : pattern === 'gingham' ? 'url(#pat-gingham)' : null;
-
-      function ribbonShape(d, gradId) {
-        let html = `<path d="${d}" fill="url(#${gradId})" stroke="${edgeStroke}" stroke-width="${edgeWidth}" stroke-linejoin="round" />`;
-        if (overlayFill) {
-          html += `<path d="${d}" fill="${overlayFill}" pointer-events="none" />`;
-        }
-        html += `<path d="${d}" fill="url(#satinSheen)" opacity="0.55" pointer-events="none" />`;
-        return html;
-      }
-
-      // Tails geometry (short vs long)
-      const tailY = tail === 'long' ? 396 : 292;
-      const tailOuterY = tail === 'long' ? 364 : 272;
-      const tailSpread = tail === 'long' ? 98 : 74;
+      // Wide flowing satin tails with natural S-drape and clean diagonal angled cuts
+      const tailLen = tail === 'long' ? 1 : 0;
+      const innerY = tailLen ? 426 : 312;
+      const outerY = tailLen ? 404 : 292;
+      const innerSlant = tailLen ? 20 : 14;
+      const outerSlant = tailLen ? 24 : 16;
 
       let tailsSvg = '';
-      // Outer pair of tails (shown for 2+ layers)
       if (layers >= 2) {
-        const leftOuter = `M194 176 C164 230, ${172 - tailSpread * 0.55} ${tailOuterY - 60}, ${188 - tailSpread} ${tailOuterY} L${214 - tailSpread} ${tailOuterY - 14} C${212 - tailSpread * 0.45} ${tailOuterY - 65}, 202 225, 206 180 Z`;
-        const rightOuter = `M226 176 C256 230, ${248 + tailSpread * 0.55} ${tailOuterY - 60}, ${232 + tailSpread} ${tailOuterY} L${206 + tailSpread} ${tailOuterY - 14} C${208 + tailSpread * 0.45} ${tailOuterY - 65}, 218 225, 214 180 Z`;
-        tailsSvg += ribbonShape(leftOuter, 'grad-tl-v') + ribbonShape(rightOuter, 'grad-tl-v');
-      }
-      // Primary inner pair of flowing tails
-      const leftInner = `M198 178 C178 242, 148 ${tailY - 65}, 126 ${tailY} L162 ${tailY - 18} C178 ${tailY - 75}, 198 238, 208 182 Z`;
-      const rightInner = `M222 178 C242 242, 272 ${tailY - 65}, 294 ${tailY} L258 ${tailY - 18} C242 ${tailY - 75}, 222 238, 212 182 Z`;
-      tailsSvg += ribbonShape(leftInner, 'grad-tl-v') + ribbonShape(rightInner, 'grad-tl-v');
+        // Outer back sweeping tails
+        const lOuter = tailLen
+          ? `M199 162 C178 202, 126 250, 72 320 C62 340, 56 368, 50 ${outerY - outerSlant} L100 ${outerY} C112 358, 134 294, 174 232 C188 208, 200 184, 209 166 Z`
+          : `M199 162 C180 192, 144 226, 102 ${outerY - 38} C95 ${outerY - 26}, 90 ${outerY - 14}, 86 ${outerY - outerSlant} L134 ${outerY} C144 272, 166 232, 192 192 C199 180, 205 171, 209 166 Z`;
+        const rOuter = tailLen
+          ? `M221 162 C242 202, 294 250, 348 320 C358 340, 364 368, 370 ${outerY - outerSlant} L320 ${outerY} C308 358, 286 294, 246 232 C232 208, 220 184, 211 166 Z`
+          : `M221 162 C240 192, 276 226, 318 ${outerY - 38} C325 ${outerY - 26}, 330 ${outerY - 14}, 334 ${outerY - outerSlant} L286 ${outerY} C276 272, 254 232, 228 192 C221 180, 215 171, 211 166 Z`;
 
-      // Layer 3 (Bottom-most wide dramatic loops)
-      let layer3Svg = '';
-      if (layers >= 3) {
-        const l3Left = `M195 168 C130 112, 34 118, 30 176 C28 222, 118 226, 195 186 Z`;
-        const l3Right = `M225 168 C290 112, 386 118, 390 176 C392 222, 302 226, 225 186 Z`;
-        layer3Svg = `<g opacity="0.96">${ribbonShape(l3Left, 'grad-l3')}${ribbonShape(l3Right, 'grad-l3')}</g>`;
+        const lOuterSh = `
+          <path d="M199 162 C178 206, 144 248, 110 296" stroke="rgba(26,10,4,0.36)" stroke-width="18" fill="none" filter="url(#bow-sh-soft)" />
+          <path d="M206 170 C186 232, 154 306, 118 ${outerY}" stroke="rgba(26,10,4,0.30)" stroke-width="16" fill="none" filter="url(#bow-sh-soft)" />
+        `;
+        const lOuterHl = `
+          <path d="M170 206 C128 256, 92 310, 72 ${outerY - 24}" stroke="rgba(255,255,255,0.46)" stroke-width="14" fill="none" stroke-linecap="round" filter="url(#bow-hl-broad)" />
+          <path d="M176 202 C134 252, 96 308, 78 ${outerY - 20}" stroke="rgba(255,255,255,0.30)" stroke-width="4" fill="none" filter="url(#bow-hl-crisp)" />
+        `;
+        const rOuterSh = `
+          <path d="M221 162 C242 206, 276 248, 310 296" stroke="rgba(26,10,4,0.36)" stroke-width="18" fill="none" filter="url(#bow-sh-soft)" />
+          <path d="M214 170 C234 232, 266 306, 302 ${outerY}" stroke="rgba(26,10,4,0.30)" stroke-width="16" fill="none" filter="url(#bow-sh-soft)" />
+        `;
+        const rOuterHl = `
+          <path d="M250 206 C292 256, 328 310, 348 ${outerY - 24}" stroke="rgba(255,255,255,0.46)" stroke-width="14" fill="none" stroke-linecap="round" filter="url(#bow-hl-broad)" />
+          <path d="M244 202 C286 252, 324 308, 342 ${outerY - 20}" stroke="rgba(255,255,255,0.30)" stroke-width="4" fill="none" filter="url(#bow-hl-crisp)" />
+        `;
+
+        tailsSvg += `<g filter="url(#bow-drop)">
+          ${satinRibbon('tl-lo', lOuter, 'grad-tl-tl', lOuterHl, lOuterSh)}
+          ${satinRibbon('tl-ro', rOuter, 'grad-tl-tl', rOuterHl, rOuterSh)}
+        </g>`;
       }
 
-      // Layer 2 (Middle plush loops)
-      let layer2Svg = '';
-      if (layers >= 2) {
-        const l2Left = `M196 164 C138 106, 58 118, 56 170 C54 214, 134 214, 196 182 Z`;
-        const l2Right = `M224 164 C282 106, 362 118, 364 170 C366 214, 286 214, 224 182 Z`;
-        layer2Svg = `<g>${ribbonShape(l2Left, 'grad-l2')}${ribbonShape(l2Right, 'grad-l2')}</g>`;
+      // Primary inner wide draping tails
+      const lInner = tailLen
+        ? `M203 166 C192 214, 166 268, 128 ${innerY - innerSlant} L182 ${innerY} C198 340, 209 258, 211 174 Z`
+        : `M203 166 C192 204, 174 248, 148 ${innerY - innerSlant} L196 ${innerY} C204 268, 210 222, 211 174 Z`;
+      const rInner = tailLen
+        ? `M217 166 C228 214, 254 268, 292 ${innerY - innerSlant} L238 ${innerY} C222 340, 211 258, 209 174 Z`
+        : `M217 166 C228 204, 246 248, 272 ${innerY - innerSlant} L224 ${innerY} C216 268, 210 222, 209 174 Z`;
+
+      const lInnerSh = `
+        <path d="M203 166 C194 202, 184 228, 170 250" stroke="rgba(26,10,4,0.36)" stroke-width="14" fill="none" filter="url(#bow-sh-soft)" />
+        <path d="M210 174 C205 248, 192 330, 176 ${innerY}" stroke="rgba(26,10,4,0.22)" stroke-width="12" fill="none" filter="url(#bow-sh-soft)" />
+      `;
+      const lInnerHl = `
+        <path d="M199 200 C184 264, 166 334, 150 ${innerY - 12}" stroke="rgba(255,255,255,0.48)" stroke-width="15" fill="none" stroke-linecap="round" filter="url(#bow-hl-broad)" />
+        <path d="M197 204 C182 268, 164 334, 146 ${innerY - 14}" stroke="rgba(255,255,255,0.36)" stroke-width="3.6" fill="none" filter="url(#bow-hl-crisp)" />
+      `;
+      const rInnerSh = `
+        <path d="M217 166 C226 202, 236 228, 250 250" stroke="rgba(26,10,4,0.36)" stroke-width="14" fill="none" filter="url(#bow-sh-soft)" />
+        <path d="M210 174 C215 248, 228 330, 244 ${innerY}" stroke="rgba(26,10,4,0.22)" stroke-width="12" fill="none" filter="url(#bow-sh-soft)" />
+      `;
+      const rInnerHl = `
+        <path d="M221 200 C236 264, 254 334, 270 ${innerY - 12}" stroke="rgba(255,255,255,0.48)" stroke-width="15" fill="none" stroke-linecap="round" filter="url(#bow-hl-broad)" />
+        <path d="M223 204 C238 268, 256 334, 274 ${innerY - 14}" stroke="rgba(255,255,255,0.36)" stroke-width="3.6" fill="none" filter="url(#bow-hl-crisp)" />
+      `;
+
+      tailsSvg += `<g filter="url(#bow-drop)">
+        ${satinRibbon('tl-li', lInner, 'grad-tl-tl', lInnerHl, lInnerSh)}
+        ${satinRibbon('tl-ri', rInner, 'grad-tl-tl', rInnerHl, rInnerSh)}
+      </g>`;
+
+      // Helper to build a folded satin bow wing with darkened inner-loop cavity & radiating pleats
+      function buildWingPair(prefix, gradKey, cfg) {
+        const { kxTop, kxBot, kyTop, kyBot, outerTopX, outerTopY, outerMidX, outerMidY, outerBotX, outerBotY, innerTopX, innerBotX, cavPeek } = cfg;
+        const rx = x => 420 - x;
+
+        // Left & right darkened inner cavities peeking behind lower/outer fold (valid Q quadratic close)
+        const lCav = `M${kxTop + 2} ${kyTop + 4} C${outerTopX + 8} ${outerTopY + 6}, ${outerTopX - cavPeek} ${outerMidY}, ${outerBotX + 2} ${outerBotY + cavPeek * 0.7} Q${(outerBotX + kxBot) * 0.52} ${outerBotY + cavPeek * 1.05}, ${kxBot + 2} ${kyBot + 6} Z`;
+        const rCav = `M${rx(kxTop + 2)} ${kyTop + 4} C${rx(outerTopX + 8)} ${outerTopY + 6}, ${rx(outerTopX - cavPeek)} ${outerMidY}, ${rx(outerBotX + 2)} ${outerBotY + cavPeek * 0.7} Q${rx((outerBotX + kxBot) * 0.52)} ${outerBotY + cavPeek * 1.05}, ${rx(kxBot + 2)} ${kyBot + 6} Z`;
+
+        // Left & right folded satin wings (softly squared upturned outer fold, wide lush profile)
+        const lWing = `M${kxTop} ${kyTop} C${innerTopX} ${kyTop - 16}, ${outerTopX + 24} ${outerTopY - 8}, ${outerTopX} ${outerTopY + 6} C${outerMidX - 10} ${outerMidY - 8}, ${outerBotX - 8} ${outerBotY - 12}, ${outerBotX + 6} ${outerBotY} C${innerBotX} ${outerBotY + 12}, ${kxBot + 8} ${kyBot + 4}, ${kxBot} ${kyBot} Z`;
+        const rWing = `M${rx(kxTop)} ${kyTop} C${rx(innerTopX)} ${kyTop - 16}, ${rx(outerTopX + 24)} ${outerTopY - 8}, ${rx(outerTopX)} ${outerTopY + 6} C${rx(outerMidX - 10)} ${outerMidY - 8}, ${rx(outerBotX - 8)} ${outerBotY - 12}, ${rx(outerBotX + 6)} ${outerBotY} C${rx(innerBotX)} ${outerBotY + 12}, ${rx(kxBot + 8)} ${kyBot + 4}, ${rx(kxBot)} ${kyBot} Z`;
+
+        // Radiating pinch pleats + broad curved specular sheen
+        const midY = (kyTop + kyBot) * 0.5;
+        const lSh = `
+          <path d="M${kxTop - 4} ${midY - 6} C${(kxTop + outerTopX) * 0.54} ${midY - 22}, ${outerTopX + 26} ${outerTopY + 26}, ${outerTopX + 4} ${outerTopY + 24}" stroke="rgba(28,10,4,0.28)" stroke-width="5.5" fill="none" stroke-linecap="round" filter="url(#bow-sh-soft)" />
+          <path d="M${kxTop - 3} ${midY + 2} C${(kxTop + outerMidX) * 0.55} ${midY + 2}, ${outerMidX + 28} ${outerMidY + 8}, ${outerMidX + 10} ${outerMidY + 10}" stroke="rgba(28,10,4,0.34)" stroke-width="6" fill="none" stroke-linecap="round" filter="url(#bow-sh-tight)" />
+          <path d="M${kxBot - 2} ${midY + 10} C${(kxBot + outerBotX) * 0.56} ${midY + 20}, ${outerBotX + 36} ${outerBotY - 2}, ${outerBotX + 16} ${outerBotY - 2}" stroke="rgba(28,10,4,0.26)" stroke-width="5" fill="none" stroke-linecap="round" filter="url(#bow-sh-soft)" />
+          <path d="M${kxTop + 2} ${kyTop} L${kxBot + 2} ${kyBot + 4}" stroke="rgba(24,8,2,0.36)" stroke-width="14" fill="none" filter="url(#bow-sh-soft)" />
+        `;
+        const lHl = `
+          <path d="M${(kxTop + outerTopX) * 0.62} ${outerTopY + 12} C${outerTopX + 24} ${outerTopY + 4}, ${outerTopX + 4} ${outerTopY + 18}, ${outerMidX + 14} ${outerMidY - 2}" stroke="rgba(255,255,255,0.58)" stroke-width="20" fill="none" stroke-linecap="round" filter="url(#bow-hl-broad)" />
+          <path d="M${kxTop - 8} ${midY - 8} C${(kxTop + outerTopX) * 0.52} ${outerTopY + 18}, ${outerTopX + 22} ${outerTopY + 16}, ${outerTopX + 6} ${outerTopY + 18}" stroke="rgba(255,255,255,0.44)" stroke-width="4.2" fill="none" stroke-linecap="round" filter="url(#bow-hl-crisp)" />
+          <path d="M${kxTop - 8} ${midY + 9} C${(kxTop + outerBotX) * 0.56} ${midY + 14}, ${outerBotX + 34} ${outerBotY - 12}, ${outerBotX + 18} ${outerBotY - 14}" stroke="rgba(255,255,255,0.42)" stroke-width="6" fill="none" stroke-linecap="round" filter="url(#bow-hl-crisp)" />
+        `;
+        const rSh = `
+          <path d="M${rx(kxTop - 4)} ${midY - 6} C${rx((kxTop + outerTopX) * 0.54)} ${midY - 22}, ${rx(outerTopX + 26)} ${outerTopY + 26}, ${rx(outerTopX + 4)} ${outerTopY + 24}" stroke="rgba(28,10,4,0.28)" stroke-width="5.5" fill="none" stroke-linecap="round" filter="url(#bow-sh-soft)" />
+          <path d="M${rx(kxTop - 3)} ${midY + 2} C${rx((kxTop + outerMidX) * 0.55)} ${midY + 2}, ${rx(outerMidX + 28)} ${outerMidY + 8}, ${rx(outerMidX + 10)} ${outerMidY + 10}" stroke="rgba(28,10,4,0.34)" stroke-width="6" fill="none" stroke-linecap="round" filter="url(#bow-sh-tight)" />
+          <path d="M${rx(kxBot - 2)} ${midY + 10} C${rx((kxBot + outerBotX) * 0.56)} ${midY + 20}, ${rx(outerBotX + 36)} ${outerBotY - 2}, ${rx(outerBotX + 16)} ${outerBotY - 2}" stroke="rgba(28,10,4,0.26)" stroke-width="5" fill="none" stroke-linecap="round" filter="url(#bow-sh-soft)" />
+          <path d="M${rx(kxTop + 2)} ${kyTop} L${rx(kxBot + 2)} ${kyBot + 4}" stroke="rgba(24,8,2,0.36)" stroke-width="14" fill="none" filter="url(#bow-sh-soft)" />
+        `;
+        const rHl = `
+          <path d="M${rx((kxTop + outerTopX) * 0.62)} ${outerTopY + 12} C${rx(outerTopX + 24)} ${outerTopY + 4}, ${rx(outerTopX + 4)} ${outerTopY + 18}, ${rx(outerMidX + 14)} ${outerMidY - 2}" stroke="rgba(255,255,255,0.58)" stroke-width="20" fill="none" stroke-linecap="round" filter="url(#bow-hl-broad)" />
+          <path d="M${rx(kxTop - 8)} ${midY - 8} C${rx((kxTop + outerTopX) * 0.52)} ${outerTopY + 18}, ${rx(outerTopX + 22)} ${outerTopY + 16}, ${rx(outerTopX + 6)} ${outerTopY + 18}" stroke="rgba(255,255,255,0.44)" stroke-width="4.2" fill="none" stroke-linecap="round" filter="url(#bow-hl-crisp)" />
+          <path d="M${rx(kxTop - 8)} ${midY + 9} C${rx((kxTop + outerBotX) * 0.56)} ${midY + 14}, ${rx(outerBotX + 34)} ${outerBotY - 12}, ${rx(outerBotX + 18)} ${outerBotY - 14}" stroke="rgba(255,255,255,0.42)" stroke-width="6" fill="none" stroke-linecap="round" filter="url(#bow-hl-crisp)" />
+        `;
+
+        return `
+          <g filter="url(#bow-drop)">
+            ${satinRibbon(`${prefix}-lcav`, lCav, `grad-${gradKey}-cav`, '', '', false)}
+            ${satinRibbon(`${prefix}-rcav`, rCav, `grad-${gradKey}-cav`, '', '', false)}
+            ${satinRibbon(`${prefix}-lw`, lWing, `grad-${gradKey}-l`, lHl, lSh)}
+            ${satinRibbon(`${prefix}-rw`, rWing, `grad-${gradKey}-r`, rHl, rSh)}
+          </g>
+        `;
       }
 
-      // Layer 1 (Top front sculpted loops + inner pinch folds)
+      // Layer 3 (widest, lowest back wings for 3-layer bows)
+      const layer3Svg = layers >= 3 ? buildWingPair('l3', 'l3', {
+        kxTop: 196, kxBot: 196, kyTop: 146, kyBot: 180,
+        innerTopX: 148, innerBotX: 118,
+        outerTopX: 46, outerTopY: 110,
+        outerMidX: 36, outerMidY: 168,
+        outerBotX: 54, outerBotY: 226,
+        cavPeek: 11,
+      }) : '';
+
+      // Layer 2 (plush back wings peeking above & below Layer 1 — matches bow-old-rose.jpg)
+      const layer2Svg = layers >= 2 ? buildWingPair('l2', 'l2', {
+        kxTop: 197, kxBot: 198, kyTop: 142, kyBot: 178,
+        innerTopX: 158, innerBotX: 130,
+        outerTopX: 70, outerTopY: 98,
+        outerMidX: 56, outerMidY: 154,
+        outerBotX: 76, outerBotY: 214,
+        cavPeek: 9,
+      }) : '';
+
+      // Layer 1 (sculpted top front satin loops with upturned corner & crisp pleats)
       const l1Scale = layers === 1 ? 1.12 : 1.0;
-      const l1Left = `M197 162 C148 112, 84 126, 84 168 C84 202, 146 202, 197 178 Z`;
-      const l1Right = `M223 162 C272 112, 336 126, 336 168 C336 202, 274 202, 223 178 Z`;
-      const pinchLines = `
-        <path d="M196 167 C168 158, 136 158, 116 168" fill="none" stroke="rgba(0,0,0,0.16)" stroke-width="1.6" stroke-linecap="round" />
-        <path d="M224 167 C252 158, 284 158, 304 168" fill="none" stroke="rgba(0,0,0,0.16)" stroke-width="1.6" stroke-linecap="round" />
+      const layer1Raw = buildWingPair('l1', 'l1', {
+        kxTop: 196, kxBot: 198, kyTop: 144, kyBot: 172,
+        innerTopX: 158, innerBotX: 136,
+        outerTopX: 88, outerTopY: 110,
+        outerMidX: 78, outerMidY: 154,
+        outerBotX: 96, outerBotY: 190,
+        cavPeek: 7,
+      });
+      const layer1Svg = `<g transform="translate(210,154) scale(${l1Scale}) translate(-210,-154)">${layer1Raw}</g>`;
+
+      // Compact sculpted center satin knot (arched top/bottom, horizontal sheen)
+      const knotPath = `M194 140 Q210 135 226 140 Q230 156 225 174 Q210 179 195 174 Q190 156 194 140 Z`;
+      const knotSh = `
+        <path d="M192 141 Q210 137 228 141" stroke="rgba(26,10,4,0.34)" stroke-width="5" fill="none" filter="url(#bow-sh-tight)" />
+        <path d="M192 173 Q210 177 228 173" stroke="rgba(26,10,4,0.38)" stroke-width="6" fill="none" filter="url(#bow-sh-tight)" />
       `;
-      const layer1Svg = `<g transform="translate(210,170) scale(${l1Scale}) translate(-210,-170)">${ribbonShape(l1Left, 'grad-l1')}${ribbonShape(l1Right, 'grad-l1')}${pinchLines}</g>`;
-
-      // Center Satin Knot
-      const knotPath = `M193 148 Q210 142 227 148 Q232 170 227 192 Q210 198 193 192 Q188 170 193 148 Z`;
-      const knotSvg = ribbonShape(knotPath, 'grad-kn');
-
-      // Subtle decorative botanical sprig behind the bow (brand signature)
-      const leavesSvg = `
-        <g opacity="0.45" transform="translate(0, -14)">
-          <path d="M210 155 C195 112, 174 88, 152 72" stroke="#9C836E" stroke-width="1.4" fill="none" stroke-linecap="round"/>
-          <ellipse cx="170" cy="96" rx="14" ry="6" transform="rotate(-38 170 96)" fill="#CBB8A4"/>
-          <ellipse cx="186" cy="116" rx="13" ry="5.5" transform="rotate(-24 186 116)" fill="#CBB8A4"/>
-          <ellipse cx="158" cy="112" rx="12" ry="5" transform="rotate(20 158 112)" fill="#D6C6B4"/>
-          <path d="M210 155 C225 112, 246 88, 268 72" stroke="#9C836E" stroke-width="1.4" fill="none" stroke-linecap="round"/>
-          <ellipse cx="250" cy="96" rx="14" ry="6" transform="rotate(38 250 96)" fill="#CBB8A4"/>
-          <ellipse cx="234" cy="116" rx="13" ry="5.5" transform="rotate(24 234 116)" fill="#CBB8A4"/>
-          <ellipse cx="262" cy="112" rx="12" ry="5" transform="rotate(-20 262 112)" fill="#D6C6B4"/>
-        </g>
+      const knotHl = `
+        <path d="M194 156 Q210 152 226 156" stroke="rgba(255,255,255,0.52)" stroke-width="9" fill="none" filter="url(#bow-hl-broad)" />
+        <path d="M196 155 Q210 152 224 155" stroke="rgba(255,255,255,0.36)" stroke-width="2.5" fill="none" filter="url(#bow-hl-crisp)" />
       `;
+      const knotSvg = `<g filter="url(#bow-drop-sm)">${satinRibbon('knot', knotPath, 'grad-kn-kn', knotHl, knotSh)}</g>`;
 
-      svg.innerHTML = `<defs>${defs}${patternDefs}</defs>${leavesSvg}${hairnetSvg}${tailsSvg}${layer3Svg}${layer2Svg}${layer1Svg}${knotSvg}`;
+      svg.innerHTML = `<defs>${defs}${filterDefs}${clipParts.join('')}</defs>${leavesSvg}${hairnetSvg}${tailsSvg}${layer3Svg}${layer2Svg}${layer1Svg}${knotSvg}`;
     }
 
     /* ============================================================
