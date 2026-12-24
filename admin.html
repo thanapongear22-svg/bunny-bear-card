@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>BUNNY BEAR Hair Bow — ระบบหลังบ้านจัดการออเดอร์</title>
+  <title>BUNNY BEAR Hair Bow — ระบบหลังบ้านจัดการร้าน</title>
   <link rel="icon" type="image/png" sizes="32x32" href="shop-assets/favicon-32.png" />
   <link rel="icon" type="image/png" sizes="192x192" href="shop-assets/icon-192.png" />
   <link rel="apple-touch-icon" sizes="180x180" href="shop-assets/apple-touch-icon.png" />
@@ -52,6 +52,7 @@
 
     button, input, select, textarea { font-family: inherit; }
     button { cursor: pointer; }
+    button:disabled { opacity: 0.55; cursor: not-allowed; }
     a { color: inherit; text-decoration: none; }
 
     .container {
@@ -129,7 +130,7 @@
       transition: background 0.2s ease, transform 0.15s ease;
     }
 
-    .btn-primary:hover { background: #643919; transform: translateY(-1px); }
+    .btn-primary:hover:not(:disabled) { background: #643919; transform: translateY(-1px); }
 
     .btn-outline {
       background: #fff;
@@ -139,9 +140,27 @@
       padding: 8px 14px;
       font-size: 0.82rem;
       font-weight: 500;
+      transition: border-color 0.15s ease, background 0.15s ease;
     }
 
-    .btn-outline:hover { border-color: var(--ink-cocoa); }
+    .btn-outline:hover:not(:disabled) { border-color: var(--ink-cocoa); background: #FFFDFA; }
+
+    .btn-sm {
+      padding: 5px 11px;
+      font-size: 0.76rem;
+    }
+
+    .btn-del {
+      border: none;
+      background: #FEE2E2;
+      color: #991B1B;
+      border-radius: 999px;
+      padding: 7px 12px;
+      font-size: 0.76rem;
+      font-weight: 600;
+    }
+
+    .btn-del:hover:not(:disabled) { background: #FECACA; }
 
     .login-error {
       color: #991B1B;
@@ -154,7 +173,7 @@
       position: sticky;
       top: 0;
       z-index: 30;
-      background: rgba(247, 243, 236, 0.9);
+      background: rgba(247, 243, 236, 0.92);
       backdrop-filter: blur(12px);
       border-bottom: 1px solid var(--border-soft);
     }
@@ -171,7 +190,7 @@
 
     .brand-lockup {
       display: flex;
-      align-items: baseline;
+      align-items: center;
       gap: 10px;
       flex-wrap: wrap;
     }
@@ -201,7 +220,42 @@
 
     /* Dashboard Body */
     .dash-main {
-      padding: 24px 0 60px;
+      padding: 20px 0 64px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .tab-bar {
+      display: inline-flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      padding: 6px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-soft);
+      border-radius: 999px;
+      align-self: flex-start;
+      box-shadow: 0 8px 20px -16px rgba(78, 43, 18, 0.2);
+    }
+
+    .tab-btn {
+      border: none;
+      background: transparent;
+      color: var(--ink-cocoa);
+      border-radius: 999px;
+      padding: 9px 18px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      transition: all 0.2s ease;
+    }
+
+    .tab-btn:hover { background: var(--bg-warm); }
+    .tab-btn.active {
+      background: var(--ink-walnut);
+      color: var(--bg-cream);
+    }
+
+    .panel-stack {
       display: flex;
       flex-direction: column;
       gap: 20px;
@@ -213,12 +267,17 @@
       gap: clamp(10px, 1.2vw, 18px);
     }
 
+    .stats-grid.cols-3 {
+      grid-template-columns: repeat(3, 1fr);
+    }
+
     @media (max-width: 1180px) {
       .stats-grid { grid-template-columns: repeat(3, 1fr); }
     }
 
     @media (max-width: 580px) {
       .stats-grid { grid-template-columns: repeat(2, 1fr); }
+      .stats-grid.cols-3 { grid-template-columns: repeat(3, 1fr); }
     }
 
     .stat-card {
@@ -237,7 +296,7 @@
 
     .stat-value {
       font-family: 'Noto Sans Thai', 'Noto Sans', sans-serif;
-      font-size: clamp(1.3rem, 1.8vw, 1.85rem);
+      font-size: clamp(1.25rem, 1.8vw, 1.85rem);
       font-weight: 700;
       color: var(--ink-walnut);
       margin-top: 4px;
@@ -254,6 +313,16 @@
       justify-content: space-between;
       flex-wrap: wrap;
       gap: 12px;
+    }
+
+    .toolbar-right {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      flex: 1;
+      justify-content: flex-end;
+      min-width: 240px;
     }
 
     .filter-pills {
@@ -283,8 +352,8 @@
       align-items: center;
       gap: 8px;
       flex: 1;
-      max-width: 360px;
-      min-width: 220px;
+      max-width: 340px;
+      min-width: 200px;
     }
 
     .search-box input {
@@ -295,6 +364,21 @@
       background: #fff;
       font-size: 0.84rem;
       color: var(--ink-walnut);
+    }
+
+    /* API Notice Banner */
+    .notice-banner {
+      background: #FEF3C7;
+      border: 1px solid #F59E0B;
+      color: #78350F;
+      border-radius: 16px;
+      padding: 16px 18px;
+      font-size: 0.88rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
     }
 
     /* Orders List */
@@ -324,16 +408,8 @@
       border-bottom: 1px solid var(--border-soft);
     }
 
-    .order-code {
-      font-size: 1.05rem;
-      font-weight: 700;
-      letter-spacing: 0.04em;
-    }
-
-    .order-date {
-      font-size: 0.76rem;
-      color: var(--ink-muted);
-    }
+    .order-code { font-size: 1.05rem; font-weight: 700; letter-spacing: 0.04em; }
+    .order-date { font-size: 0.76rem; color: var(--ink-muted); }
 
     .order-head-right {
       display: flex;
@@ -342,11 +418,7 @@
       gap: 6px;
     }
 
-    .order-total {
-      font-size: 1.15rem;
-      font-weight: 700;
-      color: var(--ink-walnut);
-    }
+    .order-total { font-size: 1.15rem; font-weight: 700; color: var(--ink-walnut); }
 
     .status-select {
       border-radius: 999px;
@@ -374,17 +446,8 @@
       gap: 10px;
     }
 
-    .customer-box a {
-      color: #1E40AF;
-      text-decoration: underline;
-      font-weight: 600;
-    }
-
-    .items-box {
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-    }
+    .customer-box a { color: #1E40AF; text-decoration: underline; font-weight: 600; }
+    .items-box { display: flex; flex-direction: column; gap: 6px; }
 
     .item-line {
       background: var(--bg-cream);
@@ -393,18 +456,8 @@
       font-size: 0.8rem;
     }
 
-    .item-line-top {
-      display: flex;
-      justify-content: space-between;
-      gap: 8px;
-      font-weight: 600;
-    }
-
-    .item-line-specs {
-      font-size: 0.74rem;
-      color: var(--ink-cocoa);
-      margin-top: 2px;
-    }
+    .item-line-top { display: flex; justify-content: space-between; gap: 8px; font-weight: 600; }
+    .item-line-specs { font-size: 0.74rem; color: var(--ink-cocoa); margin-top: 2px; }
 
     .note-box {
       font-size: 0.78rem;
@@ -452,15 +505,201 @@
       color: var(--ink-walnut);
     }
 
-    .btn-del {
-      border: none;
-      background: #FEE2E2;
-      color: #991B1B;
-      border-radius: 999px;
-      padding: 7px 12px;
-      font-size: 0.76rem;
-      font-weight: 600;
+    /* Catalog Manager */
+    .catalog-list {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
     }
+
+    .cat-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-soft);
+      border-radius: 20px;
+      padding: 18px;
+      box-shadow: 0 10px 24px -18px rgba(78, 43, 18, 0.2);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .cat-card.inactive {
+      opacity: 0.72;
+      background: #F4EFE7;
+    }
+
+    .cat-card-top {
+      display: flex;
+      gap: 16px;
+      align-items: flex-start;
+      flex-wrap: wrap;
+    }
+
+    .cat-thumb {
+      width: 82px;
+      height: 90px;
+      border-radius: 40px 40px 10px 10px;
+      object-fit: cover;
+      border: 1px solid var(--border-soft);
+      background: #EAE1D6;
+      cursor: zoom-in;
+      flex-shrink: 0;
+    }
+
+    .cat-info {
+      flex: 1;
+      min-width: 220px;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .cat-title-row {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .cat-code {
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 2px 10px;
+      border-radius: 999px;
+      background: var(--bg-warm);
+      border: 1px solid var(--border-soft);
+      color: var(--ink-walnut);
+    }
+
+    .cat-name {
+      font-size: 1.04rem;
+      font-weight: 700;
+      color: var(--ink-walnut);
+    }
+
+    .cat-price {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--ink-cocoa);
+    }
+
+    .status-badge {
+      font-size: 0.72rem;
+      font-weight: 600;
+      padding: 2px 9px;
+      border-radius: 999px;
+    }
+
+    .status-badge.active { background: #DCFCE7; color: #166534; }
+    .status-badge.hidden { background: #E5E7EB; color: #4B5563; }
+
+    .cat-desc { font-size: 0.84rem; color: var(--ink-cocoa); }
+    .cat-spec { font-size: 0.78rem; color: var(--ink-muted); }
+
+    .cat-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+      margin-top: 2px;
+    }
+
+    .tag-chip {
+      font-size: 0.7rem;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: #fff;
+      border: 1px solid var(--border-soft);
+      color: var(--ink-cocoa);
+    }
+
+    .cat-actions {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .variants-section {
+      border-top: 1px dashed var(--border-soft);
+      padding-top: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .variants-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--ink-cocoa);
+    }
+
+    .variants-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .var-chip {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: #fff;
+      border: 1px solid var(--border-soft);
+      border-radius: 14px;
+      padding: 6px 10px 6px 6px;
+      max-width: 100%;
+    }
+
+    .var-chip img {
+      width: 44px;
+      height: 48px;
+      object-fit: cover;
+      border-radius: 9px;
+      background: #EAE1D6;
+      border: 1px solid var(--border-soft);
+      cursor: zoom-in;
+      flex-shrink: 0;
+    }
+
+    .var-dot {
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      border: 1.5px solid rgba(78, 43, 18, 0.25);
+      flex-shrink: 0;
+    }
+
+    .var-label {
+      font-size: 0.8rem;
+      font-weight: 500;
+      color: var(--ink-walnut);
+      max-width: 170px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .var-icon-btn {
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      border: 1px solid var(--border-soft);
+      background: var(--bg-cream);
+      color: var(--ink-walnut);
+      font-size: 0.8rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .var-icon-btn:hover:not(:disabled) { border-color: var(--ink-cocoa); }
+    .var-icon-btn.del { background: #FEE2E2; border-color: #FECACA; color: #991B1B; }
 
     .empty-state {
       grid-column: 1 / -1;
@@ -470,6 +709,235 @@
       border: 1px dashed var(--border-soft);
       border-radius: 18px;
       color: var(--ink-muted);
+    }
+
+    /* Modals */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(25, 14, 6, 0.56);
+      backdrop-filter: blur(4px);
+      z-index: 70;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      overflow-y: auto;
+    }
+
+    .modal-backdrop.open { display: flex; }
+
+    .modal-card {
+      width: 100%;
+      max-width: 580px;
+      max-height: 92vh;
+      overflow-y: auto;
+      background: var(--bg-card);
+      border: 1px solid var(--border-soft);
+      border-radius: 22px;
+      padding: 22px 24px;
+      box-shadow: 0 24px 60px rgba(25, 14, 6, 0.35);
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .modal-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border-soft);
+    }
+
+    .modal-head h3 { font-size: 1.15rem; font-weight: 700; }
+    .modal-sub { font-size: 0.8rem; color: var(--ink-muted); margin-top: 2px; }
+
+    .modal-close {
+      border: 1px solid var(--border-soft);
+      background: #fff;
+      color: var(--ink-walnut);
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      font-size: 1rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    @media (max-width: 540px) {
+      .form-grid { grid-template-columns: 1fr; }
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .form-group.full { grid-column: 1 / -1; }
+
+    .form-group label {
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--ink-cocoa);
+    }
+
+    .form-input {
+      width: 100%;
+      padding: 9px 12px;
+      border-radius: 12px;
+      border: 1px solid var(--border-soft);
+      background: #fff;
+      font-size: 0.86rem;
+      color: var(--ink-walnut);
+    }
+
+    .form-input:focus {
+      outline: none;
+      border-color: var(--ink-walnut);
+    }
+
+    textarea.form-input { resize: vertical; min-height: 68px; }
+
+    .check-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 16px;
+      padding: 8px 12px;
+      background: #fff;
+      border: 1px solid var(--border-soft);
+      border-radius: 12px;
+      font-size: 0.82rem;
+    }
+
+    .check-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+    }
+
+    .sub-box {
+      background: var(--bg-cream);
+      border: 1px dashed var(--border-soft);
+      border-radius: 16px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .sub-box-title {
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--ink-walnut);
+    }
+
+    .color-pick-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .color-picker {
+      width: 44px;
+      height: 38px;
+      padding: 2px;
+      border-radius: 10px;
+      border: 1px solid var(--border-soft);
+      background: #fff;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .preset-dots {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 2px;
+    }
+
+    .preset-dot {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      border: 2px solid #fff;
+      box-shadow: 0 0 0 1px rgba(78, 43, 18, 0.25);
+    }
+
+    .preset-dot:hover { transform: scale(1.1); }
+
+    .upload-preview-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .preview-thumb {
+      width: 72px;
+      height: 78px;
+      border-radius: 12px;
+      border: 1px solid var(--border-soft);
+      background: #EAE1D6;
+      object-fit: cover;
+      flex-shrink: 0;
+    }
+
+    .preview-placeholder {
+      width: 72px;
+      height: 78px;
+      border-radius: 12px;
+      border: 1px dashed var(--border-soft);
+      background: #EFE9DF;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.68rem;
+      color: var(--ink-muted);
+      text-align: center;
+      padding: 4px;
+      flex-shrink: 0;
+    }
+
+    .upload-controls {
+      flex: 1;
+      min-width: 190px;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .upload-hint {
+      font-size: 0.73rem;
+      color: var(--ink-muted);
+    }
+
+    .modal-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding-top: 10px;
+      border-top: 1px solid var(--border-soft);
+    }
+
+    .modal-footer-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-left: auto;
     }
 
     /* Lightbox Modal */
@@ -507,6 +975,8 @@
       pointer-events: none;
       transition: all 0.25s ease;
       z-index: 95;
+      max-width: 90vw;
+      text-align: center;
     }
 
     .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
@@ -519,8 +989,8 @@
     <form class="login-card" id="loginForm">
       <img src="shop-assets/logo.png" alt="BUNNY BEAR Logo" style="width:88px; height:88px; border-radius:22px; margin:0 auto; border:1px solid var(--border-soft); object-fit:cover;" />
       <div class="login-brand">BUNNY BEAR</div>
-      <div class="login-sub">Order Admin</div>
-      <p style="font-size:0.86rem; color:var(--ink-cocoa);">กรอกรหัส PIN เพื่อเข้าสู่ระบบจัดการออเดอร์</p>
+      <div class="login-sub">Shop Admin</div>
+      <p style="font-size:0.86rem; color:var(--ink-cocoa);">กรอกรหัส PIN เพื่อเข้าสู่ระบบจัดการร้าน</p>
       <input class="pin-input" id="pinInput" type="password" inputmode="numeric" placeholder="••••" autocomplete="current-password" required />
       <div class="login-error" id="loginError"></div>
       <button class="btn-primary" type="submit">เข้าสู่ระบบหลังบ้าน</button>
@@ -532,10 +1002,10 @@
   <div id="dashboardView" class="hidden">
     <header class="topbar">
       <div class="container topbar-inner">
-        <div class="brand-lockup" style="align-items:center;">
+        <div class="brand-lockup">
           <img src="shop-assets/logo.png" alt="BUNNY BEAR Logo" style="width:36px; height:36px; border-radius:10px; border:1px solid var(--border-soft); object-fit:cover;" />
           <h1>BUNNY BEAR</h1>
-          <span class="admin-badge">ระบบหลังบ้านรับออเดอร์</span>
+          <span class="admin-badge">ระบบหลังบ้านจัดการร้าน</span>
         </div>
         <div class="topbar-actions">
           <a href="index.html" class="btn-outline">หน้าร้าน</a>
@@ -548,57 +1018,275 @@
     </header>
 
     <main class="container dash-main">
-      <div class="stats-grid">
-        <div class="stat-card">
-          <div class="stat-label">ออเดอร์ทั้งหมด</div>
-          <div class="stat-value" id="statTotal">0</div>
-        </div>
-        <div class="stat-card">
-          <div class="stat-label">รอทำ / รอตรวจสอบ</div>
-          <div class="stat-value" id="statPending" style="color:#92400E;">0</div>
-        </div>
-        <div class="stat-card">
-          <div class="stat-label">กำลังทำ</div>
-          <div class="stat-value" id="statMaking" style="color:#1E40AF;">0</div>
-        </div>
-        <div class="stat-card">
-          <div class="stat-label">จัดส่งแล้ว</div>
-          <div class="stat-value" id="statShipped" style="color:#166534;">0</div>
-        </div>
-        <div class="stat-card">
-          <div class="stat-label">ยอดขายวันนี้</div>
-          <div class="stat-value" id="statTodayRev">฿0</div>
-        </div>
-        <div class="stat-card">
-          <div class="stat-label">ยอดขายรวมสุทธิ</div>
-          <div class="stat-value" id="statTotalRev">฿0</div>
-        </div>
-      </div>
+      <!-- Tab Navigation -->
+      <nav class="tab-bar" role="tablist" aria-label="เมนูระบบหลังบ้าน">
+        <button type="button" class="tab-btn active" data-tab="orders" role="tab" aria-selected="true">📦 จัดการออเดอร์</button>
+        <button type="button" class="tab-btn" data-tab="catalog" role="tab" aria-selected="false">🎀 จัดการแบบ / สีโบว์สำเร็จรูป</button>
+      </nav>
 
-      <div class="toolbar">
-        <div class="filter-pills" id="statusFilters">
-          <button type="button" class="filter-pill active" data-status="all">ทั้งหมด</button>
-          <button type="button" class="filter-pill" data-status="pending">รอทำ / รอตรวจ</button>
-          <button type="button" class="filter-pill" data-status="making">กำลังทำ</button>
-          <button type="button" class="filter-pill" data-status="shipped">จัดส่งแล้ว</button>
-          <button type="button" class="filter-pill" data-status="cancelled">ยกเลิก</button>
+      <!-- Orders Panel -->
+      <section id="ordersPanel" class="panel-stack">
+        <div class="stats-grid">
+          <div class="stat-card">
+            <div class="stat-label">ออเดอร์ทั้งหมด</div>
+            <div class="stat-value" id="statTotal">0</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label">รอทำ / รอตรวจสอบ</div>
+            <div class="stat-value" id="statPending" style="color:#92400E;">0</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label">กำลังทำ</div>
+            <div class="stat-value" id="statMaking" style="color:#1E40AF;">0</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label">จัดส่งแล้ว</div>
+            <div class="stat-value" id="statShipped" style="color:#166534;">0</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label">ยอดขายวันนี้</div>
+            <div class="stat-value" id="statTodayRev">฿0</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label">ยอดขายรวมสุทธิ</div>
+            <div class="stat-value" id="statTotalRev">฿0</div>
+          </div>
         </div>
-        <div class="search-box">
-          <input type="search" id="searchInput" placeholder="ค้นหาเลขที่ออเดอร์ / ชื่อ / เบอร์โทร..." />
-        </div>
-      </div>
 
-      <div class="orders-grid" id="ordersGrid"></div>
+        <div class="toolbar">
+          <div class="filter-pills" id="statusFilters">
+            <button type="button" class="filter-pill active" data-status="all">ทั้งหมด</button>
+            <button type="button" class="filter-pill" data-status="pending">รอทำ / รอตรวจ</button>
+            <button type="button" class="filter-pill" data-status="making">กำลังทำ</button>
+            <button type="button" class="filter-pill" data-status="shipped">จัดส่งแล้ว</button>
+            <button type="button" class="filter-pill" data-status="cancelled">ยกเลิก</button>
+          </div>
+          <div class="search-box">
+            <input type="search" id="searchInput" placeholder="ค้นหาเลขที่ออเดอร์ / ชื่อ / เบอร์โทร..." />
+          </div>
+        </div>
+
+        <div class="orders-grid" id="ordersGrid"></div>
+      </section>
+
+      <!-- Catalog Manager Panel -->
+      <section id="catalogPanel" class="panel-stack hidden">
+        <div id="catalogApiBanner" class="notice-banner hidden">
+          <div>
+            <strong>ยังไม่พบ API จัดการแบบโบว์บน Cloudflare Worker</strong><br />
+            กรุณาอัปเดตโค้ดใน <code>Workers &amp; Pages → bunny-bear-orders → Edit code</code> ด้วยไฟล์ <code>backend/worker.js</code> ล่าสุด แล้วกด <strong>Deploy</strong> (ไม่ต้องสร้างตาราง SQL เอง) จากนั้นกดปุ่มลองเชื่อมต่อใหม่ครับ
+          </div>
+          <button type="button" class="btn-outline" id="btnRetryCatalog">↻ ลองเชื่อมต่อใหม่</button>
+        </div>
+
+        <div class="stats-grid cols-3">
+          <div class="stat-card">
+            <div class="stat-label">จำนวนแบบทั้งหมด</div>
+            <div class="stat-value" id="catStatStyles">0</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label">เปิดขายอยู่</div>
+            <div class="stat-value" id="catStatActive" style="color:#166534;">0</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label">จำนวนสีทั้งหมด</div>
+            <div class="stat-value" id="catStatVariants" style="color:#7A563B;">0</div>
+          </div>
+        </div>
+
+        <div class="toolbar">
+          <div class="filter-pills" id="catFilters">
+            <button type="button" class="filter-pill active" data-cat-filter="all">ทั้งหมด</button>
+            <button type="button" class="filter-pill" data-cat-filter="hairnet">มีเน็ตคลุมผม</button>
+            <button type="button" class="filter-pill" data-cat-filter="clip">กิ๊บติดผมแฟชั่น</button>
+            <button type="button" class="filter-pill" data-cat-filter="kids">โบว์เด็ก / มินิ</button>
+            <button type="button" class="filter-pill" data-cat-filter="hidden">ซ่อนไว้</button>
+          </div>
+          <div class="toolbar-right">
+            <div class="search-box">
+              <input type="search" id="catSearchInput" placeholder="ค้นหาชื่อรุ่น / รหัส / ชื่อสี..." />
+            </div>
+            <button type="button" class="btn-primary" id="btnAddStyle">+ เพิ่มแบบโบว์ใหม่</button>
+          </div>
+        </div>
+
+        <div class="catalog-list" id="catalogList"></div>
+      </section>
     </main>
   </div>
 
-  <!-- Slip Lightbox -->
+  <!-- Style Create / Edit Modal -->
+  <div class="modal-backdrop" id="styleModal" role="dialog" aria-modal="true" aria-labelledby="styleModalTitle">
+    <form class="modal-card" id="styleForm">
+      <div class="modal-head">
+        <div>
+          <h3 id="styleModalTitle">เพิ่มแบบโบว์ใหม่</h3>
+          <div class="modal-sub">ข้อมูลจะซิงค์ขึ้นหน้าร้านอัตโนมัติทันทีที่กดบันทึก</div>
+        </div>
+        <button type="button" class="modal-close" data-close-modal="styleModal" aria-label="ปิดหน้าต่าง">✕</button>
+      </div>
+
+      <input type="hidden" id="styleIdInput" />
+
+      <div class="form-grid">
+        <div class="form-group">
+          <label for="styleCodeInput">รหัสรุ่น *</label>
+          <input class="form-input" id="styleCodeInput" type="text" placeholder="เช่น รุ่น 25" required maxlength="40" />
+        </div>
+        <div class="form-group">
+          <label for="stylePriceInput">ราคา (บาท) *</label>
+          <input class="form-input" id="stylePriceInput" type="number" min="0" max="99999" step="1" placeholder="เช่น 109" required />
+        </div>
+        <div class="form-group full">
+          <label for="styleNameInput">ชื่อรุ่นโบว์ *</label>
+          <input class="form-input" id="styleNameInput" type="text" placeholder="เช่น โบว์ผ้าแก้วมินิ (Mini Organza)" required maxlength="160" />
+        </div>
+        <div class="form-group full">
+          <label for="styleDescInput">คำอธิบายสั้น</label>
+          <textarea class="form-input" id="styleDescInput" placeholder="รายละเอียดเนื้อผ้า จุดเด่น หรือเหมาะกับโอกาสไหน..." maxlength="500"></textarea>
+        </div>
+        <div class="form-group full">
+          <label for="styleFixedSpecInput">รายละเอียดตัวติดผม / สเปก (เช่น กิ๊บติดผม · พร้อมเน็ตคลุมผม)</label>
+          <input class="form-input" id="styleFixedSpecInput" type="text" placeholder="เช่น กิ๊บติดผม · ผ้าซาติน" maxlength="200" />
+        </div>
+        <div class="form-group full">
+          <label>หมวดหมู่ (แท็กค้นหาหน้าร้าน)</label>
+          <div class="check-row">
+            <label class="check-item"><input type="checkbox" id="tagHairnet" value="hairnet" /> มีเน็ตคลุมผม</label>
+            <label class="check-item"><input type="checkbox" id="tagClip" value="clip" /> กิ๊บติดผมแฟชั่น</label>
+            <label class="check-item"><input type="checkbox" id="tagKids" value="kids" /> โบว์เด็ก / มินิ</label>
+          </div>
+          <span class="upload-hint">แท็ก "เลือกได้หลายสี" จะถูกเปิดอัตโนมัติเมื่อรุ่นนี้มีตั้งแต่ 2 สีขึ้นไป</span>
+        </div>
+        <div class="form-group full">
+          <label>ตัวเลือกเพิ่มเติม</label>
+          <div class="check-row">
+            <label class="check-item"><input type="checkbox" id="optHwToggle" /> รองรับสลับ กิ๊บสปริง / ติดเน็ตผม (+฿20)</label>
+            <label class="check-item"><input type="checkbox" id="optCustomizable" /> แสดงปุ่ม "ปรับแต่งต่อ"</label>
+            <label class="check-item"><input type="checkbox" id="optIsActive" checked /> เปิดขายบนหน้าร้าน</label>
+          </div>
+        </div>
+        <div class="form-group full">
+          <label>รูปด้านหลังเน็ตผม (ไม่บังคับ)</label>
+          <div class="upload-preview-row">
+            <img id="backImgPreview" class="preview-thumb hidden" alt="ตัวอย่างรูปด้านหลัง" />
+            <div id="backImgPlaceholder" class="preview-placeholder">ไม่มีรูป</div>
+            <div class="upload-controls">
+              <div style="display:flex; gap:6px; flex-wrap:wrap; align-items:center;">
+                <input type="file" id="backImgFile" accept="image/*" style="max-width:220px; font-size:0.78rem;" />
+                <button type="button" class="btn-outline btn-sm" id="btnClearBackImg">ล้างรูป</button>
+              </div>
+              <input class="form-input" id="backImgUrl" type="text" placeholder="หรือวางลิงก์/พาธรูป เช่น shop-assets/..." />
+              <span class="upload-hint">ระบบย่อรูปให้อัตโนมัติ (≤ 780px JPEG) เพื่อโหลดเร็ว</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Initial Variant Box (only visible when creating new style) -->
+      <div class="sub-box" id="initialVariantBox">
+        <div class="sub-box-title">🎨 สีแรกของรุ่นนี้ (จำเป็นสำหรับการสร้างรุ่นใหม่ — เพิ่มสีอื่นต่อได้ภายหลัง)</div>
+        <div class="form-grid">
+          <div class="form-group">
+            <label for="initVarLabel">ชื่อสีแรก *</label>
+            <input class="form-input" id="initVarLabel" type="text" placeholder="เช่น ชมพูโอรส (Old Rose)" maxlength="100" />
+          </div>
+          <div class="form-group">
+            <label for="initVarHexText">โทนสีปุ่มเลือก (Hex)</label>
+            <div class="color-pick-row">
+              <input class="color-picker" id="initVarHexPicker" type="color" value="#D89A91" />
+              <input class="form-input" id="initVarHexText" type="text" value="#D89A91" placeholder="#D89A91" />
+            </div>
+          </div>
+          <div class="form-group full">
+            <div class="preset-dots" id="initPresetDots"></div>
+          </div>
+          <div class="form-group full">
+            <label>รูปสินค้าสีแรก *</label>
+            <div class="upload-preview-row">
+              <img id="initVarPreview" class="preview-thumb hidden" alt="ตัวอย่างรูปสีแรก" />
+              <div id="initVarPlaceholder" class="preview-placeholder">เลือกรูป</div>
+              <div class="upload-controls">
+                <input type="file" id="initVarFile" accept="image/*" style="max-width:240px; font-size:0.78rem;" />
+                <input class="form-input" id="initVarUrl" type="text" placeholder="หรือวางลิงก์/พาธรูป เช่น shop-assets/..." />
+                <span class="upload-hint">อัปโหลดจากมือถือหรือคอมได้เลย ระบบจะบีบอัดให้อัตโนมัติ</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="modal-footer">
+        <div class="modal-footer-right">
+          <button type="button" class="btn-outline" data-close-modal="styleModal">ยกเลิก</button>
+          <button type="submit" class="btn-primary" id="btnSaveStyle">บันทึกแบบโบว์</button>
+        </div>
+      </div>
+    </form>
+  </div>
+
+  <!-- Variant Add / Edit Modal -->
+  <div class="modal-backdrop" id="variantModal" role="dialog" aria-modal="true" aria-labelledby="variantModalTitle">
+    <form class="modal-card" id="variantForm" style="max-width:500px;">
+      <div class="modal-head">
+        <div>
+          <h3 id="variantModalTitle">เพิ่มสีใหม่</h3>
+          <div class="modal-sub" id="variantModalParent"></div>
+        </div>
+        <button type="button" class="modal-close" data-close-modal="variantModal" aria-label="ปิดหน้าต่าง">✕</button>
+      </div>
+
+      <input type="hidden" id="varStyleIdInput" />
+      <input type="hidden" id="varIdInput" />
+
+      <div class="form-grid">
+        <div class="form-group full">
+          <label for="varLabelInput">ชื่อสี *</label>
+          <input class="form-input" id="varLabelInput" type="text" placeholder="เช่น แดงไวน์ (Burgundy)" required maxlength="100" />
+        </div>
+        <div class="form-group full">
+          <label for="varHexText">สีปุ่มเลือก (Hex)</label>
+          <div class="color-pick-row">
+            <input class="color-picker" id="varHexPicker" type="color" value="#C88B83" />
+            <input class="form-input" id="varHexText" type="text" value="#C88B83" placeholder="#C88B83" />
+          </div>
+          <div class="preset-dots" id="varPresetDots" style="margin-top:6px;"></div>
+        </div>
+        <div class="form-group full">
+          <label>รูปสินค้าสีนี้ *</label>
+          <div class="upload-preview-row">
+            <img id="varImgPreview" class="preview-thumb hidden" alt="ตัวอย่างรูปสี" />
+            <div id="varImgPlaceholder" class="preview-placeholder">เลือกรูป</div>
+            <div class="upload-controls">
+              <input type="file" id="varImgFile" accept="image/*" style="max-width:240px; font-size:0.78rem;" />
+              <input class="form-input" id="varImgUrl" type="text" placeholder="หรือวางลิงก์/พาธรูป เช่น shop-assets/..." />
+              <span class="upload-hint">อัปโหลดจากมือถือหรือคอมได้เลย ระบบจะย่อรูปให้อัตโนมัติ (≤ 780px JPEG)</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="modal-footer">
+        <div style="display:flex; gap:6px;" id="varMoveButtons">
+          <button type="button" class="btn-outline btn-sm" id="btnVarMoveLeft">← เลื่อนซ้าย</button>
+          <button type="button" class="btn-outline btn-sm" id="btnVarMoveRight">เลื่อนขวา →</button>
+        </div>
+        <div class="modal-footer-right">
+          <button type="button" class="btn-outline" data-close-modal="variantModal">ยกเลิก</button>
+          <button type="submit" class="btn-primary" id="btnSaveVariant">บันทึกสี</button>
+        </div>
+      </div>
+    </form>
+  </div>
+
+  <!-- Image / Slip Lightbox -->
   <div class="lightbox" id="lightbox">
-    <img id="lightboxImg" alt="สลิปโอนเงินขนาดเต็ม" />
+    <img id="lightboxImg" alt="ภาพขยายขนาดเต็ม" />
   </div>
 
   <div class="toast" id="toast"></div>
 
+  <script src="catalog-defaults.js"></script>
   <script>
     const API_BASE = 'https://bunny-bear-orders.thanapon-gear22.workers.dev';
     const PIN_KEY = 'bunny_bear_admin_pin';
@@ -608,18 +1296,58 @@
       shipped: 'จัดส่งแล้ว',
       cancelled: 'ยกเลิก',
     };
+    const TAG_LABELS = {
+      hairnet: 'มีเน็ตคลุมผม',
+      clip: 'กิ๊บติดผมแฟชั่น',
+      kids: 'โบว์เด็ก / มินิ',
+      multicolor: 'หลายสี',
+    };
+    const PRESET_COLORS = [
+      { label: 'โอรส', hex: '#D89A91' },
+      { label: 'ชมพูอ่อน', hex: '#F3D2DA' },
+      { label: 'แดงไวน์', hex: '#7C1624' },
+      { label: 'แดง', hex: '#B81428' },
+      { label: 'ม่วงพาสเทล', hex: '#B8ADE0' },
+      { label: 'ฟ้าพาสเทล', hex: '#9CC8DF' },
+      { label: 'เหลืองพาสเทล', hex: '#EFE0A9' },
+      { label: 'ครีม', hex: '#EFECE0' },
+      { label: 'ขาว', hex: '#F4F5F7' },
+      { label: 'น้ำตาลทอง', hex: '#C49F70' },
+      { label: 'น้ำตาลเข้ม', hex: '#4E2E1D' },
+      { label: 'ดำ', hex: '#28282A' },
+    ];
 
     let currentPin = sessionStorage.getItem(PIN_KEY) || '';
+    let activeTab = 'orders';
     let currentStatus = 'all';
     let currentSearch = '';
     let latestOrders = [];
+
+    let catalogStyles = [];
+    let catalogLoaded = false;
+    let catFilter = 'all';
+    let catSearch = '';
+    let pendingFiles = { back: null, initVar: null, varImg: null };
 
     function esc(str) {
       return String(str ?? '')
         .replace(/&/g, '&amp;')
         .replace(/</g, '&lt;')
         .replace(/>/g, '&gt;')
-        .replace(/"/g, '&quot;');
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function safeHexColor(hex) {
+      const s = String(hex || '').trim();
+      return /^#[0-9a-fA-F]{3,8}$/.test(s) ? s : '#C88B83';
+    }
+
+    function safeCatalogImg(src) {
+      const s = String(src || '').trim();
+      if (s.startsWith('shop-assets/') && !s.includes('..')) return s;
+      if (/^https?:\/\//i.test(s)) return s;
+      return '';
     }
 
     let toastTimer;
@@ -628,7 +1356,7 @@
       el.textContent = msg;
       el.classList.add('show');
       clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => el.classList.remove('show'), 2400);
+      toastTimer = setTimeout(() => el.classList.remove('show'), 2600);
     }
 
     function formatThaiDate(iso) {
@@ -644,6 +1372,12 @@
       }
     }
 
+    function openLightbox(src) {
+      if (!src) return;
+      document.getElementById('lightboxImg').src = src;
+      document.getElementById('lightbox').classList.add('open');
+    }
+
     function showLogin(errMsg = '') {
       document.getElementById('loginView').classList.remove('hidden');
       document.getElementById('dashboardView').classList.add('hidden');
@@ -655,6 +1389,30 @@
       document.getElementById('dashboardView').classList.remove('hidden');
     }
 
+    function handleUnauthorized() {
+      sessionStorage.removeItem(PIN_KEY);
+      currentPin = '';
+      closeModal('styleModal');
+      closeModal('variantModal');
+      showLogin('รหัส PIN ไม่ถูกต้อง หรือหมดอายุ');
+    }
+
+    function switchTab(tab) {
+      activeTab = tab;
+      document.querySelectorAll('.tab-btn').forEach((btn) => {
+        const isActive = btn.dataset.tab === tab;
+        btn.classList.toggle('active', isActive);
+        btn.setAttribute('aria-selected', isActive ? 'true' : 'false');
+      });
+      document.getElementById('ordersPanel').classList.toggle('hidden', tab !== 'orders');
+      document.getElementById('catalogPanel').classList.toggle('hidden', tab !== 'catalog');
+      document.getElementById('btnExportCsv').classList.toggle('hidden', tab !== 'orders');
+
+      if (tab === 'catalog' && !catalogLoaded) {
+        loadCatalog();
+      }
+    }
+
     async function verifyPin(pin) {
       const res = await fetch(`${API_BASE}/api/admin/login`, {
         method: 'POST',
@@ -664,6 +1422,9 @@
       return res.ok;
     }
 
+    /* ============================================================
+       ORDERS SECTION (Existing)
+       ============================================================ */
     async function loadOrders() {
       if (!currentPin) return showLogin();
       const params = new URLSearchParams();
@@ -674,11 +1435,7 @@
         const res = await fetch(`${API_BASE}/api/admin/orders?${params.toString()}`, {
           headers: { 'X-Admin-Pin': currentPin },
         });
-        if (res.status === 401) {
-          sessionStorage.removeItem(PIN_KEY);
-          currentPin = '';
-          return showLogin('รหัส PIN ไม่ถูกต้อง หรือหมดอายุ');
-        }
+        if (res.status === 401) return handleUnauthorized();
         const data = await res.json();
         if (!res.ok || !data.ok) throw new Error(data.error || 'โหลดข้อมูลไม่สำเร็จ');
 
@@ -719,13 +1476,13 @@
 
         const slipHtml = o.slip_data ? `
           <div class="slip-row">
-            <img src="${o.slip_data}" alt="สลิป ${esc(o.order_code)}" data-slip-preview="1" />
+            <img src="${esc(o.slip_data)}" alt="สลิป ${esc(o.order_code)}" data-slip-preview="1" />
             <span>คลิกที่รูปเพื่อดูสลิปโอนเงินขนาดเต็ม</span>
           </div>
         ` : `<div class="slip-row" style="color:var(--ink-muted);">ไม่ได้แนบสลิปโอนเงิน</div>`;
 
         return `
-          <article class="order-card" data-id="${o.id}">
+          <article class="order-card" data-id="${esc(o.id)}">
             <div class="order-head">
               <div>
                 <div class="order-code">${esc(o.order_code)}</div>
@@ -733,7 +1490,7 @@
               </div>
               <div class="order-head-right">
                 <div class="order-total">฿${Number(o.total_price || 0).toLocaleString()}</div>
-                <select class="status-select ${esc(o.status)}" data-status-select="${o.id}">
+                <select class="status-select ${esc(o.status)}" data-status-select="${esc(o.id)}">
                   <option value="pending" ${o.status === 'pending' ? 'selected' : ''}>รอทำ / รอตรวจ</option>
                   <option value="making" ${o.status === 'making' ? 'selected' : ''}>กำลังทำ</option>
                   <option value="shipped" ${o.status === 'shipped' ? 'selected' : ''}>จัดส่งแล้ว</option>
@@ -748,7 +1505,7 @@
                 <a href="tel:${esc(o.customer_phone)}">${esc(o.customer_phone)}</a>
                 <div style="font-size:0.78rem; color:var(--ink-cocoa); margin-top:3px;">${esc(o.customer_address)}</div>
               </div>
-              <button type="button" class="btn-outline" style="flex-shrink:0;" data-copy-addr="${o.id}">คัดลอกที่อยู่</button>
+              <button type="button" class="btn-outline" style="flex-shrink:0;" data-copy-addr="${esc(o.id)}">คัดลอกที่อยู่</button>
             </div>
 
             <div class="items-box">${itemsHtml}</div>
@@ -758,9 +1515,9 @@
             ${slipHtml}
 
             <div class="tracking-row">
-              <input type="text" class="tracking-input" data-track-input="${o.id}" value="${esc(o.tracking_no || '')}" placeholder="เลขพัสดุ (เช่น TH123456...)" />
-              <button type="button" class="btn-outline" data-save-track="${o.id}">บันทึกเลขพัสดุ</button>
-              <button type="button" class="btn-del" data-del-order="${o.id}">ลบ</button>
+              <input type="text" class="tracking-input" data-track-input="${esc(o.id)}" value="${esc(o.tracking_no || '')}" placeholder="เลขพัสดุ (เช่น TH123456...)" />
+              <button type="button" class="btn-outline" data-save-track="${esc(o.id)}">บันทึกเลขพัสดุ</button>
+              <button type="button" class="btn-del" data-del-order="${esc(o.id)}">ลบ</button>
             </div>
           </article>
         `;
@@ -807,6 +1564,7 @@
               method: 'DELETE',
               headers: { 'X-Admin-Pin': currentPin },
             });
+            if (res.status === 401) return handleUnauthorized();
             if (!res.ok) throw new Error('ลบไม่สำเร็จ');
             showToast('ลบออเดอร์แล้ว');
             loadOrders();
@@ -817,10 +1575,7 @@
       });
 
       grid.querySelectorAll('[data-slip-preview]').forEach((img) => {
-        img.addEventListener('click', () => {
-          document.getElementById('lightboxImg').src = img.src;
-          document.getElementById('lightbox').classList.add('open');
-        });
+        img.addEventListener('click', () => openLightbox(img.src));
       });
     }
 
@@ -834,6 +1589,7 @@
           },
           body: JSON.stringify(payload),
         });
+        if (res.status === 401) return handleUnauthorized();
         const data = await res.json();
         if (!res.ok || !data.ok) throw new Error(data.error || 'อัปเดตไม่สำเร็จ');
         showToast(okMessage);
@@ -877,7 +1633,739 @@
       showToast('ดาวน์โหลดไฟล์ CSV เรียบร้อย');
     }
 
-    // Events
+    /* ============================================================
+       CATALOG MANAGER SECTION
+       ============================================================ */
+    async function loadCatalog() {
+      if (!currentPin) return showLogin();
+      const banner = document.getElementById('catalogApiBanner');
+      const listEl = document.getElementById('catalogList');
+      banner.classList.add('hidden');
+      listEl.classList.remove('hidden');
+
+      try {
+        const res = await fetch(`${API_BASE}/api/admin/catalog`, {
+          headers: { 'X-Admin-Pin': currentPin },
+          cache: 'no-store',
+        });
+        if (res.status === 401) return handleUnauthorized();
+        if (res.status === 404) {
+          banner.classList.remove('hidden');
+          listEl.classList.add('hidden');
+          renderCatalogStats([]);
+          return;
+        }
+        const data = await res.json();
+        if (!res.ok || !data.ok) throw new Error(data.error || 'โหลดข้อมูลสินค้าไม่สำเร็จ');
+
+        if (!data.seeded) {
+          const defaults = Array.isArray(window.DEFAULT_CATALOG_STYLES) ? window.DEFAULT_CATALOG_STYLES : [];
+          if (defaults.length > 0) {
+            const seedRes = await fetch(`${API_BASE}/api/admin/catalog/seed`, {
+              method: 'POST',
+              headers: {
+                'Content-Type': 'application/json',
+                'X-Admin-Pin': currentPin,
+              },
+              body: JSON.stringify({ styles: defaults }),
+            });
+            if (seedRes.status === 401) return handleUnauthorized();
+            const seedData = await seedRes.json();
+            if (!seedRes.ok || !seedData.ok) throw new Error(seedData.error || 'นำเข้าแบบโบว์เริ่มต้นไม่สำเร็จ');
+            catalogStyles = seedData.styles || [];
+            catalogLoaded = true;
+            renderCatalogStats(catalogStyles);
+            renderCatalogList();
+            showToast(`นำเข้าแบบโบว์เริ่มต้น ${seedData.inserted || catalogStyles.length} รุ่นเข้าสู่ระบบหลังบ้านแล้ว`);
+            return;
+          }
+        }
+
+        catalogStyles = data.styles || [];
+        catalogLoaded = true;
+        renderCatalogStats(catalogStyles);
+        renderCatalogList();
+      } catch (err) {
+        showToast(err.message || 'เชื่อมต่อระบบสินค้าไม่สำเร็จ');
+      }
+    }
+
+    function renderCatalogStats(styles) {
+      const total = styles.length;
+      const active = styles.filter((s) => s.isActive !== false).length;
+      const variants = styles.reduce((sum, s) => sum + ((s.variants || []).length), 0);
+      document.getElementById('catStatStyles').textContent = total;
+      document.getElementById('catStatActive').textContent = active;
+      document.getElementById('catStatVariants').textContent = variants;
+    }
+
+    function getFilteredCatalog() {
+      const q = catSearch.trim().toLowerCase();
+      return catalogStyles.filter((s) => {
+        if (catFilter === 'hidden' && s.isActive !== false) return false;
+        if (catFilter !== 'all' && catFilter !== 'hidden') {
+          if (!Array.isArray(s.tags) || !s.tags.includes(catFilter)) return false;
+        }
+        if (q) {
+          const hay = [
+            s.code,
+            s.name,
+            s.desc,
+            s.fixedSpec,
+            ...(s.variants || []).map((v) => v.label),
+          ].join(' ').toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+    }
+
+    function renderCatalogList() {
+      const container = document.getElementById('catalogList');
+      const filtered = getFilteredCatalog();
+      if (filtered.length === 0) {
+        container.innerHTML = `<div class="empty-state">ไม่พบแบบโบว์ที่ตรงกับเงื่อนไข — กด "+ เพิ่มแบบโบว์ใหม่" เพื่อเพิ่มรุ่นแรกได้เลยครับ</div>`;
+        return;
+      }
+
+      const canReorder = catFilter === 'all' && !catSearch.trim();
+
+      container.innerHTML = filtered.map((s) => {
+        const globalIdx = catalogStyles.findIndex((x) => x.id === s.id);
+        const variants = Array.isArray(s.variants) ? s.variants : [];
+        const thumbSrc = safeCatalogImg(variants[0]?.img || '');
+        const tagsHtml = (s.tags || []).map((t) => `<span class="tag-chip">${esc(TAG_LABELS[t] || t)}</span>`).join('');
+        const isActive = s.isActive !== false;
+
+        const variantsHtml = variants.map((v) => {
+          const vImg = safeCatalogImg(v.img);
+          const vHex = safeHexColor(v.hex);
+          const disableDel = variants.length <= 1;
+          return `
+            <div class="var-chip">
+              <img src="${esc(vImg)}" alt="${esc(v.label)}" data-cat-zoom="${esc(vImg)}" loading="lazy" />
+              <span class="var-dot" style="background:${vHex};" title="${esc(vHex)}"></span>
+              <span class="var-label" title="${esc(v.label)}">${esc(v.label)}</span>
+              <button type="button" class="var-icon-btn" data-edit-var="${esc(s.id)}" data-var-id="${esc(v.id)}" title="แก้ไขสีนี้">✎</button>
+              <button type="button" class="var-icon-btn del" data-del-var="${esc(s.id)}" data-var-id="${esc(v.id)}" title="${disableDel ? 'ต้องมีสีอย่างน้อย 1 สี' : 'ลบสีนี้'}">×</button>
+            </div>
+          `;
+        }).join('');
+
+        return `
+          <article class="cat-card ${isActive ? '' : 'inactive'}" data-style-card="${esc(s.id)}">
+            <div class="cat-card-top">
+              <img class="cat-thumb" src="${esc(thumbSrc)}" alt="${esc(s.name)}" data-cat-zoom="${esc(thumbSrc)}" loading="lazy" />
+              <div class="cat-info">
+                <div class="cat-title-row">
+                  <span class="cat-code">${esc(s.code)}</span>
+                  <span class="cat-name">${esc(s.name)}</span>
+                  <span class="cat-price">฿${Number(s.basePrice || 0).toLocaleString()}</span>
+                  <span class="status-badge ${isActive ? 'active' : 'hidden'}">${isActive ? 'เปิดขาย' : 'ซ่อนไว้'}</span>
+                </div>
+                ${s.desc ? `<div class="cat-desc">${esc(s.desc)}</div>` : ''}
+                <div class="cat-spec">${esc(s.supportsHwToggle ? 'รองรับสลับ กิ๊บสปริง / ติดเน็ตผม (+฿20)' : (s.fixedSpec || ''))}</div>
+                <div class="cat-tags">
+                  ${tagsHtml}
+                  ${s.customizable ? `<span class="tag-chip">ปรับแต่งต่อได้</span>` : ''}
+                  ${s.backImg ? `<span class="tag-chip">มีรูปด้านหลัง</span>` : ''}
+                </div>
+              </div>
+              <div class="cat-actions">
+                <button type="button" class="btn-outline btn-sm" data-move-style="${esc(s.id)}" data-dir="up" title="เลื่อนขึ้น" ${!canReorder || globalIdx <= 0 ? 'disabled' : ''}>↑</button>
+                <button type="button" class="btn-outline btn-sm" data-move-style="${esc(s.id)}" data-dir="down" title="เลื่อนลง" ${!canReorder || globalIdx >= catalogStyles.length - 1 ? 'disabled' : ''}>↓</button>
+                <button type="button" class="btn-outline btn-sm" data-toggle-style="${esc(s.id)}">${isActive ? 'ซ่อน' : 'เปิดขาย'}</button>
+                <button type="button" class="btn-outline btn-sm" data-edit-style="${esc(s.id)}">แก้ไขรุ่น</button>
+                <button type="button" class="btn-del" data-del-style="${esc(s.id)}">ลบรุ่น</button>
+              </div>
+            </div>
+
+            <div class="variants-section">
+              <div class="variants-head">
+                <span>สีที่มีในรุ่นนี้ (${variants.length} สี)</span>
+                <button type="button" class="btn-outline btn-sm" data-add-var="${esc(s.id)}">+ เพิ่มสีใหม่</button>
+              </div>
+              <div class="variants-wrap">${variantsHtml}</div>
+            </div>
+          </article>
+        `;
+      }).join('');
+
+      container.querySelectorAll('[data-cat-zoom]').forEach((img) => {
+        img.addEventListener('click', () => openLightbox(img.dataset.catZoom || img.src));
+      });
+
+      container.querySelectorAll('[data-move-style]').forEach((btn) => {
+        btn.addEventListener('click', () => moveStyle(btn.dataset.moveStyle, btn.dataset.dir));
+      });
+
+      container.querySelectorAll('[data-toggle-style]').forEach((btn) => {
+        btn.addEventListener('click', () => toggleStyleActive(btn.dataset.toggleStyle));
+      });
+
+      container.querySelectorAll('[data-edit-style]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const s = catalogStyles.find((x) => x.id === btn.dataset.editStyle);
+          if (s) openStyleModal(s);
+        });
+      });
+
+      container.querySelectorAll('[data-del-style]').forEach((btn) => {
+        btn.addEventListener('click', () => deleteStyle(btn.dataset.delStyle));
+      });
+
+      container.querySelectorAll('[data-add-var]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const s = catalogStyles.find((x) => x.id === btn.dataset.addVar);
+          if (s) openVariantModal(s, null);
+        });
+      });
+
+      container.querySelectorAll('[data-edit-var]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const s = catalogStyles.find((x) => x.id === btn.dataset.editVar);
+          const v = s?.variants?.find((x) => x.id === btn.dataset.varId);
+          if (s && v) openVariantModal(s, v);
+        });
+      });
+
+      container.querySelectorAll('[data-del-var]').forEach((btn) => {
+        btn.addEventListener('click', () => deleteVariant(btn.dataset.delVar, btn.dataset.varId));
+      });
+    }
+
+    async function moveStyle(styleId, dir) {
+      const idx = catalogStyles.findIndex((s) => s.id === styleId);
+      if (idx === -1) return;
+      const swapIdx = dir === 'up' ? idx - 1 : idx + 1;
+      if (swapIdx < 0 || swapIdx >= catalogStyles.length) return;
+
+      const nextList = catalogStyles.slice();
+      const tmp = nextList[idx];
+      nextList[idx] = nextList[swapIdx];
+      nextList[swapIdx] = tmp;
+
+      try {
+        const res = await fetch(`${API_BASE}/api/admin/catalog/reorder`, {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'X-Admin-Pin': currentPin,
+          },
+          body: JSON.stringify({ ids: nextList.map((s) => s.id) }),
+        });
+        if (res.status === 401) return handleUnauthorized();
+        const data = await res.json();
+        if (!res.ok || !data.ok) throw new Error(data.error || 'เรียงลำดับไม่สำเร็จ');
+        catalogStyles = nextList;
+        renderCatalogList();
+        showToast('บันทึกลำดับแบบโบว์แล้ว');
+      } catch (err) {
+        showToast(err.message);
+      }
+    }
+
+    async function toggleStyleActive(styleId) {
+      const s = catalogStyles.find((x) => x.id === styleId);
+      if (!s) return;
+      const nextActive = s.isActive === false;
+      try {
+        const res = await fetch(`${API_BASE}/api/admin/catalog/styles/${encodeURIComponent(styleId)}`, {
+          method: 'PATCH',
+          headers: {
+            'Content-Type': 'application/json',
+            'X-Admin-Pin': currentPin,
+          },
+          body: JSON.stringify({ isActive: nextActive }),
+        });
+        if (res.status === 401) return handleUnauthorized();
+        const data = await res.json();
+        if (!res.ok || !data.ok) throw new Error(data.error || 'อัปเดตสถานะไม่สำเร็จ');
+        replaceStyleInMemory(data.style);
+        showToast(nextActive ? `เปิดขาย ${s.code} บนหน้าร้านแล้ว` : `ซ่อน ${s.code} จากหน้าร้านแล้ว`);
+      } catch (err) {
+        showToast(err.message);
+      }
+    }
+
+    async function deleteStyle(styleId) {
+      const s = catalogStyles.find((x) => x.id === styleId);
+      if (!s) return;
+      if (!confirm(`ต้องการลบ "${s.code} ${s.name}" และสีทั้งหมด (${(s.variants || []).length} สี) ออกจากหน้าร้านใช่หรือไม่?`)) return;
+      try {
+        const res = await fetch(`${API_BASE}/api/admin/catalog/styles/${encodeURIComponent(styleId)}`, {
+          method: 'DELETE',
+          headers: { 'X-Admin-Pin': currentPin },
+        });
+        if (res.status === 401) return handleUnauthorized();
+        const data = await res.json();
+        if (!res.ok || !data.ok) throw new Error(data.error || 'ลบรุ่นไม่สำเร็จ');
+        catalogStyles = catalogStyles.filter((x) => x.id !== styleId);
+        renderCatalogStats(catalogStyles);
+        renderCatalogList();
+        showToast(`ลบ ${s.code} เรียบร้อยแล้ว`);
+      } catch (err) {
+        showToast(err.message);
+      }
+    }
+
+    async function deleteVariant(styleId, variantId) {
+      const s = catalogStyles.find((x) => x.id === styleId);
+      const v = s?.variants?.find((x) => x.id === variantId);
+      if (!s || !v) return;
+      if (s.variants.length <= 1) {
+        showToast('ต้องมีสีอย่างน้อย 1 สี หากต้องการลบรุ่นนี้ให้กดปุ่ม "ลบรุ่น"');
+        return;
+      }
+      if (!confirm(`ต้องการลบสี "${v.label}" ออกจาก ${s.code} ใช่หรือไม่?`)) return;
+      try {
+        const res = await fetch(`${API_BASE}/api/admin/catalog/styles/${encodeURIComponent(styleId)}/variants/${encodeURIComponent(variantId)}`, {
+          method: 'DELETE',
+          headers: { 'X-Admin-Pin': currentPin },
+        });
+        if (res.status === 401) return handleUnauthorized();
+        const data = await res.json();
+        if (!res.ok || !data.ok) throw new Error(data.error || 'ลบสีไม่สำเร็จ');
+        replaceStyleInMemory(data.style);
+        showToast(`ลบสี "${v.label}" แล้ว`);
+      } catch (err) {
+        showToast(err.message);
+      }
+    }
+
+    function replaceStyleInMemory(updatedStyle) {
+      if (!updatedStyle) return;
+      const idx = catalogStyles.findIndex((x) => x.id === updatedStyle.id);
+      if (idx === -1) catalogStyles.push(updatedStyle);
+      else catalogStyles[idx] = updatedStyle;
+      renderCatalogStats(catalogStyles);
+      renderCatalogList();
+    }
+
+    /* ============================================================
+       IMAGE COMPRESSION & UPLOAD
+       ============================================================ */
+    function readImageAsCompressedDataUrl(file, maxSide, quality) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onerror = () => reject(new Error('อ่านไฟล์รูปไม่สำเร็จ'));
+        reader.onload = () => {
+          const img = new Image();
+          img.onerror = () => reject(new Error('ไฟล์นี้ไม่ใช่รูปภาพที่รองรับ'));
+          img.onload = () => {
+            const w = img.naturalWidth || img.width;
+            const h = img.naturalHeight || img.height;
+            const scale = Math.min(1, maxSide / Math.max(w, h));
+            const tw = Math.max(1, Math.round(w * scale));
+            const th = Math.max(1, Math.round(h * scale));
+            const canvas = document.createElement('canvas');
+            canvas.width = tw;
+            canvas.height = th;
+            const ctx = canvas.getContext('2d');
+            ctx.fillStyle = '#EAE1D6';
+            ctx.fillRect(0, 0, tw, th);
+            ctx.drawImage(img, 0, 0, tw, th);
+            resolve(canvas.toDataURL('image/jpeg', quality));
+          };
+          img.src = reader.result;
+        };
+        reader.readAsDataURL(file);
+      });
+    }
+
+    async function uploadCatalogPhoto(file) {
+      let dataUrl = await readImageAsCompressedDataUrl(file, 780, 0.82);
+      if (dataUrl.length > 360000) {
+        dataUrl = await readImageAsCompressedDataUrl(file, 640, 0.72);
+      }
+      if (dataUrl.length > 440000) {
+        throw new Error('ไฟล์รูปยังใหญ่เกินไป กรุณาเลือกรูปที่มีความละเอียดลดลง');
+      }
+      const res = await fetch(`${API_BASE}/api/admin/catalog/images`, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'X-Admin-Pin': currentPin,
+        },
+        body: JSON.stringify({ data_url: dataUrl }),
+      });
+      if (res.status === 401) {
+        handleUnauthorized();
+        throw new Error('หมดอายุการเข้าสู่ระบบ กรุณาใส่ PIN ใหม่');
+      }
+      const data = await res.json();
+      if (!res.ok || !data.ok) throw new Error(data.error || 'อัปโหลดรูปภาพไม่สำเร็จ');
+      return data.url;
+    }
+
+    function setPreview(imgId, placeholderId, src) {
+      const imgEl = document.getElementById(imgId);
+      const phEl = document.getElementById(placeholderId);
+      if (src) {
+        imgEl.src = src;
+        imgEl.classList.remove('hidden');
+        phEl.classList.add('hidden');
+      } else {
+        imgEl.removeAttribute('src');
+        imgEl.classList.add('hidden');
+        phEl.classList.remove('hidden');
+      }
+    }
+
+    function bindHexSync(pickerId, textId, presetContainerId) {
+      const picker = document.getElementById(pickerId);
+      const text = document.getElementById(textId);
+      const presets = document.getElementById(presetContainerId);
+
+      picker.addEventListener('input', () => {
+        text.value = picker.value.toUpperCase();
+      });
+      text.addEventListener('input', () => {
+        const v = text.value.trim();
+        if (/^#[0-9a-fA-F]{6}$/.test(v)) picker.value = v;
+      });
+      presets.innerHTML = PRESET_COLORS.map((c) => `
+        <button type="button" class="preset-dot" data-preset-hex="${c.hex}" title="${esc(c.label)} (${c.hex})" style="background:${c.hex};"></button>
+      `).join('');
+      presets.querySelectorAll('.preset-dot').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const hex = btn.dataset.presetHex;
+          picker.value = hex;
+          text.value = hex;
+        });
+      });
+    }
+
+    function bindFilePreview(fileId, urlId, imgId, placeholderId, pendingKey) {
+      const fileEl = document.getElementById(fileId);
+      const urlEl = document.getElementById(urlId);
+
+      fileEl.addEventListener('change', () => {
+        const f = fileEl.files && fileEl.files[0];
+        pendingFiles[pendingKey] = f || null;
+        if (f) {
+          const reader = new FileReader();
+          reader.onload = () => setPreview(imgId, placeholderId, reader.result);
+          reader.readAsDataURL(f);
+        } else {
+          setPreview(imgId, placeholderId, safeCatalogImg(urlEl.value));
+        }
+      });
+
+      urlEl.addEventListener('input', () => {
+        if (!pendingFiles[pendingKey]) {
+          setPreview(imgId, placeholderId, safeCatalogImg(urlEl.value));
+        }
+      });
+    }
+
+    /* ============================================================
+       MODALS
+       ============================================================ */
+    function openModal(id) {
+      document.getElementById(id).classList.add('open');
+    }
+
+    function closeModal(id) {
+      document.getElementById(id).classList.remove('open');
+    }
+
+    function suggestNextCode() {
+      let maxNum = 0;
+      for (const s of catalogStyles) {
+        const m = String(s.code || '').match(/(\d+)/);
+        if (m) maxNum = Math.max(maxNum, Number(m[1]));
+      }
+      const next = maxNum + 1;
+      return `รุ่น ${String(next).padStart(2, '0')}`;
+    }
+
+    function openStyleModal(styleObj) {
+      const isEdit = Boolean(styleObj);
+      document.getElementById('styleModalTitle').textContent = isEdit ? `แก้ไข ${styleObj.code}` : 'เพิ่มแบบโบว์ใหม่';
+      document.getElementById('styleIdInput').value = isEdit ? styleObj.id : '';
+      document.getElementById('styleCodeInput').value = isEdit ? styleObj.code : suggestNextCode();
+      document.getElementById('styleNameInput').value = isEdit ? styleObj.name : '';
+      document.getElementById('stylePriceInput').value = isEdit ? styleObj.basePrice : 109;
+      document.getElementById('styleDescInput').value = isEdit ? (styleObj.desc || '') : '';
+      document.getElementById('styleFixedSpecInput').value = isEdit ? (styleObj.fixedSpec || '') : '';
+
+      const tags = isEdit ? (styleObj.tags || []) : ['clip'];
+      document.getElementById('tagHairnet').checked = tags.includes('hairnet');
+      document.getElementById('tagClip').checked = tags.includes('clip');
+      document.getElementById('tagKids').checked = tags.includes('kids');
+
+      document.getElementById('optHwToggle').checked = isEdit ? Boolean(styleObj.supportsHwToggle) : false;
+      document.getElementById('optCustomizable').checked = isEdit ? Boolean(styleObj.customizable) : false;
+      document.getElementById('optIsActive').checked = isEdit ? (styleObj.isActive !== false) : true;
+
+      pendingFiles.back = null;
+      document.getElementById('backImgFile').value = '';
+      const backUrl = isEdit ? (styleObj.backImg || '') : '';
+      document.getElementById('backImgUrl').value = backUrl;
+      setPreview('backImgPreview', 'backImgPlaceholder', safeCatalogImg(backUrl));
+
+      const initBox = document.getElementById('initialVariantBox');
+      initBox.classList.toggle('hidden', isEdit);
+      pendingFiles.initVar = null;
+      document.getElementById('initVarFile').value = '';
+      document.getElementById('initVarUrl').value = '';
+      document.getElementById('initVarLabel').value = '';
+      document.getElementById('initVarLabel').required = !isEdit;
+      document.getElementById('initVarHexPicker').value = '#D89A91';
+      document.getElementById('initVarHexText').value = '#D89A91';
+      setPreview('initVarPreview', 'initVarPlaceholder', '');
+
+      openModal('styleModal');
+    }
+
+    function openVariantModal(styleObj, varObj) {
+      const isEdit = Boolean(varObj);
+      document.getElementById('variantModalTitle').textContent = isEdit ? 'แก้ไขสีโบว์' : 'เพิ่มสีใหม่';
+      document.getElementById('variantModalParent').textContent = `${styleObj.code} — ${styleObj.name}`;
+      document.getElementById('varStyleIdInput').value = styleObj.id;
+      document.getElementById('varIdInput').value = isEdit ? varObj.id : '';
+      document.getElementById('varLabelInput').value = isEdit ? varObj.label : '';
+
+      const hex = isEdit ? safeHexColor(varObj.hex) : '#C88B83';
+      document.getElementById('varHexPicker').value = /^#[0-9a-fA-F]{6}$/.test(hex) ? hex : '#C88B83';
+      document.getElementById('varHexText').value = hex;
+
+      pendingFiles.varImg = null;
+      document.getElementById('varImgFile').value = '';
+      const imgUrl = isEdit ? (varObj.img || '') : '';
+      document.getElementById('varImgUrl').value = imgUrl;
+      setPreview('varImgPreview', 'varImgPlaceholder', safeCatalogImg(imgUrl));
+
+      const moveBox = document.getElementById('varMoveButtons');
+      const showMove = isEdit && styleObj.variants.length > 1;
+      moveBox.classList.toggle('hidden', !showMove);
+      if (showMove) {
+        const idx = styleObj.variants.findIndex((v) => v.id === varObj.id);
+        document.getElementById('btnVarMoveLeft').disabled = idx <= 0;
+        document.getElementById('btnVarMoveRight').disabled = idx >= styleObj.variants.length - 1;
+      }
+
+      openModal('variantModal');
+    }
+
+    document.getElementById('styleForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const saveBtn = document.getElementById('btnSaveStyle');
+      const origText = saveBtn.textContent;
+      const styleId = document.getElementById('styleIdInput').value.trim();
+      const isEdit = Boolean(styleId);
+
+      const code = document.getElementById('styleCodeInput').value.trim();
+      const name = document.getElementById('styleNameInput').value.trim();
+      const basePrice = Number(document.getElementById('stylePriceInput').value);
+      const desc = document.getElementById('styleDescInput').value.trim();
+      const fixedSpec = document.getElementById('styleFixedSpecInput').value.trim();
+      const tags = [];
+      if (document.getElementById('tagHairnet').checked) tags.push('hairnet');
+      if (document.getElementById('tagClip').checked) tags.push('clip');
+      if (document.getElementById('tagKids').checked) tags.push('kids');
+
+      const supportsHwToggle = document.getElementById('optHwToggle').checked;
+      const customizable = document.getElementById('optCustomizable').checked;
+      const isActive = document.getElementById('optIsActive').checked;
+
+      if (!name) return showToast('กรุณากรอกชื่อรุ่นโบว์');
+      if (!Number.isFinite(basePrice) || basePrice < 0) return showToast('กรุณากรอกราคาที่ถูกต้อง');
+
+      try {
+        saveBtn.disabled = true;
+
+        let backImg = document.getElementById('backImgUrl').value.trim();
+        if (pendingFiles.back) {
+          saveBtn.textContent = 'กำลังอัปโหลดรูปด้านหลัง...';
+          backImg = await uploadCatalogPhoto(pendingFiles.back);
+        }
+
+        const payload = {
+          code,
+          name,
+          desc,
+          basePrice: Math.round(basePrice),
+          fixedSpec,
+          tags,
+          supportsHwToggle,
+          customizable,
+          isActive,
+          backImg,
+        };
+
+        if (!isEdit) {
+          const initLabel = document.getElementById('initVarLabel').value.trim();
+          const initHex = safeHexColor(document.getElementById('initVarHexText').value);
+          let initImg = document.getElementById('initVarUrl').value.trim();
+
+          if (!initLabel) {
+            saveBtn.disabled = false;
+            saveBtn.textContent = origText;
+            return showToast('กรุณากรอกชื่อสีแรกของรุ่น');
+          }
+          if (pendingFiles.initVar) {
+            saveBtn.textContent = 'กำลังอัปโหลดรูปสินค้า...';
+            initImg = await uploadCatalogPhoto(pendingFiles.initVar);
+          }
+          if (!safeCatalogImg(initImg)) {
+            saveBtn.disabled = false;
+            saveBtn.textContent = origText;
+            return showToast('กรุณาอัปโหลดรูปหรือระบุลิงก์รูปสินค้าสีแรก');
+          }
+          payload.variants = [{ label: initLabel, hex: initHex, img: initImg }];
+        }
+
+        saveBtn.textContent = 'กำลังบันทึก...';
+        const url = isEdit
+          ? `${API_BASE}/api/admin/catalog/styles/${encodeURIComponent(styleId)}`
+          : `${API_BASE}/api/admin/catalog/styles`;
+        const res = await fetch(url, {
+          method: isEdit ? 'PATCH' : 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'X-Admin-Pin': currentPin,
+          },
+          body: JSON.stringify(payload),
+        });
+        if (res.status === 401) return handleUnauthorized();
+        const data = await res.json();
+        if (!res.ok || !data.ok) throw new Error(data.error || 'บันทึกไม่สำเร็จ');
+
+        replaceStyleInMemory(data.style);
+        closeModal('styleModal');
+        showToast(isEdit ? `อัปเดต ${data.style.code} เรียบร้อยแล้ว` : `เพิ่ม ${data.style.code} ขึ้นหน้าร้านแล้ว`);
+      } catch (err) {
+        showToast(err.message || 'บันทึกแบบโบว์ไม่สำเร็จ');
+      } finally {
+        saveBtn.disabled = false;
+        saveBtn.textContent = origText;
+      }
+    });
+
+    document.getElementById('variantForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const saveBtn = document.getElementById('btnSaveVariant');
+      const origText = saveBtn.textContent;
+      const styleId = document.getElementById('varStyleIdInput').value.trim();
+      const varId = document.getElementById('varIdInput').value.trim();
+      const isEdit = Boolean(varId);
+
+      const label = document.getElementById('varLabelInput').value.trim();
+      const hex = safeHexColor(document.getElementById('varHexText').value);
+      let img = document.getElementById('varImgUrl').value.trim();
+
+      if (!label) return showToast('กรุณากรอกชื่อสี');
+
+      try {
+        saveBtn.disabled = true;
+        if (pendingFiles.varImg) {
+          saveBtn.textContent = 'กำลังอัปโหลดรูปสี...';
+          img = await uploadCatalogPhoto(pendingFiles.varImg);
+        }
+        if (!safeCatalogImg(img)) {
+          saveBtn.disabled = false;
+          saveBtn.textContent = origText;
+          return showToast('กรุณาอัปโหลดรูปหรือระบุลิงก์รูปภาพที่ถูกต้อง');
+        }
+
+        saveBtn.textContent = 'กำลังบันทึก...';
+        const url = isEdit
+          ? `${API_BASE}/api/admin/catalog/styles/${encodeURIComponent(styleId)}/variants/${encodeURIComponent(varId)}`
+          : `${API_BASE}/api/admin/catalog/styles/${encodeURIComponent(styleId)}/variants`;
+        const res = await fetch(url, {
+          method: isEdit ? 'PATCH' : 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'X-Admin-Pin': currentPin,
+          },
+          body: JSON.stringify({ label, hex, img }),
+        });
+        if (res.status === 401) return handleUnauthorized();
+        const data = await res.json();
+        if (!res.ok || !data.ok) throw new Error(data.error || 'บันทึกสีไม่สำเร็จ');
+
+        replaceStyleInMemory(data.style);
+        closeModal('variantModal');
+        showToast(isEdit ? `แก้ไขสี "${label}" เรียบร้อยแล้ว` : `เพิ่มสี "${label}" เรียบร้อยแล้ว`);
+      } catch (err) {
+        showToast(err.message || 'บันทึกสีไม่สำเร็จ');
+      } finally {
+        saveBtn.disabled = false;
+        saveBtn.textContent = origText;
+      }
+    });
+
+    async function moveEditingVariant(direction) {
+      const styleId = document.getElementById('varStyleIdInput').value.trim();
+      const varId = document.getElementById('varIdInput').value.trim();
+      if (!styleId || !varId) return;
+      try {
+        const res = await fetch(`${API_BASE}/api/admin/catalog/styles/${encodeURIComponent(styleId)}/variants/${encodeURIComponent(varId)}`, {
+          method: 'PATCH',
+          headers: {
+            'Content-Type': 'application/json',
+            'X-Admin-Pin': currentPin,
+          },
+          body: JSON.stringify({ move: direction }),
+        });
+        if (res.status === 401) return handleUnauthorized();
+        const data = await res.json();
+        if (!res.ok || !data.ok) throw new Error(data.error || 'เลื่อนลำดับสีไม่สำเร็จ');
+        replaceStyleInMemory(data.style);
+        const idx = data.style.variants.findIndex((v) => v.id === varId);
+        document.getElementById('btnVarMoveLeft').disabled = idx <= 0;
+        document.getElementById('btnVarMoveRight').disabled = idx >= data.style.variants.length - 1;
+        showToast('เลื่อนลำดับสีเรียบร้อย');
+      } catch (err) {
+        showToast(err.message);
+      }
+    }
+
+    /* ============================================================
+       EVENT WIRING
+       ============================================================ */
+    bindHexSync('initVarHexPicker', 'initVarHexText', 'initPresetDots');
+    bindHexSync('varHexPicker', 'varHexText', 'varPresetDots');
+    bindFilePreview('backImgFile', 'backImgUrl', 'backImgPreview', 'backImgPlaceholder', 'back');
+    bindFilePreview('initVarFile', 'initVarUrl', 'initVarPreview', 'initVarPlaceholder', 'initVar');
+    bindFilePreview('varImgFile', 'varImgUrl', 'varImgPreview', 'varImgPlaceholder', 'varImg');
+
+    document.getElementById('btnClearBackImg').addEventListener('click', () => {
+      pendingFiles.back = null;
+      document.getElementById('backImgFile').value = '';
+      document.getElementById('backImgUrl').value = '';
+      setPreview('backImgPreview', 'backImgPlaceholder', '');
+    });
+
+    document.getElementById('btnVarMoveLeft').addEventListener('click', () => moveEditingVariant('left'));
+    document.getElementById('btnVarMoveRight').addEventListener('click', () => moveEditingVariant('right'));
+    document.getElementById('btnAddStyle').addEventListener('click', () => openStyleModal(null));
+    document.getElementById('btnRetryCatalog').addEventListener('click', loadCatalog);
+
+    document.querySelectorAll('.tab-btn').forEach((btn) => {
+      btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+    });
+
+    document.querySelectorAll('[data-close-modal]').forEach((btn) => {
+      btn.addEventListener('click', () => closeModal(btn.dataset.closeModal));
+    });
+
+    document.querySelectorAll('.modal-backdrop').forEach((backdrop) => {
+      backdrop.addEventListener('click', (e) => {
+        if (e.target === backdrop) backdrop.classList.remove('open');
+      });
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        closeModal('styleModal');
+        closeModal('variantModal');
+        document.getElementById('lightbox').classList.remove('open');
+      }
+    });
+
     document.getElementById('loginForm').addEventListener('submit', async (e) => {
       e.preventDefault();
       const pin = document.getElementById('pinInput').value.trim();
@@ -901,10 +2389,15 @@
     document.getElementById('btnLogout').addEventListener('click', () => {
       sessionStorage.removeItem(PIN_KEY);
       currentPin = '';
+      catalogLoaded = false;
+      catalogStyles = [];
       showLogin();
     });
 
-    document.getElementById('btnRefresh').addEventListener('click', loadOrders);
+    document.getElementById('btnRefresh').addEventListener('click', () => {
+      if (activeTab === 'catalog') loadCatalog();
+      else loadOrders();
+    });
     document.getElementById('btnExportCsv').addEventListener('click', exportCsv);
 
     document.querySelectorAll('#statusFilters .filter-pill').forEach((btn) => {
@@ -923,6 +2416,20 @@
         currentSearch = e.target.value;
         loadOrders();
       }, 260);
+    });
+
+    document.querySelectorAll('#catFilters .filter-pill').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('#catFilters .filter-pill').forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+        catFilter = btn.dataset.catFilter;
+        renderCatalogList();
+      });
+    });
+
+    document.getElementById('catSearchInput').addEventListener('input', (e) => {
+      catSearch = e.target.value;
+      renderCatalogList();
     });
 
     document.getElementById('lightbox').addEventListener('click', () => {
